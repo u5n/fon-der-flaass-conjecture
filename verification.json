@@ -1,0 +1,88 @@
+{
+  "utc": "2026-12-16T14:57:58.396773+00:00",
+  "lean": "4.36.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "modules": 75,
+  "total_lines": 7187,
+  "total_bytes": 302255,
+  "external_conjecture_imports": 0,
+  "mathlib_imports": [
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.List.NodupEquivFin",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Zify"
+  ],
+  "forbidden_tokens": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe": 0,
+    "partial": 0
+  },
+  "upstream_verification": {
+    "repo": "CGandGameEngineLearner/goldbach-proofs",
+    "merge_commit": "7016e4f6e87b24c65607ad431047f56bdaade7a1",
+    "proof_commit": "03b5065f0f34d84d8b969410a6500db1286b9d9d",
+    "pr": 11745,
+    "actions_run": "1797418017966127",
+    "ci_job": "job_ce4344678d032ee8e96ba7f7",
+    "submission_id": "32dce9bb705c21c0b8ceb41bf352b99df113136a",
+    "merged_utc": "2026-12-16T10:48:19Z",
+    "merged_beijing": "2026-12-16T18:48:19+08:00",
+    "kernel_verifier": "leck 0.3.7",
+    "outcome": "verified",
+    "matches_goal": true,
+    "replayed_modules": 75,
+    "elapsed_s": 46.587,
+    "canonical_source_sha256": "a3a99d72fd16fb7d04385fd6dcda2fb1144ffe90dc7feb1b101367f340d54767",
+    "statement_sha256": "989a7db32e375537884d4aa015d6b4ecc69e4ab21e015690a76dc25b3493a51d",
+    "byte_for_byte_match_all_75_files": true
+  },
+  "local_packaging_checks": {
+    "elan_installed_locally": false,
+    "note": "Local elan/Lean is not installed on this Windows packaging host. All 75 frozen Lean modules, lean-toolchain, and lake-manifest.json were verified byte-for-byte against upstream commit 7016e4f6e87b24c65607ad431047f56bdaade7a1. Standalone lake build and lake env lean --trust=0 Audit.lean verification is automated in .github/workflows/verify.yml.",
+    "files": {
+      "Results.lean": {
+        "sha256": "5669c0471527e9c86ac1c1dff30b5692bf50179b2c6265faeec8a111b407ed0c"
+      },
+      "Audit.lean": {
+        "sha256": "76e055fcdf2ae4d52f73d5ed4d5402d827ec6ef205b23cbc5056775999f9f41d"
+      },
+      "Corollaries.lean": {
+        "sha256": "3a4d7ac188bee4c81325036799739d48e05b54148f7ad6225c983ff1f09423f6"
+      },
+      "lakefile.toml": {
+        "sha256": "5b92cc824cffcd69f00e15852d07d2ebe49f17173d75789964c7705dfed7945e"
+      },
+      "lake-manifest.json": {
+        "sha256": "417bd1396920d57f7b887c0716a110ab4cab2e66302f5f5537136009168628d0"
+      },
+      "lean-toolchain": {
+        "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+      },
+      "paper/fon-der-flaass-conjecture.pdf": {
+        "sha256": "d88095cf7efba25cbf5a47f60e19651a114c183feb575fbc67e65437be045591"
+      }
+    }
+  },
+  "axioms": {
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

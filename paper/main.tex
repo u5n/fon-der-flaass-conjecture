@@ -1,0 +1,1587 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!45!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\FDF}{\mathrm{FDF}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\Cfour}{\vec{C}_4}
+\newcommand{\Cthree}{\vec{C}_3}
+\newcommand{\ind}[1]{\mathbf{1}[#1]}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\Odd}{\mathrm{Odd}_6}
+\newcommand{\opp}{\mathrm{opp}}
+\newcommand{\Sel}{\mathrm{Sel}}
+\newcommand{\lean}[1]{\textup{\scriptsize(\texttt{#1})}}
+
+\title[Exact Proof of the Fon-Der-Flaass Conjecture]{An Exact Proof of the Fon-Der-Flaass Conjecture\\for Tur\'an's \texorpdfstring{$(3,4)$}{(3,4)}-Problem}
+
+\author{Haozun Huang}
+\address{Independent Researcher}
+\email{huanghaozun@alumni.hust.edu.cn}
+
+\date{\today}
+
+\subjclass[2020]{Primary 05C65, 05C35; Secondary 05C20, 68V20}
+\keywords{Tur\'an $(3,4)$-problem, Fon-Der-Flaass construction, $\Cfour$-free oriented graphs, clone symmetrization, Ferrers nesting, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Gamma$ be an oriented graph on $N$ vertices containing no induced directed $4$-cycle $\Cfour$.
+In 1988, Fon-Der-Flaass associated to $\Gamma$ a $3$-uniform hypergraph $\cH(\Gamma)$ in which every $4$-set spans at least one edge, and showed that all known extremal families for Tur\'an's $(3,4)$-problem arise from this construction.
+Equivalently, the complementary $K_4^{(3)}$-free $3$-graph $\FDF(\Gamma)$ consists of all triples spanning no isolated vertex and no vertex of out-degree~$2$.
+
+We prove the exact finite bound
+\[
+  2\,|\FDF(\Gamma)| \le n^2(5n-3)
+\]
+for every integer $n \ge 0$ and every $\Cfour$-free oriented graph $\Gamma$ on $3n$ vertices, or equivalently $|\cH(\Gamma)| \ge 2n^3 - 3n^2 + n$.
+Equality is attained for every $n$ by the balanced blow-up of the directed triangle $\Cthree$.
+By padding any $\Cfour$-free oriented graph on an arbitrary number $N$ of vertices with $3\lceil N/3\rceil - N \in \{0,1,2\}$ isolated vertices, it follows immediately that
+\[
+  54\,|\FDF(\Gamma)| \le (N+2)^2(5N+1),
+\]
+so $|\cH(\Gamma)|/\binom{N}{3} \ge \frac{4}{9} - O(N^{-1})$.
+This resolves the 1988 Fon-Der-Flaass conjecture in exact finite form for all $n$ and rules out counterexamples to Tur\'an's $(3,4)$-conjecture within the Fon-Der-Flaass family, while Tur\'an's general 1941 conjecture for arbitrary $K_4^{(3)}$-free $3$-graphs remains open.
+
+Shortly before the completion of this work, an independent unrefereed preprint by Bettens (2026) appeared on Zenodo announcing an asymptotic bound of $4/9 - o(1)$ via flag-algebra SDP certificates and Lean~4 formalization.
+Our work is entirely independent of that preprint, makes no use of flag algebras or SDP certificates, and establishes the stronger exact finite bound $2\,|\FDF(\Gamma)| \le n^2(5n-3)$ for every $n \in \mathbb{N}$, accompanied by an independent Lean~4 formalization.
+An exact triple-counting identity reduces the bound to $H(\Gamma) \le D(\Gamma)$, comparing a shadow functional $H$ with an out-degree dispersion $D$.
+We upper-bound $H$ through an optimizing core, parity-based core repair, and a multilinear peripheral discharging inequality (proving existence of a positive core directly via twin inflation and discrete quadratic convexity), and lower-bound $D$ via directed clone symmetrization reducing to a Ferrers-type nesting argument for an independent side---the sole point where $\Cfour$-freeness is used.
+The entire proof has been formalized and independently kernel-verified in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A central open problem in extremal combinatorics, posed by Tur\'an \cite{Turan1941,Turan1961} (see also the survey of Keevash \cite{Keevash2011}), asks for the minimum number of edges in a $3$-uniform hypergraph ($3$-graph) on $N$ vertices such that every $4$-element subset contains at least one edge; such a $3$-graph is called a \emph{Tur\'an $(3,4)$-graph}.
+Passing to complements, this is equivalent to maximizing the number of edges in a $K_4^{(3)}$-free $3$-graph on $N$ vertices.
+Tur\'an conjectured that the minimum asymptotic edge density of a $(3,4)$-graph is $\frac{4}{9}$ (equivalently $\pi(K_4^{(3)}) = \frac{5}{9}$), and on $3n$ vertices that the extremal edge count is $2n^3 - 3n^2 + n$ (equivalently at most $\frac{1}{2}n^2(5n-3)$ edges in a $K_4^{(3)}$-free $3$-graph).
+A notorious feature of this problem is the abundance of extremal constructions: beyond Tur\'an's original balanced $3$-partite example, Kostochka \cite{Kostochka1982} and Brown \cite{Brown1983} exhibited exponentially many non-isomorphic constructions attaining the same edge count.
+For general $K_4^{(3)}$-free $3$-graphs, the best known asymptotic upper bound on $\pi(K_4^{(3)})$ remains $0.561666$, obtained by Razborov \cite{Razborov2010} via flag algebras.
+
+In 1988, Fon-Der-Flaass \cite{FonDerFlaass1988} gave a unified description of all known extremal families.
+An \emph{oriented graph} is a pair $\Gamma = (V, E(\Gamma))$ with no loops and no opposite arcs (for all $u,v \in V$, $(u,u) \notin E(\Gamma)$, and $(u,v) \in E(\Gamma)$ implies $(v,u) \notin E(\Gamma)$).
+We say that $\Gamma$ is \emph{$\Cfour$-free} if it contains no induced directed $4$-cycle, i.e., no four distinct vertices $a,b,c,d \in V$ with arcs $a \to b \to c \to d \to a$ and no arcs between $\{a,c\}$ or between $\{b,d\}$.
+To any oriented graph $\Gamma$ on $V$, associate the $3$-graph
+\begin{equation}\label{eq:fdf-def}
+  \FDF(\Gamma) \coloneqq \Bigl\{ e \in \binom{V}{3} :
+    \Gamma[e] \text{ has no isolated vertex and no vertex of out-degree } 2 \Bigr\},
+\end{equation}
+and its complement $\cH(\Gamma) \coloneqq \binom{V}{3} \setminus \FDF(\Gamma)$.
+(Warning on conventions: Fon-Der-Flaass \cite{FonDerFlaass1988} and Razborov \cite{Razborov2011} write $G(\Gamma)$ or $\mathrm{FDF}(\Gamma)$ for the $(3,4)$-graph $\cH(\Gamma)$; here we reserve $\FDF(\Gamma)$ for the $K_4^{(3)}$-free $3$-graph \eqref{eq:fdf-def} to match the formalized statement, and $\cH(\Gamma)$ for its complementary $(3,4)$-graph.)
+
+Fon-Der-Flaass \cite{FonDerFlaass1988} proved that $\cH(\Gamma)$ is a $(3,4)$-graph (equivalently $\FDF(\Gamma)$ is $K_4^{(3)}$-free) whenever $\Gamma$ is $\Cfour$-free, and that every construction of Tur\'an, Brown, and Kostochka arises in this way.
+He also proved the lower bound $|\cH(\Gamma)| \ge (\frac{3}{7} - o(1))\binom{N}{3}$ and asked whether the gap between $\frac{3}{7}$ and $\frac{4}{9}$ could conceal a counterexample to Tur\'an's conjecture.
+Razborov \cite{Razborov2011} formulated the sharp bound $\frac{4}{9}(1-o(1))$ as the \emph{Fon-Der-Flaass conjecture}, improved the unconditional lower bound to $\frac{7}{16}(1-o(1))$ using flag algebras, and established the optimal bound $\frac{4}{9}(1-o(1))$ under additional structural hypotheses (when the underlying undirected graph is complete multipartite or has edge density at least $\frac{2}{3} - \varepsilon$).
+Phan \cite{Phan2025} recently gave a short elementary proof of the $\frac{7}{16}(1-o(1))$ bound.
+Shortly before the completion of this work, an independent unrefereed preprint by Bettens \cite{Bettens2026} appeared on Zenodo announcing an asymptotic bound of $\frac{4}{9} - o(1)$ via oriented-graph flag-algebra SDP certificates and Lean~4 formalization.
+Our work is entirely independent of that preprint, makes no use of flag algebras, SDP certificates, or external stability theorems, and makes two distinct contributions:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item we establish the stronger \emph{exact finite bound} $2\,|\FDF(\Gamma)| \le n^2(5n-3)$ (zero error term, valid for every $n \in \mathbb{N}$); and
+  \item we give a self-contained, purely combinatorial structural proof (combining optimizing-core repair, directed clone symmetrization, and Ferrers nesting) together with an independent Lean~4 formalization.
+\end{enumerate}
+Table~\ref{tab:history} summarizes these developments.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\caption{Lower bounds on the edge density of Fon-Der-Flaass $(3,4)$-graphs $\cH(\Gamma)$ (equivalently, $1$ minus the upper bound on $\FDF(\Gamma)$).}
+\label{tab:history}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reference & Density lower bound & Regime & Method \\
+\midrule
+Fon-Der-Flaass \cite{FonDerFlaass1988} & $\frac{3}{7} - o(1) \approx 0.4286$ & Asymptotic & Elementary counting \\
+Razborov \cite{Razborov2011} & $\frac{7}{16} - o(1) = 0.4375$ & Asymptotic & Flag algebras ($\frac{4}{9}$ conditionally) \\
+Phan \cite{Phan2025} & $\frac{7}{16} - o(1) = 0.4375$ & Asymptotic & Elementary averaging \\
+Bettens \cite{Bettens2026} & $\frac{4}{9} - o(1) \approx 0.4444$ & Asymptotic & Oriented flag algebras / SDP \\
+\textbf{Present work} & \textbf{Exact, zero error ($\forall n$)} & \textbf{All $n$ \& all $N$} & \textbf{Pure combinatorics (no SDP)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our main result establishes the exact finite bound for every integer $n \ge 0$, without asymptotic error terms and without flag algebras or semidefinite programming.
+
+\begin{theorem}[Main Theorem \lean{TargetFonDerFlaassConjecture}]\label{thm:main}
+For every integer $n \ge 0$ and every $\Cfour$-free oriented graph $\Gamma$ on $3n$ vertices,
+\begin{equation}\label{eq:main}
+  2\,|\FDF(\Gamma)| \le n^2(5n-3).
+\end{equation}
+Equivalently, the complementary Tur\'an $(3,4)$-graph $\cH(\Gamma) = \binom{V(\Gamma)}{3} \setminus \FDF(\Gamma)$ satisfies
+\begin{equation}\label{eq:main-comp}
+  |\cH(\Gamma)| \ge 2n^3 - 3n^2 + n.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Sharpness]\label{rem:sharp}
+Equality holds in \eqref{eq:main} and \eqref{eq:main-comp} for every $n \ge 0$.
+Take the balanced blow-up of the directed triangle $\Cthree$: partition $3n$ vertices into three independent sets $V_1, V_2, V_3$ of size $n$ each, and orient all edges from $V_1$ to $V_2$, from $V_2$ to $V_3$, and from $V_3$ to $V_1$.
+This oriented graph is $\Cfour$-free (its undirected shadow is complete $3$-partite, so any $4$-set contains two vertices from the same part, which cannot be opposite in an induced $\Cfour$ since their neighborhoods agree, nor adjacent since parts are independent).
+A triple $e$ belongs to $\FDF(\Gamma)$ precisely if it meets all three parts (giving $n^3$ directed triangles) or consists of two vertices in $V_i$ and one vertex in $V_{i+1}$ (giving $3n\binom{n}{2} = \frac{3}{2}n^2(n-1)$ triples with two arcs converging on a sink).
+Thus $|\FDF(\Gamma)| = n^3 + \frac{3}{2}n^2(n-1) = \frac{1}{2}n^2(5n-3)$ and $|\cH(\Gamma)| = \binom{3n}{3} - \frac{1}{2}n^2(5n-3) = 2n^3 - 3n^2 + n$.
+\end{remark}
+
+Adding at most two isolated vertices immediately extends Theorem~\ref{thm:main} to arbitrary vertex counts $N$ with an explicit $O(N^{-1})$ density error.
+
+\begin{corollary}[Arbitrary vertex counts \lean{Corollaries.lean}]\label{cor:any-N}
+For every integer $N \ge 0$ and every $\Cfour$-free oriented graph $\Gamma$ on $N$ vertices, letting $n = \lceil N/3 \rceil$,
+\begin{equation}\label{eq:cor-ceil}
+  2\,|\FDF(\Gamma)| \le n^2(5n-3)
+\end{equation}
+and
+\begin{equation}\label{eq:cor-poly}
+  54\,|\FDF(\Gamma)| \le (N+2)^2(5N+1) = 5N(N-1)(N-2) + 36N^2 + 14N + 4.
+\end{equation}
+In particular, for every $N \ge 3$, the complementary $(3,4)$-graph $\cH(\Gamma)$ satisfies
+\begin{equation}\label{eq:cor-dens}
+  \frac{|\cH(\Gamma)|}{\binom{N}{3}} \ge \frac{4}{9} - \frac{36N^2 + 14N + 4}{9N(N-1)(N-2)} = \frac{4}{9} - O\!\left(\frac{1}{N}\right).
+\end{equation}
+\end{corollary}
+
+We emphasize the exact scope of Theorem~\ref{thm:main} and Corollary~\ref{cor:any-N}: they eliminate every potential counterexample to Tur\'an's $(3,4)$-conjecture arising from the Fon-Der-Flaass construction, but Tur\'an's 1941 conjecture for arbitrary $K_4^{(3)}$-free $3$-graphs remains open.
+
+\subsection*{Overview of the proof}
+The entire argument is discrete, finite, and self-contained, organized around five components summarized in Figure~\ref{fig:arch}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=5pt, minimum width=3.1cm},
+  arr/.style={-{Stealth[length=5pt]}, semithick}
+]
+  \node[box] (red) at (0,0) {\textbf{\S2. Global Identity}\\ $2|\FDF|-n^2(5n{-}3)=H-D$};
+  \node[box] (core) at (-3.7,-1.9) {\textbf{\S3--\S4. Core \& Periphery}\\ Upper bounds $(U_1),(U_2)$\\ on $H$ via parity repair};
+  \node[box] (ex) at (-3.7,-4.0) {\textbf{\S5. Core Existence}\\ Twin inflation + discrete\\ quadratic convexity};
+  \node[box] (fer) at (3.7,-1.9) {\textbf{\S6. Ferrers Nesting}\\ Independent side $b=0$\\ (sole use of $\Cfour$-free)};
+  \node[box] (clo) at (3.7,-4.0) {\textbf{\S7. Clone Symmetrization}\\ Combined potential drift\\ yields $(D_0),(D_1)$ on $Q$};
+  \node[box] (fin) at (0,-5.9) {\textbf{\S8. Scalar Closure}\\ Exact polynomial proof ($r \ge 40$)\\ \& convex-endpoint check ($2 \le r \le 39$)};
+
+  \draw[arr] (red) -- (core);
+  \draw[arr] (red) -- (fer);
+  \draw[arr] (core) -- (ex);
+  \draw[arr] (fer) -- (clo);
+  \draw[arr] (ex) -- (fin);
+  \draw[arr] (core.west) -- ++(-0.55,0) |- (fin.west);
+  \draw[arr] (clo) -- (fin);
+\end{tikzpicture}
+\caption{Logical dependency of the five proof components leading to $H(\Gamma) \le D(\Gamma)$.}
+\label{fig:arch}
+\end{figure}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Global reduction (\S\ref{sec:reduction}):} Counting ordered FDF triples directly gives $2|\FDF(\Gamma)| - n^2(5n-3) = H(\Gamma) - D(\Gamma)$, where $H(\Gamma)$ depends only on the undirected shadow of $\Gamma$ and $D(\Gamma) \ge 0$ measures the dispersion of out-degrees around $n$. Thus it suffices to show $H(\Gamma) \le D(\Gamma)$ whenever $H(\Gamma) > 0$.
+  \item \emph{Optimizing core, parity repair, and peripheral discharging (\S\ref{sec:core}--\S\ref{sec:outer}):} Given a ``positive core'' $(A,B)$ of disjoint vertex sets of sizes $n+\alpha, n+\beta$ ($\alpha,\beta > 0$) with core score $p = \alpha\beta - e > 0$ (where $e$ counts internal edges of $A,B$ and missing cross edges), maximizing $P = (\alpha+\beta)p$ yields sharp local error-degree caps $D_A, D_B$ and a subset-extension quadratic inequality on the exterior $C = V \setminus (A \cup B)$. Repairing $A \cup B$ to $K_{A,B}$ changes $H$ cleanly in terms of odd-edge triple parity, and a weighted discharging flow on $C$ yields two sharp upper bounds $(U_1)$ and $(U_2)$ on $H$ depending only on the undirected shadow.
+  \item \emph{Existence of a positive core (\S\ref{sec:existence}):} Without invoking any external theorem, we prove that $H(\Gamma) > 0$ forces a positive core: inflate every vertex into $t = 3N^2+1$ twins, maximize $H$ over core-free oriented graphs on $3nt$ vertices, deduce via discrete quadratic convexity of single-vertex copying that the shadow is complete multipartite (where $H \le 0$ if no two parts exceed $nt$), and round each twin fiber back to $\Gamma$.
+  \item \emph{Directed dispersion bounds (\S\ref{sec:ferrers}--\S\ref{sec:clone}):} Restricting $D$ to the core gives $D \ge Q = \sum_{v \in A\cup B} \pos{r - h_v}\pos{r - 1 - h_v}$ with $r = \alpha+\beta$. When $B$ is independent, sorting $A$ by filled out-degree, applying an exact column-bubble transport identity, and using $\Cfour$-freeness to control $2$-path inversions yields $3Q \ge r(r-1)(2r-1) - 6(r-1)e$. For general $B$, directed clone symmetrization tracks a combined potential $\Psi$ incorporating $\Phi(B) = \sum_{v \in B} d_{B}(v)^2 - 3t_B$, yielding two lower bounds $(D_0)$ and $(D_1)$ on $Q$.
+  \item \emph{Scalar closure (\S\ref{sec:closure}):} For $r \ge 40$, combining $(U_1)$, $(D_0)$, and a global Cauchy--Schwarz bound on $D$ reduces the contradiction $H > D$ to a single explicit nonnegative polynomial identity. For $2 \le r \le 39$, shifting by $2(n-r)\min(a,b)$ eliminates $n$ completely, and convexity in $k = \min(a,b)$ reduces the entire finite regime to $9{,}517$ exact integer endpoint checks certified directly inside the Lean~4 kernel.
+\end{enumerate}
+
+The entire proof has been formalized in Lean~4 (75 source modules, 7{,}187 lines) and independently checked by the Lean~4 kernel (\texttt{{-}{-}trust=0}) and the standalone \texttt{leck} verifier using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); see \S\ref{sec:formal}.
+Throughout the paper, parenthetical tags such as \lean{globalLocal\_eq} indicate the corresponding declarations in the Lean formalization.
+
+
+\section{Global Algebraic Reduction}\label{sec:reduction}
+
+Throughout this section and the rest of the paper, let $\Gamma$ be an oriented graph on a finite vertex set $V$ of size $N = 3n$ ($n \in \mathbb{Z}_{\ge 0}$).
+We write $u \to v$ if $(u,v) \in E(\Gamma)$, and let $G = \mathrm{adj}(\Gamma)$ denote the underlying simple undirected shadow graph, writing $u \sim v$ if $u \to v$ or $v \to u$.
+For any subset $S \subseteq V$ and vertex $u \in V$, let
+\[
+  o_S(u) \coloneqq \sum_{v \in S} \ind{u \to v}, \qquad
+  d_S(u) \coloneqq \sum_{v \in S} \ind{u \sim v}
+\]
+denote the out-degree in $\Gamma$ and degree in $G$ relative to $S$, writing $o_u = o_V(u)$ and $d_u = d_V(u)$ when $S = V$.
+Let
+\[
+  M \coloneqq \sum_{u \in V} o_u = |E(\Gamma)|, \qquad
+  T \coloneqq \frac{1}{6}\sum_{u,v,w \in V} \ind{u \sim v}\ind{u \sim w}\ind{v \sim w}
+\]
+be the number of arcs (equivalently undirected shadow edges) and the number of undirected triangles in $G$.
+Notice that $\sum_{u \in V} d_u = 2M$.
+
+Define the \emph{shadow functional} $H(\Gamma)$ and the \emph{out-degree dispersion} $D(\Gamma)$ by
+\begin{align}
+  H(\Gamma) &\coloneqq \sum_{v \in V} d_v^2 - 2nM - 4T - 2n^3, \label{eq:def-H}\\
+  D(\Gamma) &\coloneqq \sum_{v \in V} (n - o_v)(n - o_v - 1). \label{eq:def-D}
+\end{align}
+(In the Lean development \lean{Basic}, $3H(\Gamma)$ is stored as the integer $\texttt{h3} = 3\sum d_v^2 - 6nM - 2(6T) - 6n^3$ so that all identities remain integral without dividing by~$3$.)
+
+We write $\mathrm{good}(u,v,w)$ for the predicate that $u,v,w \in V$ are pairwise distinct and $\{u,v,w\} \in \FDF(\Gamma)$.
+
+\begin{lemma}[Pointwise ordered-triple identity \lean{globalLocal\_eq}]\label{lem:global-local}
+For every oriented graph $\Gamma$ and all $u,v,w \in V$ (not necessarily distinct), writing $e_{xy} = \ind{x \sim y}$ and $a_{xy} = \ind{x \to y}$,
+\begin{align}
+  \ind{\mathrm{good}(u,v,w)}
+  &= (e_{uv}e_{uw} + e_{vu}e_{vw} + e_{wu}e_{wv}) - 2e_{uv}e_{uw}e_{vw} \notag\\
+  &\quad - (a_{uv}a_{uw} + a_{vu}a_{vw} + a_{wu}a_{wv})
+   - (\ind{u=v}a_{uw} + \ind{u=w}a_{uv} + \ind{v=w}a_{vu}). \label{eq:local-id}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Because $\Gamma$ is oriented, $e_{xx} = a_{xx} = 0$ and $e_{xy} = a_{xy} + a_{yx}$ for all $x,y$.
+If $u=v=w$, both sides vanish.
+If $u=v\neq w$, the left-hand side is~$0$, while the right-hand side evaluates to $(0+0+e_{wu}^2) - 0 - (0+0+a_{wu}^2) - (a_{uw}+0+0) = e_{uw} - a_{wu} - a_{uw} = 0$; the cases $u=w\neq v$ and $v=w\neq u$ are identical by symmetry.
+
+Suppose now that $u,v,w$ are pairwise distinct, so the diagonal term vanishes.
+Let $m_3 \in \{0,1,2,3\}$ be the number of shadow edges induced on $\{u,v,w\}$.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $m_3 \le 1$, then $\{u,v,w\}$ contains an isolated vertex, so both sides are~$0$.
+  \item If $m_3 = 2$, say $u \sim v$ and $u \sim w$ with $v \not\sim w$, then $e_{uv}e_{uw} + e_{vu}e_{vw} + e_{wu}e_{wv} = 1$, $e_{uv}e_{uw}e_{vw} = 0$, and $a_{uv}a_{uw} + a_{vu}a_{vw} + a_{wu}a_{wv} = a_{uv}a_{uw}$, which equals~$1$ precisely when $u$ has out-degree~$2$ in $\Gamma[\{u,v,w\}]$ and~$0$ otherwise. Thus the right-hand side equals $\ind{\mathrm{good}(u,v,w)}$.
+  \item If $m_3 = 3$, then the undirected part evaluates to $3 - 2 = 1$, while the directed sum $a_{uv}a_{uw} + a_{vu}a_{vw} + a_{wu}a_{wv}$ equals~$0$ if $\Gamma[\{u,v,w\}]$ is a directed $3$-cycle (all out-degrees~$1$) and~$1$ if it is a transitive tournament (unique source of out-degree~$2$). Again both sides agree. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Global reduction \lean{globalSum3\_eq, globalCount\_eq, globalBound\_of\_ineq}]\label{prop:global-red}
+For every oriented graph $\Gamma$ on $3n$ vertices,
+\begin{equation}\label{eq:6fdf}
+  6\,|\FDF(\Gamma)| = 3\sum_{v \in V} d_v^2 - 12T - 3\sum_{v \in V} o_v^2 - 3M
+\end{equation}
+and
+\begin{equation}\label{eq:fdf-H-D}
+  2\,|\FDF(\Gamma)| - n^2(5n-3) = H(\Gamma) - D(\Gamma).
+\end{equation}
+Furthermore, $D(\Gamma) \ge 0$, so Theorem~\ref{thm:main} is equivalent to proving $H(\Gamma) \le D(\Gamma)$ for all $\Cfour$-free oriented graphs $\Gamma$ on $3n$ vertices with $H(\Gamma) > 0$.
+\end{proposition}
+
+\begin{proof}
+Each unordered triple in $\FDF(\Gamma)$ has $6$ ordered permutations, so summing \eqref{eq:local-id} over all $(u,v,w) \in V^3$ yields
+\[
+  6\,|\FDF(\Gamma)| = 3\sum_{u \in V} d_u^2 - 2(6T) - 3\sum_{u \in V} o_u^2 - 3\sum_{u,w \in V} a_{uw}
+  = 3\sum_{u \in V} d_u^2 - 12T - 3\sum_{u \in V} o_u^2 - 3M,
+\]
+giving \eqref{eq:6fdf}.
+Expanding \eqref{eq:def-D} over $|V| = 3n$ gives \lean{globalDeficit\_eq}
+\[
+  D(\Gamma) = \sum_{v \in V} \bigl(n^2 - n - (2n-1)o_v + o_v^2\bigr)
+  = 3n(n^2 - n) - (2n-1)M + \sum_{v \in V} o_v^2.
+\]
+Therefore,
+\begin{align*}
+  3H(\Gamma) - 3D(\Gamma)
+  &= \Bigl(3\sum_v d_v^2 - 6nM - 12T - 6n^3\Bigr)
+   - \Bigl(9n^3 - 9n^2 - 6nM + 3M + 3\sum_v o_v^2\Bigr) \\
+  &= 3\sum_v d_v^2 - 12T - 3\sum_v o_v^2 - 3M - 15n^3 + 9n^2 \\
+  &= 6\,|\FDF(\Gamma)| - 3n^2(5n-3),
+\end{align*}
+which divides by~$3$ to give \eqref{eq:fdf-H-D}.
+Since $n - o_v \in \mathbb{Z}$, every summand $(n-o_v)(n-o_v-1) \ge 0$, so $D(\Gamma) \ge 0$ \lean{deficit\_nonneg}.
+In particular, \eqref{eq:main} holds automatically whenever $H(\Gamma) \le 0$ (including $n=0$).
+\end{proof}
+
+We can already record the short deduction of Corollary~\ref{cor:any-N} from Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:any-N} assuming Theorem~\ref{thm:main}]
+Let $n = \lceil N/3 \rceil = \lfloor (N+2)/3 \rfloor$, so $N \le 3n \le N+2$.
+Form an oriented graph $\Gamma'$ on $3n$ vertices by adjoining $3n - N \in \{0,1,2\}$ isolated vertices (having no incident arcs) to $\Gamma$.
+Clearly $\Gamma'$ is oriented, and it remains $\Cfour$-free because every vertex in a directed $4$-cycle has degree at least~$2$ and hence must lie in $V(\Gamma)$.
+Every triple $e \in \FDF(\Gamma)$ remains in $\FDF(\Gamma')$ (and no triple containing a newly added isolated vertex belongs to $\FDF(\Gamma')$), so $|\FDF(\Gamma)| = |\FDF(\Gamma')|$.
+Applying Theorem~\ref{thm:main} to $\Gamma'$ immediately gives \eqref{eq:cor-ceil}.
+
+For \eqref{eq:cor-poly}, if $N=0$ then $|\FDF(\Gamma)| = 0$ and the bound is $0 \le 4$.
+If $N \ge 1$, then $n \ge 1$, so $3 \le 3n \le N+2$ and $5(3n) - 9 \ge 6 > 0$.
+Multiplying \eqref{eq:cor-ceil} by $27$ gives
+\[
+  54\,|\FDF(\Gamma)| \le 27\,n^2(5n-3) = (3n)^2\bigl(5(3n) - 9\bigr) \le (N+2)^2\bigl(5(N+2) - 9\bigr) = (N+2)^2(5N+1).
+\]
+Expanding gives $(N+2)^2(5N+1) = 5N^3 + 21N^2 + 24N + 4 = 5N(N-1)(N-2) + 36N^2 + 14N + 4$.
+Since $54\binom{N}{3} = 9N(N-1)(N-2)$ and $|\cH(\Gamma)| = \binom{N}{3} - |\FDF(\Gamma)|$, subtracting from $9N(N-1)(N-2)$ gives
+\[
+  54\,|\cH(\Gamma)| \ge 4N(N-1)(N-2) - (36N^2 + 14N + 4),
+\]
+and dividing by $54\binom{N}{3}$ for $N \ge 3$ yields \eqref{eq:cor-dens}.
+\end{proof}
+
+
+\section{The Optimizing Core, Degree--Triangle Bounds, and Parity Repair}\label{sec:core}
+
+We now turn to the upper bound on the shadow functional $H(\Gamma)$.
+Notice that $H(\Gamma)$ depends solely on the undirected shadow $G = \mathrm{adj}(\Gamma)$; accordingly, nothing in Sections~\ref{sec:core}--\ref{sec:existence} uses the $\Cfour$-free hypothesis.
+
+\subsection{Positive cores and local error-degree caps}
+For any disjoint subsets $A, B \subseteq V$, set
+\[
+  |A| = n + \alpha, \qquad |B| = n + \beta, \qquad r \coloneqq \alpha + \beta, \qquad C \coloneqq V \setminus (A \cup B),
+\]
+so $|C| = c \coloneqq n - r$.
+Write $a \coloneqq e_G(A)$ and $b \coloneqq e_G(B)$ for the numbers of undirected shadow edges inside $A$ and $B$ respectively, and
+\[
+  m \coloneqq \bar{e}_G(A,B) = \sum_{u \in A}\sum_{v \in B} \ind{u \not\sim v}
+\]
+for the number of missing cross edges between $A$ and $B$.
+Set
+\[
+  e \coloneqq a + b + m, \qquad k \coloneqq \min(a,b), \qquad
+  p(A,B) \coloneqq \alpha\beta - e, \qquad P(A,B) \coloneqq r\,p(A,B).
+\]
+We call $(A,B)$ a \emph{positive core} \lean{hasCore} if $A, B \subseteq V$ are disjoint, $\alpha > 0$, $\beta > 0$, and $p(A,B) > 0$.
+Let $J = J(G; A, B)$ be the \emph{error graph} \lean{jj, coreJ} on $U \coloneqq A \cup B$ whose edges are the internal shadow edges inside $A$ or inside $B$ together with the missing cross edges between $A$ and $B$; thus $J$ has $e$ undirected edges ($2e$ ordered pairs) \lean{coreJ\_arcs\_adj}.
+Denote the degree of $v \in U$ in $J$ by $\delta_v \coloneqq \deg_J(v)$, and the number of triangles in $J$ by $t_J$.
+
+\begin{lemma}[Maximizing core and local error degrees \lean{coord\_opt, coord\_delta, coord\_bounds}]\label{lem:core-caps}
+Suppose $\Gamma$ admits a positive core.
+Choose disjoint $A, B \subseteq V$ maximizing $P(A,B)$ over all disjoint pairs $(X,Y)$ with $|X| \ge n$ and $|Y| \ge n$.
+Then $(A,B)$ is a positive core ($\alpha, \beta > 0$ and $p = \alpha\beta - e > 0$).
+Setting
+\begin{equation}\label{eq:DA-DB}
+  d \coloneqq \left\lfloor \frac{p}{r-1} \right\rfloor, \qquad
+  D_A \coloneqq \beta + d, \qquad D_B \coloneqq \alpha + d,
+\end{equation}
+we have:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item $\delta_v \le D_A$ for every $v \in A$, and $\delta_v \le D_B$ for every $v \in B$;
+  \item $0 \le d \le \min(\alpha,\beta)$, and hence $0 < D_i \le r$ and $e \le D_i(r - D_i)$ for both $i \in \{A, B\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since a positive core exists, the maximum value of $P$ is strictly positive.
+For any maximizer $(A,B)$, we have $r = \alpha + \beta \ge 0$ and $P(A,B) = rp > 0$, forcing $r > 0$ and $p > 0$.
+Because $e \ge 0$, we obtain $\alpha\beta > e \ge 0$, which together with $\alpha, \beta \ge 0$ forces $\alpha > 0$ and $\beta > 0$ (hence $r \ge 2$).
+
+For (i), let $v \in A$ and set $A' = A \setminus \{v\}$.
+Then $|A'| = n + \alpha - 1 \ge n$, so $(A', B)$ is admissible even when $\alpha = 1$.
+Deleting $v$ reduces $a$ by $d_A(v)$ and $m$ by $|B| - d_B(v)$, so $e(A',B) = e - \delta_v$ and hence \lean{score\_erase\_left}
+\[
+  p(A', B) = (\alpha - 1)\beta - (e - \delta_v) = p - \beta + \delta_v.
+\]
+Maximality of $P(A,B)$ gives $(r-1)(p - \beta + \delta_v) = P(A',B) \le P(A,B) = rp$, which simplifies to $(r-1)(\delta_v - \beta) \le p$.
+Since $\delta_v - \beta \in \mathbb{Z}$ and $r - 1 \ge 1$, we get $\delta_v \le \beta + \lfloor p/(r-1)\rfloor = D_A$.
+The bound $\delta_v \le D_B$ for $v \in B$ follows by symmetry.
+
+For (ii), $p > 0$ and $r - 1 \ge 1$ imply $d \ge 0$ and $D_A \ge \beta > 0$.
+Since $e \ge 0$ and $\beta \le r - 1$, we have $d(r-1) \le p = \alpha\beta - e \le \alpha(r-1)$, whence $d \le \alpha$ and $D_A = \beta + d \le \alpha + \beta = r$.
+Moreover, using $p \ge d(r-1) = d(\alpha+\beta-1)$ and $0 \le d \le \alpha$ (with $\alpha \ge 1$),
+\[
+  D_A(r - D_A) - e = (\beta+d)(\alpha-d) - e = p + d(\alpha - \beta - d) \ge d(2\alpha - 1 - d) \ge 0.
+\]
+Swapping $\alpha$ and $\beta$ yields the same inequalities for $D_B$.
+\end{proof}
+
+\subsection{A general degree--triangle bound}
+For any simple undirected graph $R$ on a finite set $S$ with $f$ edges and $t$ triangles, define
+\[
+  \Phi(R) \coloneqq \sum_{u \in S} d_R(u)^2 - 3t.
+\]
+(In Lean \lean{Basic}, $\texttt{phi2}\, R\, S = 2\Phi(R) = 2\sum_{u \in S} d_R(u)^2 - 6t$.)
+
+\begin{lemma}[Degree--triangle inequality \lean{core\_phi2\_le, corePhi\_total, coreZ\_sides}]\label{lem:phi}
+Let $R$ be a simple graph on $S$ with $f$ edges, $t$ triangles, and maximum degree at most $K > 0$. Then
+\begin{equation}\label{eq:phi-bound}
+  \Phi(R) \le Kf + \frac{f^2}{K}.
+\end{equation}
+Consequently, for a maximizing core $(A,B)$ as in Lemma~\ref{lem:core-caps}, setting $Z(J) \coloneqq \sum_{v \in A\cup B} \delta_v^2 - 4t_J$, we have
+\begin{equation}\label{eq:Z-total}
+  Z(J) \le \Phi(J) \le r e,
+\end{equation}
+and, writing $\Phi(A) = \Phi(G[A])$ and $\Phi(B) = \Phi(G[B])$,
+\begin{equation}\label{eq:Z-sides}
+  Z(J) \le \Phi(A) + \Phi(B) + 2(D_A + D_B - 1)m, \qquad
+  \Phi(A) \le D_A a + \frac{a^2}{D_A}, \qquad
+  \Phi(B) \le D_B b + \frac{b^2}{D_B}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each vertex $u \in S$ and every ordered pair $(v,w) \in S^2$, the Boolean inequality
+\[
+  \ind{u \sim v}\ind{v \sim w} + \ind{u \sim w}\ind{v \sim w} \le \ind{v \sim w} + \ind{u \sim v}\ind{u \sim w}\ind{v \sim w}
+\]
+holds (check all eight truth assignments).
+Summing over $(v,w) \in S^2$ gives $2\sum_{v \in N_R(u)} d_R(v) \le 2f + 2t_u$, where $t_u$ is the number of triangles containing $u$.
+Multiplying by $d_R(u) \ge 0$, summing over $u \in S$, and using $d_R(u) \le K$ on the triangle term yields
+\begin{align*}
+  W &\coloneqq \sum_{u,v \in S} \ind{u \sim v}\, d_R(u)d_R(v)
+     = \sum_{u \in S} d_R(u)\sum_{v \in N_R(u)} d_R(v) \\
+    &\le \sum_{u \in S} d_R(u)(f + t_u)
+     \le 2f^2 + K\sum_{u \in S} t_u = 2f^2 + 3Kt.
+\end{align*}
+On the other hand, $(K - d_R(u))(K - d_R(v)) \ge 0$ gives $K(d_R(u) + d_R(v)) \le K^2 + d_R(u)d_R(v)$ for every $u,v \in S$.
+Summing over all ordered edges $(u,v)$ of $R$ yields
+\[
+  2K\sum_{u \in S} d_R(u)^2 \le 2K^2 f + W \le 2K^2 f + 2f^2 + 3Kt.
+\]
+Subtracting $6Kt$ and using $3Kt \ge 0$ gives $2K\Phi(R) \le 2K^2 f + 2f^2 - 3Kt \le 2K^2 f + 2f^2$, which is \eqref{eq:phi-bound}.
+
+For \eqref{eq:Z-total}, apply \eqref{eq:phi-bound} to $J$ with $K = \max(D_A, D_B)$.
+By Lemma~\ref{lem:core-caps}(ii), $0 < K \le r$ and $e \le K(r-K)$, so $K + e/K \le r$, whence $Z(J) = \Phi(J) - t_J \le \Phi(J) \le Ke + e^2/K \le re$.
+
+For \eqref{eq:Z-sides}, the individual bounds on $\Phi(A)$ and $\Phi(B)$ follow directly from \eqref{eq:phi-bound} since $d_A(u) \le \delta_u \le D_A$ on $A$ and $d_B(v) \le \delta_v \le D_B$ on $B$.
+Moreover, for every $u \in A$, writing $\delta_u = d_A(u) + m_u$ with $m_u = \bar{d}_B(u) \ge 0$ and $d_A(u) + m_u \le D_A$, we have the elementary integer inequality \lean{core\_sq\_add\_le}
+\[
+  (d_A(u) + m_u)^2 - d_A(u)^2 = m_u(2d_A(u) + m_u) \le m_u(2D_A - 1)
+\]
+(trivially for $m_u = 0$, and for $m_u \ge 1$ because $2d_A(u) + m_u \le 2(d_A(u)+m_u) - 1 \le 2D_A - 1$).
+Summing over $u \in A$ and symmetrically over $v \in B$ gives \lean{coreJ\_squares\_split}
+\[
+  \sum_{v \in A \cup B} \delta_v^2 \le \sum_{u \in A} d_A(u)^2 + \sum_{v \in B} d_B(v)^2 + (2D_A + 2D_B - 2)m.
+\]
+Since every triangle inside $A$ or inside $B$ is also a triangle of $J$, we have $t_J \ge t_A + t_B$ \lean{coreJ\_tri6\_split}, and therefore $Z(J) \le \Phi(J) \le \Phi(A) + \Phi(B) + 2(D_A + D_B - 1)m$.
+\end{proof}
+
+\subsection{Odd-triple representation and core repair}
+For any simple undirected graph $R$ on a vertex set $S$, define its \emph{ordered odd-triple count} \lean{coreOdd6}
+\[
+  \Odd(R, S) \coloneqq \sum_{u,v,w \in S} \ind{\text{an odd number of } R(u,v),\, R(u,w),\, R(v,w) \text{ hold}}.
+\]
+Note that for booleans $p,q,r$, the parity indicator expands identically as \lean{coreOddBit\_eq}
+\[
+  \ind{p \oplus q \oplus r} = \ind{p} + \ind{q} + \ind{r} - 2\bigl(\ind{p}\ind{q} + \ind{p}\ind{r} + \ind{q}\ind{r}\bigr) + 4\ind{p}\ind{q}\ind{r}.
+\]
+Summing over $(u,v,w) \in S^3$ yields \lean{coreOdd6\_eq}
+\begin{equation}\label{eq:odd6-eq}
+  \Odd(R, S) = 3|S|\cdot 2e(R) - 6\sum_{v \in S} d_R(v)^2 + 24\, t(R).
+\end{equation}
+Comparing \eqref{eq:odd6-eq} with \eqref{eq:def-H} when $|S| = 3n$, we obtain the key parity reformulation of $H$ \lean{coreH6\_eq}:
+\begin{equation}\label{eq:6H-odd}
+  6H(R) = 6n\, e(R) - \Odd(R, V) - 12n^3.
+\end{equation}
+
+Now repair the core $A \cup B$ inside the undirected shadow $G$: let $G' = \mathrm{coreFix}(G, A, B)$ be the simple graph on $V$ obtained from $G$ by deleting all internal edges inside $A$ and $B$, adding all missing cross edges between $A$ and $B$ (so $G'[A \cup B] = K_{A,B}$), and leaving all edges incident with $C$ unchanged.
+For each $z \in C$, let $M_z \coloneqq \{v \in A \cup B : z \not\sim v\}$ be its non-neighborhood in the core, and set
+\[
+  a_z \coloneqq |M_z \cap A|, \qquad b_z \coloneqq |M_z \cap B|, \qquad u_z \coloneqq \min(a_z, b_z).
+\]
+
+\begin{proposition}[Core repair bound \lean{coreRepair\_sharp}]\label{prop:core-repair}
+Suppose $(A,B)$ is a core in $G$ with $|A| = n+\alpha$, $|B| = n+\beta$, $r = \alpha+\beta$, $|C| = n-r$, and $\delta_v \le r$ for every $v \in A \cup B$.
+Then
+\begin{equation}\label{eq:core-repair}
+  H(G') - H(G) \ge 2re + 2nm + 2(n-r)k - Z(J) - 2r\sum_{z \in C} u_z.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:6H-odd}, since $e(G') - e(G) = m - a - b$, we have
+\begin{equation}\label{eq:repair-start}
+  6\bigl(H(G') - H(G)\bigr) = 6n(m - a - b) + \bigl(\Odd(G, V) - \Odd(G', V)\bigr).
+\end{equation}
+Decompose $V^3 = (U \cup C)^3$ into triples with $3$, $2$, $1$, or $0$ vertices in $U = A \cup B$.
+Since $G'$ agrees with $G$ outside $U \times U$, triples with at most one vertex in $U$ contribute~$0$ to $\Odd(G, V) - \Odd(G', V)$ \lean{coreFix\_odd6\_sub}.
+
+\emph{Triples inside $U^3$:} Every triple $(u,v,w) \in U^3$ crosses the cut $(A,B)$ an even number of times ($0$ or $2$).
+Hence in $G'$, where adjacency on $U$ is the cut indicator, every triple in $U^3$ has even edge count, while the edge-count parity of $(u,v,w)$ in $G$ equals its edge-count parity in $J = G \triangle K_{A,B}$ \lean{coreOdd\_core\_change}.
+Thus the $U^3$-contribution is exactly
+\[
+  \Odd(J, U) = 3(2n+r)(2e) - 6\sum_{v \in U} \delta_v^2 + 24\, t_J = 6(2n+r)e - 6Z(J).
+\]
+
+\emph{Mixed triples with two vertices in $U$ and one in $C$:} By symmetry of the three slots, their total contribution is $3\sum_{z \in C} \sum_{u,v \in U} \mu(u,v,z)$, where $\mu(u,v,z)$ is the change in parity of $(u,v,z)$ from $G$ to $G'$.
+For fixed $z \in C$ and $(u,v) \in U^2$, if $(u,v) \notin E(J)$ then $G(u,v) = G'(u,v)$ so $\mu(u,v,z) = 0$.
+If $(u,v) \in E(J)$, write $\chi_z(u,v) \coloneqq \ind{z \sim u \;\not\leftrightarrow\; z \sim v}$ for the indicator that $uv$ straddles $M_z$.
+Direct verification of the four truth values of $(G(u,z), G(v,z))$ gives \lean{coreOdd\_pair\_change}
+\[
+  \mu(u,v,z) =
+  \begin{cases}
+    2\chi_z(u,v) - 1 & \text{if } uv \text{ is a missing cross edge between } A \text{ and } B,\\
+    1 - 2\chi_z(u,v) & \text{if } uv \text{ is an internal edge inside } A \text{ or inside } B.
+  \end{cases}
+\]
+Observe that $\mu(u,v,z) + \ind{J(u,v)} \ge 0$ pointwise for every $(u,v) \in U^2$ \lean{core\_mix\_side}!
+Restricting the nonnegative sum $\sum_{u,v \in U} (\mu(u,v,z) + \ind{J(u,v)})$ to $T \times T$, where $T \in \{A, B\}$ is chosen to minimize $|M_z \cap T|$ (so $|M_z \cap T| = u_z$), yields
+\[
+  \sum_{u,v \in U} \mu(u,v,z) + 2e
+  \ge \sum_{u,v \in T} \bigl(2\ind{G(u,v)} - 2\ind{G(u,v)}\chi_z(u,v)\bigr).
+\]
+Now $\chi_z(u,v) \le \ind{z \not\sim u} + \ind{z \not\sim v}$, because an edge straddling $M_z$ has an endpoint in $M_z$.
+Since $d_T(u) \le \delta_u \le r$ for all $u \in T$, we get \lean{core\_diff\_sum\_bound}
+\[
+  \sum_{u,v \in T} \ind{G(u,v)}\chi_z(u,v)
+  \le 2\sum_{u \in T} d_T(u)\ind{z \not\sim u} \le 2r\, u_z.
+\]
+Hence, using $e_G(T) \ge \min(a,b) = k$,
+\[
+  \sum_{u,v \in U} \mu(u,v,z) \ge -2e + 4k - 4r\, u_z.
+\]
+Summing over $z \in C$ ($|C| = n-r$), multiplying by~$3$, and substituting into \eqref{eq:repair-start} gives
+\begin{align*}
+  6\bigl(H(G') - H(G)\bigr)
+  &\ge 6n(m - a - b) + 6(2n+r)e - 6Z(J) + 3(n-r)(-2e + 4k) - 12r\sum_{z \in C} u_z \\
+  &= 6n(m - a - b + e) + 12re + 12(n-r)k - 6Z(J) - 12r\sum_{z \in C} u_z \\
+  &= 12nm + 12re + 12(n-r)k - 6Z(J) - 12r\sum_{z \in C} u_z.
+\end{align*}
+Dividing by~$6$ establishes \eqref{eq:core-repair}.
+\end{proof}
+
+
+\section{The Peripheral Inequality and Shadow Upper Bounds}\label{sec:outer}
+
+We next bound $H(G')$ on the core-repaired graph $G' = \mathrm{coreFix}(G, A, B)$ in terms of the ideal complete tripartite value $H_0 = r\alpha\beta$, recovering the missing term $+2r\sum_{z \in C} u_z$ needed to cancel the penalty in Proposition~\ref{prop:core-repair}.
+
+\subsection{Subset extension and multilinear lifting}
+Assign to every exterior vertex $z \in C$ a sign $P(z) \in \{A, B\}$ by
+\[
+  P(z) = A \iff b_z \le a_z, \qquad P(z) = B \iff a_z < b_z
+\]
+\lean{outerType}, and set $s_z \coloneqq |a_z - b_z|$ \lean{outerSize}, so $u_z = \min(a_z, b_z)$ and $a_z + b_z = s_z + 2u_z$.
+Define the linear gain $\ell_z$ and pairwise sign $\sigma(z,w)$ on $C$ by \lean{outerDelta, outerBias}
+\[
+  \ell_z \coloneqq
+  \begin{cases}
+    n + d_A(z) - d_B(z) = |A| - s_z - \beta & \text{if } P(z) = A,\\
+    n + d_B(z) - d_A(z) = |B| - s_z - \alpha & \text{if } P(z) = B,
+  \end{cases}
+  \qquad
+  \sigma(z,w) \coloneqq
+  \begin{cases}
+    +1 & \text{if } P(z) = P(w),\\
+    -1 & \text{if } P(z) \neq P(w).
+  \end{cases}
+\]
+
+\begin{lemma}[Extension inequality and multilinear lifting \lean{coord\_extend, outerWeighted\_nonneg}]\label{lem:outer-weights}
+Let $(A,B)$ be a maximizing core as in Lemma~\ref{lem:core-caps}. Then for every $U \subseteq C$,
+\begin{equation}\label{eq:ext-subset}
+  \sum_{z \in U} 2\ell_z + \sum_{z,w \in U} \sigma(z,w)\ind{z \sim w} \ge 0.
+\end{equation}
+In particular, $\ell_z \ge 0$ for all $z \in C$.
+Moreover, for any integer $D > 0$ and any weights $w: C \to \{0,1,\dots,D\}$,
+\begin{equation}\label{eq:ext-weighted}
+  D\sum_{z \in C} 2w_z \ell_z + \sum_{z,w' \in C} w_z w_{w'} \sigma(z,w') \ind{z \sim w'} \ge 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given $U \subseteq C$, partition $U = X \sqcup Y$ where $X = \{z \in U : P(z) = A\}$ and $Y = \{z \in U : P(z) = B\}$, and form the extended core $(A \cup X, B \cup Y)$.
+Expanding $p(A,B) = n^2 - n(|A|+|B|) + e_G(A,B) - e_G(A) - e_G(B)$ \lean{score\_linear, score\_add} gives
+\begin{align*}
+  p(A \cup X, B \cup Y)
+  &= p(A,B) - \sum_{z \in X} \bigl(n + d_A(z) - d_B(z)\bigr) \\
+  &\quad - \sum_{z \in Y} \bigl(n + d_B(z) - d_A(z)\bigr) - e_G(X) - e_G(Y) + e_G(X,Y).
+\end{align*}
+Multiplying by~$2$ gives precisely
+\[
+  2\bigl(p(A,B) - p(A \cup X, B \cup Y)\bigr) = \sum_{z \in U} 2\ell_z + \sum_{z,w \in U} \sigma(z,w)\ind{z \sim w}.
+\]
+Because $|A \cup X| + |B \cup Y| - 2n = r + |U| \ge r > 0$ and $p(A,B) > 0$, the maximality $P(A \cup X, B \cup Y) \le P(A,B)$ forces $p(A \cup X, B \cup Y) \le p(A,B)$, proving \eqref{eq:ext-subset}.
+Taking $U = \{z\}$ gives $\ell_z \ge 0$.
+
+For \eqref{eq:ext-weighted}, denote the left-hand side by $F(w)$.
+Since $G$ has no loops, the diagonal coefficients $\sigma(z,z)\ind{z \sim z}$ vanish, so $F(w)$ is affine in each single coordinate $w_a$:
+\[
+  D\, F(w) = (D - w_a)\, F(w|_{w_a \leftarrow 0}) + w_a\, F(w|_{w_a \leftarrow D}).
+\]
+By induction on the number of coordinates $a \in C$ with $0 < w_a < D$, nonnegativity of $F$ on $\{0, D\}^C$ implies $F(w) \ge 0$ for all $w \in [0, D]^C$.
+When $w \in \{0, D\}^C$, setting $U = \{z \in C : w_z = D\}$ gives $F(w) = D^2\bigl(\sum_{z \in U} 2\ell_z + \sum_{z,w' \in U} \sigma(z,w')\ind{z \sim w'}\bigr) \ge 0$ by \eqref{eq:ext-subset}.
+\end{proof}
+
+\subsection{Exact peripheral expansion and compression}
+For any $z, w \in C$, let $\Delta(z,w) \coloneqq |M_z \triangle M_w| = \sum_{v \in U} \ind{z \sim v \;\not\leftrightarrow\; w \sim v}$ \lean{outerDiff}, and define the pair cost \lean{outerPair}
+\[
+  \mathrm{pair}(z,w) \coloneqq
+  \begin{cases}
+    n + r - \Delta(z,w) & \text{if } z \sim w,\\
+    \Delta(z,w) & \text{if } z \not\sim w.
+  \end{cases}
+\]
+
+\begin{lemma}[Exact peripheral expansion \lean{outer\_expand}]\label{lem:outer-expand}
+On the core-repaired graph $G'$,
+\begin{equation}\label{eq:outer-expand}
+\begin{aligned}
+  6\bigl(r\alpha\beta - H(G')\bigr)
+  &= 6\sum_{z \in C} \bigl((n+\alpha-\beta)a_z + (n-\alpha+\beta)b_z - (a_z - b_z)^2\bigr) \\
+  &\quad + 3\sum_{z,w \in C} \mathrm{pair}(z,w) + \Odd(G'[C], C).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $G'$ is complete bipartite on $U = A \cup B$ and agrees with $G$ outside $U^2$, we have
+\[
+  2e(G') = 2|A||B| + 2\sum_{z \in C} \bigl(d_A(z) + d_B(z)\bigr) + 2e(G'[C]).
+\]
+Moreover, $\Odd(G', U) = 0$, so decomposing $V^3 = (U \cup C)^3$ gives
+\[
+  \Odd(G', V) = 3\sum_{z \in C} \mathrm{Odd}^{(2)}(z) + 3\sum_{z,w \in C} \mathrm{Odd}^{(1)}(z,w) + \Odd(G'[C], C),
+\]
+where $\mathrm{Odd}^{(2)}(z) = \sum_{u,v \in U} \ind{G'(u,v) \oplus G'(u,z) \oplus G'(v,z)}$ and $\mathrm{Odd}^{(1)}(z,w) = \sum_{v \in U} \ind{G'(z,w) \oplus G'(z,v) \oplus G'(w,v)}$.
+\begin{itemize}[leftmargin=1.5em]
+  \item For fixed $z \in C$, counting pairs $(u,v) \in A^2, B^2, A\times B, B\times A$ directly \lean{outer\_odd\_one} yields
+  \[
+    \mathrm{Odd}^{(2)}(z) = 2\bigl(a_z(|A|-a_z) + b_z(|B|-b_z) + (|A|-a_z)(|B|-b_z) + a_z b_z\bigr).
+  \]
+  Subtracting $2n(d_A(z) + d_B(z)) = 2n(|A|-a_z + |B|-b_z)$ and substituting $|A| = n+\alpha$, $|B| = n+\beta$ gives
+  \begin{align*}
+    \mathrm{Odd}^{(2)}(z) - 2n\bigl(d_A(z)+d_B(z)\bigr)
+    &= 2\bigl((n+\alpha-\beta)a_z + (n-\alpha+\beta)b_z - (a_z-b_z)^2\bigr) \\
+    &\quad + 2\bigl(|A||B| - n(|A|+|B|)\bigr).
+  \end{align*}
+  \item For fixed $z, w \in C$, since $|U| = 2n+r$, if $z \sim w$ then $\mathrm{Odd}^{(1)}(z,w) = (2n+r) - \Delta(z,w)$, so $\mathrm{Odd}^{(1)}(z,w) - n = n+r - \Delta(z,w)$; if $z \not\sim w$ then $\mathrm{Odd}^{(1)}(z,w) = \Delta(z,w)$ \lean{outer\_odd\_two}. Thus $\mathrm{Odd}^{(1)}(z,w) - n\ind{z \sim w} = \mathrm{pair}(z,w)$ in both cases.
+\end{itemize}
+Substituting into $6H(G') = 6n\, e(G') - \Odd(G', V) - 12n^3$ (from \eqref{eq:6H-odd}) and using $|C| = n-r$ and $r = \alpha+\beta$, all constant terms combine to $6r\alpha\beta$, yielding \eqref{eq:outer-expand}.
+\end{proof}
+
+Next, we compress each missing set $M_z$ down to a pure subset $K_z$ lying entirely on the sign side of $z$.
+Specifically, for every $z \in C$, choose $K_z \subseteq M_z \cap A$ of cardinality $s_z = a_z - b_z$ if $P(z) = A$, and $K_z \subseteq M_z \cap B$ of cardinality $s_z = b_z - a_z$ if $P(z) = B$ \lean{outer\_choose\_missing}.
+Define the compressed pair cost
+\[
+  f(z,w) \coloneqq
+  \begin{cases}
+    n + r - |K_z \triangle K_w| & \text{if } z \sim w,\\
+    |K_z \triangle K_w| & \text{if } z \not\sim w.
+  \end{cases}
+\]
+
+\begin{lemma}[Missing-set compression \lean{outerDist\_comp, outer\_point\_exact}]\label{lem:outer-compress}
+For every $z, w \in C$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item $(n+\alpha-\beta)a_z + (n-\alpha+\beta)b_z - (a_z - b_z)^2 = s_z \ell_z + 2n u_z$;
+  \item $f(z,w) \le \mathrm{pair}(z,w) + 2u_z + 2u_w$.
+\end{enumerate}
+Consequently,
+\begin{equation}\label{eq:compress-surplus}
+  6\bigl(r\alpha\beta - H(G')\bigr) - 12r\sum_{z \in C} u_z
+  \ge 6\sum_{z \in C} s_z \ell_z + 3\sum_{z,w \in C} f(z,w) + \Odd(G'[C], C).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For (i), assume $P(z) = A$, so $b_z \le a_z$, $u_z = b_z$, $s_z = a_z - b_z$, and $\ell_z = n + \alpha - s_z - \beta$.
+Then $(n+\alpha-\beta)a_z + (n-\alpha+\beta)b_z - (a_z-b_z)^2 = (a_z-b_z)(n+\alpha-\beta-(a_z-b_z)) + 2n b_z = s_z\ell_z + 2n u_z$.
+The case $P(z) = B$ is symmetric.
+
+For (ii), for any finite sets $K \subseteq X$ and $L \subseteq Y$, one has $(X \cap Y)\setminus(K \cap L) \subseteq (X \setminus K) \cup (Y \setminus L)$, so $|X \cap Y| - |K \cap L| \le (|X|-|K|) + (|Y|-|L|)$.
+Since $|X \triangle Y| = |X| + |Y| - 2|X \cap Y|$, it follows immediately that
+\[
+  \bigl||X \triangle Y| - |K \triangle L|\bigr| \le (|X| - |K|) + (|Y| - |L|).
+\]
+Applying this to $K_z \subseteq M_z$ and $K_w \subseteq M_w$, where $|M_z| - |K_z| = (a_z + b_z) - s_z = 2u_z$, yields $|\Delta(z,w) - |K_z \triangle K_w|| \le 2u_z + 2u_w$, which implies (ii) in both cases $z \sim w$ and $z \not\sim w$.
+
+Summing (i) and (ii) over $C$ (which has size $|C| = n - r$) and substituting into \eqref{eq:outer-expand} gives
+\[
+  6(r\alpha\beta - H(G'))
+  \ge 6\sum_{z \in C} s_z \ell_z + 12n\sum_{z \in C} u_z + 3\sum_{z,w \in C} f(z,w) - 12(n-r)\sum_{z \in C} u_z + \Odd(G'[C], C).
+\]
+Since $12n - 12(n-r) = 12r$, this rearranges directly to \eqref{eq:compress-surplus}.
+\end{proof}
+
+\subsection{Discharging flow on the compressed exterior}
+Partition $C = C_A \sqcup C_B$ according to $P(z)$.
+For $z \in C$, let $\opp(z)$ denote the size of the opposite class ($|C_B|$ if $P(z)=A$, and $|C_A|$ if $P(z)=B$).
+Call $z \in C$ \emph{selected} ($z \in \Sel$) if $\ell_z < \opp(z)$ \lean{outerChosen}.
+Observe that for every $z \in \Sel$:
+\begin{equation}\label{eq:sel-same-size}
+  |C_{P(z)}| \le s_z.
+\end{equation}
+Indeed, if $P(z) = A$ then $|C_A| + |C_B| = n - r = n - \alpha - \beta$, so $\ell_z = n + \alpha - \beta - s_z < |C_B|$ rearranges to $s_z > |C_A| + 2\alpha \ge |C_A|$; the case $P(z) = B$ is symmetric.
+
+\begin{lemma}[Triple-discharging budget \lean{outer\_pay\_budget}]\label{lem:outer-pay}
+Let $\Sel \subseteq C$ be any subset satisfying \eqref{eq:sel-same-size} for all $u \in \Sel$. Then
+\begin{equation}\label{eq:pay-budget}
+  3 \sum_{\substack{u,v \in \Sel \\ P(u)=P(v),\, u \sim v}} \opp(u)
+  \;\le\; \Odd(G'[C], C) + 3 \sum_{\substack{u,w \in C \\ P(u)\neq P(w),\, u \not\sim w}} (s_u + s_w).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The sum on the left-hand side of \eqref{eq:pay-budget} counts ordered triples $(u,v,w) \in C^3$ such that $u, v \in \Sel$, $P(u) = P(v) \neq P(w)$, and $u \sim v$; call such a triple a \emph{demand triple}.
+Split demand triples into two types according to whether $u$ and $v$ have the same adjacency to $w$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \emph{Agreed links ($u \sim w \iff v \sim w$):} Since $u \sim v$, the triple $\{u,v,w\}$ spans either $1$ edge or $3$ edges, so it is an odd-edge triple in $G'[C]$.
+  Moreover, because $P(u) = P(v) \neq P(w)$, the cyclic shifts $(v,w,u)$ and $(w,u,v)$ do \emph{not} satisfy $P(\text{first}) = P(\text{second})$.
+  Therefore, for every $(u,v,w) \in C^3$, at most one of $(u,v,w)$, $(v,w,u)$, $(w,u,v)$ is a type-(a) demand triple \lean{outerOddPay\_cycle}.
+  Summing over $C^3$ shows that $3$ times the number of type-(a) demand triples is at most $\Odd(G'[C], C)$.
+  \item \emph{Disagreeing links ($u \sim w \not\leftrightarrow v \sim w$):} By symmetry of $(u,v)$, the number of type-(b) demand triples equals twice the number of triples $(u,v,w)$ with $u, v \in \Sel$, $P(u)=P(v)\neq P(w)$, $u \sim v$, $u \not\sim w$, and $v \sim w$.
+  Fix any opposite non-edge $(u,w)$ ($P(u) \neq P(w)$ and $u \not\sim w$).
+  If $u \notin \Sel$, it contributes $0$ such triples; if $u \in \Sel$, then $v$ must belong to $C_{P(u)}$, so there are at most $|C_{P(u)}| \le s_u$ choices for $v$ by \eqref{eq:sel-same-size}.
+  Summing over all ordered opposite non-edges $(u,w)$ and symmetrizing $2\sum s_u = \sum (s_u + s_w)$ bounds the type-(b) count by $\sum_{P(u)\neq P(w),\, u \not\sim w} (s_u + s_w)$.
+\end{enumerate}
+Multiplying the sum of (a) and (b) by~$3$ yields \eqref{eq:pay-budget}.
+\end{proof}
+
+\begin{proposition}[Peripheral guard and master shadow upper bounds \lean{outer\_flow, outer\_guard, coreBest\_total, coreBest\_sides}]\label{prop:outer-guard}
+For any maximizing core $(A,B)$ as in Lemma~\ref{lem:core-caps},
+\begin{equation}\label{eq:outer-guard}
+  H(G') \le r\alpha\beta - 2r\sum_{z \in C} u_z.
+\end{equation}
+Consequently, the shadow functional $H(\Gamma)$ satisfies both
+\begin{align}
+  H(\Gamma) + 2(n-r)k &\le r(\alpha\beta - e) - 2rm, \label{eq:U1}\tag{$U_1$}\\
+  H(\Gamma) + 2(n-r)k &\le r\alpha\beta - 2re - 2rm + 2(D_A + D_B)m + \Phi(A) + \Phi(B). \label{eq:U2}\tag{$U_2$}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:outer-compress}, to prove \eqref{eq:outer-guard} it suffices to prove
+\begin{equation}\label{eq:pure-nonneg}
+  6\sum_{u \in C} s_u \ell_u + 3\sum_{u,v \in C} f(u,v) + \Odd(G'[C], C) \ge 0.
+\end{equation}
+Set $D \coloneqq 2n + r > 0$, and assign to each $u \in C$ the integer weight \lean{outerWeight, outerLamb}
+\[
+  w_u \coloneqq
+  \begin{cases}
+    \min(2s_u, D) & \text{if } u \in \Sel,\\
+    0 & \text{if } u \notin \Sel.
+  \end{cases}
+\]
+Clearly $0 \le w_u \le D$, so Lemma~\ref{lem:outer-weights} gives
+\begin{equation}\label{eq:flow-W}
+  2D\sum_{u \in C} w_u \ell_u + \sum_{u,v \in C} w_u w_v \sigma(u,v)\ind{u \sim v} \ge 0.
+\end{equation}
+Define the auxiliary charging terms on $C^2$:
+\[
+  p(u,v) \coloneqq \ind{u \notin \Sel,\, P(u) \neq P(v)}\, s_u, \qquad
+  q(u,v) \coloneqq \ind{u,v \in \Sel,\, P(u)=P(v),\, u \sim v}\, \opp(u),
+\]
+\[
+  N(u,v) \coloneqq \ind{P(u)\neq P(v),\, u \not\sim v}\,(s_u + s_v).
+\]
+We verify two pointwise inequalities:
+
+\emph{1.\ Point inequality:} For every $u \in C$, $w_u \ell_u + 2\sum_{v \in C} p(u,v) \le 2s_u \ell_u$.
+Indeed, if $u \in \Sel$ then $p(u,v) = 0$ and $w_u \le 2s_u$ with $\ell_u \ge 0$; if $u \notin \Sel$ then $w_u = 0$ and $\sum_{v \in C} p(u,v) = s_u\,\opp(u) \le s_u \ell_u$ by definition of $\Sel$.
+
+\emph{2.\ Pair inequality:} For all $u,v \in C$,
+\begin{equation}\label{eq:flow-pair}
+  w_u w_v \sigma(u,v)\ind{u \sim v} \le 2D\bigl(f(u,v) + p(u,v) + p(v,u) + q(u,v) - N(u,v)\bigr).
+\end{equation}
+We check the cases according to $P(u), P(v)$ and adjacency:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Opposite sign, non-edge ($P(u)\neq P(v)$, $u \not\sim v$):} Since $K_u, K_v$ lie in disjoint parts $A, B$, we have $|K_u \triangle K_v| = s_u + s_v = f(u,v) = N(u,v)$, while $w_u w_v \ind{u \sim v} = 0$, $q(u,v)=0$, and $p \ge 0$. So \eqref{eq:flow-pair} reduces to $0 \le 2D(p(u,v) + p(v,u))$.
+  \item \emph{Opposite sign, edge ($P(u)\neq P(v)$, $u \sim v$):} Here $f(u,v) = n+r-s_u-s_v$, $\sigma(u,v) = -1$, and $q(u,v) = N(u,v) = 0$.
+  Notice $s_u \le \max(|A|,|B|) \le n+r$ and $s_u + s_v \le |A|+|B| = 2n+r = D$.
+  If $u \notin \Sel$ or $v \notin \Sel$, then $w_u w_v = 0$, while $p(u,v)+p(v,u)$ adds back $s_u$ or $s_v$ (or both), making $f(u,v) + p(u,v) + p(v,u) \ge 0$.
+  If both $u, v \in \Sel$, we must check $2D(n+r - s_u - s_v) + w_u w_v \ge 0$ \lean{outer\_cross\_hi}:
+  \begin{itemize}[leftmargin=1.3em]
+    \item if $2s_u \le D$ and $2s_v \le D$, then $2D(n+r-s_u-s_v) + 4s_u s_v = (D-2s_u)(D-2s_v) + rD \ge 0$;
+    \item if $2s_u \le D < 2s_v$, then $2D(n+r-s_u-s_v) + 2s_u D = 2D(n+r-s_v) \ge 0$ (and symmetrically if $2s_v \le D < 2s_u$);
+    \item if $2s_u > D$ and $2s_v > D$, then $2D(n+r-s_u-s_v) + D^2 = 2D(D - s_u - s_v) + rD \ge 0$.
+  \end{itemize}
+  \item \emph{Same sign ($P(u) = P(v)$):} Say $P(u)=P(v)=A$ (the $B$-case is symmetric), so $K_u, K_v \subseteq A$ with $|A| = n+\alpha$ and $|A|+\beta = n+r$.
+  Note that $|K_u \triangle K_v| \le \min(s_u + s_v,\, 2|A| - s_u - s_v) \le |A| \le n+r$, so $f(u,v) \ge 0$ always \lean{outerDist\_limited}.
+  Hence \eqref{eq:flow-pair} is immediate unless $u \sim v$ and both $u, v \in \Sel$.
+  In that case, $q(u,v) = \opp(u)$, $p=N=0$, and we need $w_u w_v \le 2D(f(u,v) + \opp(u))$.
+  From $|K_u \triangle K_v| \le s_u + s_v$ and $|K_u \triangle K_v| \le 2|A| - s_u - s_v$ with $|A| + \beta = n+r$, we have \lean{outer\_same\_edge}
+  \[
+    f(u,v) = n + r - |K_u \triangle K_v| \ge \beta + \bigl||A| - s_u - s_v\bigr|.
+  \]
+  Since $u, v \in \Sel$ satisfy $|A| - s_u - \beta = \ell_u < \opp(u)$ and $|A| - s_v - \beta = \ell_v < \opp(v) = \opp(u)$, we have
+  \[
+    \min(s_u, s_v) \le \beta + \bigl||A| - s_u - s_v\bigr| + \opp(u) \le f(u,v) + \opp(u)
+  \]
+  \lean{outer\_same\_aux}.
+  Using $w_u w_v \le 2\min(s_u, s_v)\cdot D$ yields $w_u w_v \le 2D(f(u,v) + \opp(u))$ \lean{outer\_same\_hi}.
+\end{itemize}
+
+Now sum the point inequality over $u \in C$ (multiplied by $6D$), sum \eqref{eq:flow-pair} over $(u,v) \in C^2$ (multiplied by~$3$), and combine with \eqref{eq:flow-W} (multiplied by~$3$) and Lemma~\ref{lem:outer-pay} (multiplied by $2D$).
+The terms $w_u \ell_u$, $w_u w_v \sigma(u,v)\ind{u \sim v}$, $p(u,v)$, $q(u,v)$, and $N(u,v)$ all cancel cleanly, leaving
+\[
+  0 \le 2D\Bigl(6\sum_{u \in C} s_u \ell_u + 3\sum_{u,v \in C} f(u,v) + \Odd(G'[C], C)\Bigr).
+\]
+Dividing by $2D > 0$ yields \eqref{eq:pure-nonneg} and hence \eqref{eq:outer-guard}.
+
+Finally, combining \eqref{eq:outer-guard} with Proposition~\ref{prop:core-repair} cancels $2r\sum_{z \in C} u_z$ and gives
+\[
+  H(\Gamma) + 2(n-r)k \le r\alpha\beta - 2re - 2nm + Z(J).
+\]
+Because $r \le n$ (as $|C| = n-r \ge 0$) and $m \ge 0$, we have $-2nm \le -2rm$.
+Substituting $Z(J) \le re$ from \eqref{eq:Z-total} yields \eqref{eq:U1}, while substituting $Z(J) \le \Phi(A) + \Phi(B) + 2(D_A + D_B)m$ from \eqref{eq:Z-sides} yields \eqref{eq:U2}.
+\end{proof}
+
+
+\section{Self-Contained Existence of a Positive Core}\label{sec:existence}
+
+In Sections~\ref{sec:core} and~\ref{sec:outer}, the shadow upper bound \eqref{eq:U1} was established assuming that $\Gamma$ admits a positive core.
+In particular, \eqref{eq:U1} implies the weaker conditional bound \lean{coord\_conditional}: whenever an oriented graph $R$ on $3n$ vertices has a positive core, it possesses a core $(A,B)$ with $H(R) \le P(R; A, B) = r(\alpha\beta - e)$ (never using $\Cfour$-freeness).
+We now prove, without invoking any external theorem, that $H(\Gamma) > 0$ already guarantees the existence of a positive core.
+
+\begin{theorem}[Existence of a positive core \lean{coord\_positive}]\label{thm:existence}
+Let $\Gamma$ be any oriented graph on $3n$ vertices.
+If $H(\Gamma) > 0$, then $\Gamma$ admits a positive core $(A,B)$ (i.e., disjoint $A,B \subseteq V$ with $|A|, |B| > n$ and $p(\Gamma; A, B) > 0$).
+\end{theorem}
+
+The proof combines four elementary discrete lemmas: twin inflation with fiber rounding, a single-vertex jump cap, discrete quadratic convexity under vertex copying, and exact evaluation on complete multipartite shadows.
+
+\begin{lemma}[Twin inflation and fiber rounding \lean{lift\_h3, coord\_flat\_round, coord\_round}]\label{lem:round}
+Let $\Gamma$ be an oriented graph on $V$ ($|V|=3n$), let $T$ be a finite nonempty set of size $t \ge 1$, and let $\Gamma^{(t)}$ be the $t$-fold twin inflation of $\Gamma$ on $V \times T$, defined by $(x,i) \to (y,j) \iff x \to y$.
+Then $\Gamma^{(t)}$ is oriented on $3nt$ vertices,
+\[
+  H(\Gamma^{(t)}) = t^3\, H(\Gamma),
+\]
+and $\Gamma^{(t)}$ admits a positive core (relative to $n' = nt$) if and only if $\Gamma$ admits a positive core (relative to $n$).
+\end{lemma}
+
+\begin{proof}
+Each vertex $(x,i)$ has degree $t\, d_\Gamma(x)$, the arc count scales by $t^2$, and both $\sum d^2$ and $T(\Gamma)$ scale by $t^3$, so $H(\Gamma^{(t)}) = t^3 H(\Gamma)$ \lean{lift\_h3}.
+If $(A,B)$ is a positive core in $\Gamma$, then $(A \times T, B \times T)$ has score $t^2 p(\Gamma; A, B) > 0$ \lean{lift\_score}.
+
+Conversely, suppose $\Gamma^{(t)}$ admits a positive core $(A,B)$ on $V \times T$.
+We round each twin fiber $U_v \coloneqq \{v\} \times T$ ($v \in V$) sequentially so that $A$ and $B$ each either contain all of $U_v$ or are disjoint from $U_v$, while preserving disjointness, $|A| > n'$, $|B| > n'$, and $p(\Gamma^{(t)}; A, B) > 0$.
+Fix a fiber $U = U_v$, and set $A_0 = A \setminus U$, $B_0 = B \setminus U$, $X = A \cap U$, $Y = B \cap U$.
+Because $U$ is an independent set of twins in $\Gamma^{(t)}$, the linear expansion of $p$ \lean{coord\_flat\_value} gives
+\[
+  p(A_0 \cup X', B_0 \cup Y') = p(A_0, B_0) + |X'|\, s + |Y'|\, s'
+\]
+for all disjoint $X', Y' \subseteq U$, where $s = d_{B_0}(v_0) - d_{A_0}(v_0) - n'$ and $s' = d_{A_0}(v_0) - d_{B_0}(v_0) - n'$ (for any $v_0 \in U$).
+Note that $|X| + |Y| \le |U|$.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $s \ge 0$ and $s \ge s'$, set $A' = A_0 \cup U$, $B' = B_0$. Then $p(A', B') = p(A_0, B_0) + |U|s \ge p(A_0, B_0) + |X|s + |Y|s' = p(A,B) > 0$ and $|A'| \ge |A| > n'$. Because $p(A',B') > 0$ forces $(|A'|-n')(|B'|-n') > e(A',B') \ge 0$, we automatically obtain $|B'| > n'$ \lean{coord\_forces\_right}.
+  \item If $s' \ge 0$ and $s' \ge s$, set $A' = A_0$, $B' = B_0 \cup U$; the symmetric argument gives $p(A',B') > 0$ and $|A'|, |B'| > n'$.
+  \item If $s < 0$ and $s' < 0$, set $A' = A_0$, $B' = B_0$. First, $p(A_0, B) = p(A,B) - |X|s \ge p(A,B) > 0$ together with $|B| > n'$ forces $|A_0| > n'$ \lean{coord\_forces\_left}; then $p(A_0, B_0) = p(A_0, B) - |Y|s' \ge p(A_0, B) > 0$ together with $|A_0| > n'$ forces $|B_0| > n'$.
+\end{itemize}
+After rounding all $|V|$ fibers, we obtain a positive core of the form $(A_* \times T, B_* \times T)$ in $\Gamma^{(t)}$.
+Dividing sizes by $t$ and score by $t^2$ yields a positive core $(A_*, B_*)$ in $\Gamma$.
+\end{proof}
+
+\begin{lemma}[Single-vertex jump cap \lean{coord\_score\_move, coord\_no\_jump}]\label{lem:jump}
+Let $R$ and $R'$ be oriented graphs on a set $S$ of size $N' = 3n'$ that agree on all pairs not incident to a single vertex $v \in S$.
+If $R$ has no positive core while $R'$ has a positive core, then $H(R') \le (N')^2$.
+\end{lemma}
+
+\begin{proof}
+Because $R'$ has a positive core, Proposition~\ref{prop:outer-guard} \eqref{eq:U1} supplies a positive core $(A,B)$ of $R'$ with $H(R') \le P(R'; A,B) = r\, p(R'; A, B)$.
+Since $R$ has no positive core, $p(R; A, B) \le 0$.
+Compare $p(R'; A,B)$ and $p(R; A,B)$: if $v \notin A \cup B$ they are equal; if $v \in A$, then $R$ and $R'$ agree on $(A\setminus\{v\}) \cup B$, so by the single-vertex deletion identity \lean{score\_erase\_left},
+\[
+  p(R'; A, B) - p(R; A, B) = \delta_v(R) - \delta_v(R') \le \delta_v(R) \le |A| + |B| \le N',
+\]
+and symmetrically if $v \in B$.
+Hence $p(R'; A, B) \le N'$.
+Since also $r = |A| + |B| - 2n' \le N'$, we conclude $H(R') \le r\, p(R'; A, B) \le (N')^2$.
+\end{proof}
+
+\begin{lemma}[Discrete quadratic convexity of vertex copying \lean{coord\_two\_convex, coord\_best\_flat}]\label{lem:twin}
+Let $R$ be an oriented graph on $S$ ($|S| = 3n'$).
+For $x, y \in S$, define the copied oriented graph $R_{x \to y}$ on $S$ by replacing the vertex $y$ with a twin of $x$ (pulling back $R$ along the map sending $y \mapsto x$ and fixing $S \setminus \{y\}$).
+If $H(R_{x \to y}) \le H(R)$ for all $x, y \in S$, then every nonadjacent pair $x, y \in S$ ($x \not\sim y$) has identical shadow neighborhoods in $S$; in particular, the undirected shadow of $R$ is complete multipartite.
+\end{lemma}
+
+\begin{proof}
+Fix distinct nonadjacent vertices $x, y \in S$, and put $D = \{x, y\}$, $O = S \setminus D$.
+For any map $f: S \to S$ fixing $O$ pointwise and mapping $D$ into $D$, the pair $\{f(x), f(y)\}$ is nonadjacent in $R$, so the induced graph on $D$ in $R_f$ has no edges and no triangle uses two vertices of $D$.
+Expanding $3H(R_f)$ over $S = D \sqcup O$ \lean{coord\_move\_h3} yields $3H(R_f) = \mathrm{Two}(f(x), f(y))$, where
+\[
+  \mathrm{Two}(a,b) \coloneqq 3\sum_{z \in O} \bigl(d_O(z) + \ind{z \sim a} + \ind{z \sim b}\bigr)^2
+  - 6n' e(O) - 12t(O) - 6(n')^3 + \kappa(a) + \kappa(b),
+\]
+with $\kappa(a) = 3d_O(a)^2 - 6n' d_O(a) - 6\sum_{u,v \in O}\ind{u \sim v}\ind{u \sim a}\ind{v \sim a}$.
+Notice that $\kappa(a) + \kappa(b)$ is linear in $(a,b)$, whereas the quadratic sum satisfies
+\[
+  (d + 2\ind{z \sim x})^2 + (d + 2\ind{z \sim y})^2 - 2(d + \ind{z \sim x} + \ind{z \sim y})^2
+  = 2\bigl(\ind{z \sim x} - \ind{z \sim y}\bigr)^2.
+\]
+Hence \lean{coord\_two\_convex}
+\begin{align*}
+  3H(R_{x \to y}) + 3H(R_{y \to x}) - 6H(R)
+  &= \mathrm{Two}(x,x) + \mathrm{Two}(y,y) - 2\,\mathrm{Two}(x,y) \\
+  &= 6\sum_{z \in O} \bigl(\ind{z \sim x} - \ind{z \sim y}\bigr)^2.
+\end{align*}
+By hypothesis $H(R_{x \to y}) \le H(R)$ and $H(R_{y \to x}) \le H(R)$, so the left-hand side is nonpositive.
+Therefore every summand on the right-hand side vanishes, meaning $z \sim x \iff z \sim y$ for all $z \in O$ (and $x,y$ are also nonadjacent to both elements of $D$).
+Thus non-adjacency is an equivalence relation on $S$, i.e., the shadow of $R$ is complete multipartite.
+\end{proof}
+
+\begin{lemma}[Complete multipartite evaluation \lean{coord\_flat\_h3, coord\_flat\_nonpos}]\label{lem:multipartite}
+Let $R$ be an oriented graph on $S$ ($|S| = 3n'$) whose undirected shadow is complete multipartite with part sizes $a_1, \dots, a_m$ ($\sum_i a_i = 3n'$).
+Then
+\begin{equation}\label{eq:mp-h3}
+  3H(R) = -\sum_{i=1}^m a_i(a_i - n')(a_i - 2n').
+\end{equation}
+If $R$ has no positive core, then $H(R) \le 0$.
+\end{lemma}
+
+\begin{proof}
+Let $C_x = \{y \in S : x \not\sim y\}$ denote the part containing $x$, so $d_R(x) = 3n' - |C_x|$.
+Because non-adjacency is an equivalence relation, whenever $x \sim y$ and $x \not\sim z$ we must have $y \sim z$; hence for all $x,y,z \in S$,
+\[
+  \ind{x\sim y}\ind{x\sim z}\ind{y\sim z} = \ind{x\sim y}\ind{x\sim z} + \ind{x\sim y}\ind{y\sim z} - \ind{x\sim y}.
+\]
+Summing over $S^3$ gives $6T(R) = 2\sum_{x \in S} d_R(x)^2 - 3n'\cdot 2M(R)$ \lean{coord\_flat\_tri}.
+Substituting into $3H(R) = 3\sum d_R(x)^2 - 6n'M(R) - 2(6T(R)) - 6(n')^3$ gives
+\begin{align*}
+  3H(R) &= -\sum_{x \in S} d_R(x)^2 + 3n'\sum_{x \in S} d_R(x) - 3n'\cdot 2(n')^2 \\
+        &= -\sum_{x \in S} \bigl(d_R(x) - n'\bigr)\bigl(d_R(x) - 2n'\bigr)
+         = -\sum_{x \in S} \bigl(|C_x| - n'\bigr)\bigl(|C_x| - 2n'\bigr),
+\end{align*}
+which groups by parts into \eqref{eq:mp-h3}.
+
+Now suppose $R$ has no positive core.
+Any two distinct parts $X, Y$ have zero internal edges and zero missing cross edges ($e(X,Y)=0$), so if $|X| > n'$ and $|Y| > n'$ then $(X,Y)$ would be a positive core \lean{coord\_class\_small}.
+Thus at most one part exceeds $n'$.
+Put $g(t) \coloneqq (t - n')(t - 2n')$, which is nonnegative for $t \notin (n', 2n')$ and decreasing on $[0, n']$.
+If no part lies strictly in $(n', 2n')$, every summand $a_i g(a_i)$ in \eqref{eq:mp-h3} is nonnegative and $H(R) \le 0$.
+Otherwise, let $a \in (n', 2n')$ be the unique such part size, and let $W$ be the union of all remaining parts ($|W| = 3n' - a$, each part size $\le n'$).
+\begin{itemize}[leftmargin=1.5em]
+  \item If every part in $W$ has size at most $2n' - a$, then monotonicity of $g$ on $[0, n']$ gives $g(a_j) \ge g(2n'-a) = a(a-n')$, so
+  \[
+    \sum_{i=1}^m a_i g(a_i) \ge a(a-n')(a-2n') + (3n'-a)a(a-n') = n' a(a-n') \ge 0.
+  \]
+  \item Otherwise, some part $Y \subseteq W$ has size $b \in (2n'-a, n']$. Set $c \coloneqq 3n' - a - b$, so $0 \le c < n'$. Every remaining part has size at most $c \le n'$, so each of its vertices contributes at least $g(c)$. Writing $u = a - n'$, $v = b - n'$, $w = c - n'$ (so $u+v+w = 0$),
+  \begin{align*}
+    \sum_{i=1}^m a_i g(a_i)
+    &\ge a g(a) + b g(b) + c g(c)
+     = (u^3 + v^3 + w^3) - (n')^2(u+v+w) \\
+    &= 3uvw = 3(a-n')(n'-b)(a+b-2n') \ge 0.
+  \end{align*}
+\end{itemize}
+In every case $\sum_i a_i g(a_i) \ge 0$, hence $H(R) \le 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:existence}]
+Suppose $H(\Gamma) > 0$, so $3H(\Gamma) \ge 1$ (since $3H(\Gamma) \in \mathbb{Z}$).
+Take $t = 3N^2 + 1$ and form the twin inflation $\Gamma^{(t)}$ on $S = V \times [t]$ of size $N' = Nt = 3n'$, where $n' = nt$.
+By Lemma~\ref{lem:round},
+\[
+  3H(\Gamma^{(t)}) = t^3 \cdot 3H(\Gamma) \ge t^3 > 3N^2 t^2 = 3(N')^2.
+\]
+Suppose for contradiction that $\Gamma^{(t)}$ has no positive core.
+Over the finite family of all oriented graphs $R$ on $S$ admitting no positive core (for which $3H(R) \in \mathbb{Z}$ is bounded above by $3(N')^3$ \lean{coord\_h3\_cap}), choose $R$ maximizing $3H(R)$; then $3H(R) \ge 3H(\Gamma^{(t)}) > 3(N')^2$ \lean{coord\_big\_positive}.
+For any $x, y \in S$, consider the vertex-copied oriented graph $R_{x \to y}$ (which agrees with $R$ off $y$).
+If $R_{x \to y}$ has no positive core, then $3H(R_{x \to y}) \le 3H(R)$ by maximality of $R$; if $R_{x \to y}$ does have a positive core, then Lemma~\ref{lem:jump} yields $3H(R_{x \to y}) \le 3(N')^2 < 3H(R)$.
+Hence $H(R_{x \to y}) \le H(R)$ for all $x, y \in S$.
+By Lemma~\ref{lem:twin}, the shadow of $R$ is complete multipartite, and then Lemma~\ref{lem:multipartite} gives $H(R) \le 0$, contradicting $3H(R) > 3(N')^2 \ge 0$.
+
+Therefore $\Gamma^{(t)}$ admits a positive core, and Lemma~\ref{lem:round} descends this to a positive core of $\Gamma$.
+\end{proof}
+
+
+\section{Directed Dispersion Bound for an Independent Side}\label{sec:ferrers}
+
+We now turn to the lower bound on the out-degree dispersion $D(\Gamma)$, which is the directed side of the proof.
+Fix disjoint vertex subsets $A, B \subseteq V$ of sizes $|A| = n + \alpha$, $|B| = n + \beta$ with $r = \alpha + \beta \ge 2$ and $|C| = n - r \ge 0$.
+For each $v \in U = A \cup B$, let $h_v \coloneqq o_U(v)$ be its out-degree inside the core $U$, and define the \emph{core dispersion} \lean{cost, qsum}
+\begin{equation}\label{eq:def-Q}
+  \mathrm{cost}_r(h) \coloneqq \pos{r - h}\pos{r - 1 - h}, \qquad
+  Q \coloneqq \sum_{v \in A \cup B} \mathrm{cost}_r(h_v),
+\end{equation}
+where $\pos{z} \coloneqq \max(0, z)$.
+Because every $v \in U$ has at most $|C| = n - r$ out-neighbors in $C$, we have $n - o_v \ge r - h_v$, whence $(n - o_v)(n - o_v - 1) \ge \mathrm{cost}_r(h_v)$ for every $v \in U$; summing over $U$ and dropping the nonnegative terms on $C$ yields $D(\Gamma) \ge Q \ge 0$ \lean{deficit\_chain}.
+
+In this section we prove the base directed bound when $B$ is an independent set ($b = e_G(B) = 0$).
+This is the \emph{unique} place in the entire proof where $\Cfour$-freeness is directly invoked (its use in Section~\ref{sec:clone} is purely to verify that pullbacks preserve $\Cfour$-freeness).
+
+\begin{theorem}[Independent-side Ferrers bound \lean{qsum\_ferrers}]\label{thm:ferrers}
+Let $\Gamma$ be a $\Cfour$-free oriented graph, and let $A, B \subseteq V$ be disjoint with $|A| \ge r$, $|B| \ge r$, $r \ge 2$, and $b = e_G(B) = 0$.
+Then
+\begin{equation}\label{eq:ferrers}
+  3Q \ge r(r-1)(2r-1) - 6(r-1)e.
+\end{equation}
+\end{theorem}
+
+The proof proceeds through four lemmas: a layer-cake cut decomposition, an exact column-bubble transport identity, a $\Cfour$-free nesting bound on $2$-path inversions, and exact slot accounting for internal arcs and missing cross edges.
+
+\subsection{Layer-cake decomposition and ordered prefix cuts}
+For every integer $h \ge 0$ and $r \in \mathbb{N}$, induction on $r$ gives the identity \lean{ferrers\_cost\_sum, ferrers\_qsum\_integral}
+\begin{equation}\label{eq:layer-cake}
+  \mathrm{cost}_r(h) = 2\sum_{j=0}^{r-1} \pos{j - h}, \qquad
+  Q = 2\sum_{j=0}^{r-1} T_j, \qquad
+  T_j \coloneqq \sum_{v \in A \cup B} \pos{j - h_v}.
+\end{equation}
+For each $a \in A$, let $x_a \coloneqq o_B(a)$ be the number of arcs $a \to b$ ($b \in B$), $m_a \coloneqq \bar{d}_B(a)$ the number of missing cross edges between $a$ and $B$, and $H_a \coloneqq x_a + m_a$ its \emph{filled out-degree} into $B$.
+Define the filled out-neighborhood and gap set in $B$ by \lean{fFill, fGap}
+\[
+  F(a) \coloneqq \{b \in B : a \to b \text{ or } a \not\sim b\}, \qquad
+  M_B(a) \coloneqq \{b \in B : a \not\sim b\},
+\]
+so $|F(a)| = H_a$ and $|M_B(a)| = m_a$.
+Notice that $b \notin F(a) \iff b \to a$.
+Enumerate $A = \{a_0, a_1, \dots, a_{|A|-1}\}$ in nondecreasing order of $H_a$ \lean{globalSortedEnum}, writing $i(a)$ for the index of $a$ and $X_j \coloneqq \{a \in A : i(a) < j\}$ for the $j$-th prefix ($0 \le j \le |A|$).
+
+For each $b \in B$ and cut $j \in \{0, \dots, r-1\}$, let
+\[
+  X_b(j) \coloneqq |\{a \in X_j : b \in F(a)\}|, \qquad
+  P_b(j) \coloneqq |\{a \in A \setminus X_j : b \to a\}|.
+\]
+Thus $X_b(j)$ counts filled $1$s in column $b$ above cut $j$, and $P_b(j)$ counts $0$s ($b \to a$) in column $b$ at or below cut $j$.
+
+\begin{lemma}[Prefix cut lower bound \lean{ferrers\_cut}]\label{lem:ferrers-cut}
+Assume $b = 0$. For each $j \in \{0, \dots, r-1\}$, writing $\mathrm{Loss}_j(x, q) \coloneqq \sum_{l=0}^{q-1} \ind{x + l < j}$,
+\begin{equation}\label{eq:cut-j}
+  T_j \ge j^2 - \sum_{b \in B} \min\bigl(X_b(j), P_b(j)\bigr)
+  + \sum_{a \in X_j} m_a + \sum_{a \in X_j} \pos{x_a - j}
+  - \sum_{a \in X_j} \mathrm{Loss}_j\bigl(x_a, o_A(a)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Restrict the nonnegative sum $T_j$ from $A \cup B$ to $X_j \sqcup B$.
+For each $a \in X_j$, we have $h_a = x_a + o_A(a)$; stepping down one unit at a time gives $\pos{j - (x_a + o_A(a))} = \pos{j - x_a} - \mathrm{Loss}_j(x_a, o_A(a))$ \lean{ferrers\_def\_loss}, while $\pos{j - x_a} = j - x_a + \pos{x_a - j}$.
+Summing over $a \in X_j$ ($|X_j| = j$) yields
+\[
+  \sum_{a \in X_j} \pos{j - h_a} = j^2 - \sum_{a \in X_j} x_a + \sum_{a \in X_j} \pos{x_a - j} - \sum_{a \in X_j} \mathrm{Loss}_j(x_a, o_A(a)).
+\]
+For each $b \in B$, since $B$ is independent, $h_b = o_A(b) = (j - X_b(j)) + P_b(j)$ \lean{ferrers\_col\_degree}, whence
+\[
+  \pos{j - h_b} = \pos{X_b(j) - P_b(j)} = X_b(j) - \min\bigl(X_b(j), P_b(j)\bigr).
+\]
+Summing over $b \in B$ and noting $\sum_{b \in B} X_b(j) = \sum_{a \in X_j} (x_a + m_a)$ cancels $\sum_{a \in X_j} x_a$ and leaves \eqref{eq:cut-j}.
+\end{proof}
+
+\subsection{Column-bubble transport identity}
+In any $0$--$1$ column vector, moving all $0$s above all $1$s shifts each $1$ down by the number of $0$s strictly below it.
+The following exact identity tracks how many cuts $j \in \{0, \dots, r-1\}$ are crossed in total.
+
+\begin{lemma}[Bubble transport identity \lean{globalBubble, ferrers\_cut\_sum\_eq}]\label{lem:bubble}
+Let $\omega : \{0, \dots, N_A - 1\} \to \{0,1\}$ be any binary sequence and $0 \le r \le N_A$.
+Set $X(j) = \sum_{i < j} \omega(i)$, $P(j) = \sum_{i \ge j} (1 - \omega(i))$, and $L(i) = P(i+1)$.
+Then
+\begin{equation}\label{eq:bubble}
+  \sum_{j=0}^{r-1} \min\bigl(X(j), P(j)\bigr)
+  = \sum_{i=0}^{N_A-1} \omega(i)\, \min\bigl(\pos{r - 1 - i},\, L(i)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on $N_A$; the cases $N_A = 0$ or $r = 0$ are trivial.
+For $N_A + 1$ and $r + 1$ ($r \le N_A$), let $\omega'(i) = \omega(i+1)$ be the shifted tail with counts $X', P', L'$.
+At $j = 0$, $X(0) = 0$ contributes~$0$.
+For $j \ge 0$, we have $X(j+1) = \omega(0) + X'(j)$ and $P(j+1) = P'(j)$.
+If $\omega(0) = 0$, both sides reduce immediately to the induction hypothesis on $(\omega', r)$.
+If $\omega(0) = 1$, then for every $j \in \{0, \dots, r-1\}$, let $t_j = \sum_{i < j} (1 - \omega'(i))$; since $X'(j) + t_j = j$ and $P'(j) + t_j = P'(0)$, we have $X'(j) < P'(j) \iff j < P'(0)$, so
+\[
+  \min\bigl(1 + X'(j), P'(j)\bigr) - \min\bigl(X'(j), P'(j)\bigr) = \ind{j < P'(0)}.
+\]
+Summing over $j = 0, \dots, r-1$ adds $\min(r, P'(0)) = \min(r, L(0))$ to the induction hypothesis for $(\omega', r)$, which is precisely the $i=0$ term of the right-hand side of \eqref{eq:bubble}.
+\end{proof}
+
+Applying Lemma~\ref{lem:bubble} to each column $b \in B$ (with $\omega_b(i) = \ind{b \in F(a_i)}$) and swapping sums yields \lean{ferrers\_cut\_sum\_eq}
+\begin{equation}\label{eq:col-to-row}
+  \sum_{j=0}^{r-1}\sum_{b \in B} \min\bigl(X_b(j), P_b(j)\bigr)
+  = \sum_{a \in A} \sum_{b \in F(a)} \min\bigl(k_a,\, o_{A_{> a}}(b)\bigr),
+\end{equation}
+where $k_a \coloneqq \pos{r - 1 - i(a)}$ and $A_{> a} \coloneqq \{v \in A : i(v) > i(a)\}$.
+
+\subsection{The \texorpdfstring{$\Cfour$}{C4}-free nesting lemma}
+For $u, v \in A$, let $\mathrm{Inv}(u,v) \coloneqq \{b \in B : u \to b \text{ and } b \to v\}$ be the set of directed $2$-paths from $u$ to $v$ through $B$ \lean{fInv}.
+
+\begin{lemma}[$\Cfour$-free nesting \lean{ferrers\_fill\_sdiff\_gap, ferrers\_inv\_le\_gap}]\label{lem:nesting}
+Assume $\Gamma$ is $\Cfour$-free and $B$ is independent.
+If $u, v \in A$ satisfy $u \not\sim v$ and $H_u \le H_v$, then
+\begin{equation}\label{eq:nesting}
+  |\mathrm{Inv}(u, v)| \le m_v.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\mathrm{Inv}(u,v) = \emptyset$, \eqref{eq:nesting} holds trivially.
+Otherwise, pick $b \in \mathrm{Inv}(u,v)$, so $u \to b \to v$.
+We claim that $F(v) \setminus F(u) \subseteq M_B(v)$: indeed, take any $c \in F(v) \setminus F(u)$.
+Since $c \notin F(u)$, we have $c \to u$.
+If $c \notin M_B(v)$, then $c \in F(v)$ forces $v \to c$.
+Note that $u \neq v$ (as $u \to b \to v$ and $\Gamma$ is asymmetric) and $b \neq c$ (as $b \in F(u)$ while $c \notin F(u)$).
+Moreover, $u \not\sim v$ by hypothesis and $b \not\sim c$ because $B$ is independent; thus $u \to b \to v \to c \to u$ is an induced $\Cfour$ in $\Gamma$ (Figure~\ref{fig:c4}), a contradiction.
+Hence $F(v) \setminus F(u) \subseteq M_B(v)$.
+
+Now every $b' \in \mathrm{Inv}(u,v)$ satisfies $u \to b'$ (so $b' \in F(u)$) and $b' \to v$ (so $b' \notin F(v)$), giving $\mathrm{Inv}(u,v) \subseteq F(u) \setminus F(v)$.
+Since $|F(u)| = H_u \le H_v = |F(v)|$, we conclude
+\[
+  |\mathrm{Inv}(u,v)| \le |F(u) \setminus F(v)| \le |F(v) \setminus F(u)| \le |M_B(v)| = m_v. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  vtx/.style={circle, draw, fill=white, inner sep=1.8pt, font=\small},
+  arc/.style={-{Stealth[length=5.5pt]}, thick},
+  nonedge/.style={dashed, gray, semithick}
+]
+  \draw[rounded corners=4pt, fill=blue!4, draw=blue!30] (-2.2,-0.55) rectangle (2.2,0.55);
+  \node[font=\footnotesize, blue!50!black, left] at (-2.3,0) {$A$};
+  \draw[rounded corners=4pt, fill=green!4, draw=green!35!black] (-2.2,-2.55) rectangle (2.2,-1.45);
+  \node[font=\footnotesize, green!40!black, left] at (-2.3,-2.0) {$B$ (indep.)};
+
+  \node[vtx] (u) at (-0.95,0) {$u$};
+  \node[vtx] (v) at (0.95,0) {$v$};
+  \node[vtx] (b) at (-0.95,-2.0) {$b$};
+  \node[vtx] (c) at (0.95,-2.0) {$c$};
+
+  \draw[arc] (u) -- (b);
+  \draw[arc] (b) -- (v);
+  \draw[arc] (v) -- (c);
+  \draw[arc] (c) -- (u);
+  \draw[nonedge] (u) -- node[above, font=\scriptsize] {no edge} (v);
+  \draw[nonedge] (b) -- node[below, font=\scriptsize] {no edge} (c);
+\end{tikzpicture}
+\caption{Forbidden induced $\Cfour$ ($u \to b \to v \to c \to u$) in Lemma~\ref{lem:nesting} when $u \not\sim v$ in $A$ and $B$ is independent.}
+\label{fig:c4}
+\end{figure}
+
+\subsection{Slot shifting and proof of Theorem~\ref{thm:ferrers}}
+Set $c \coloneqq r - 1 \ge 1$.
+For each $a \in A$, let $p_a \coloneqq d_{A_{> a}}(a)$ be the number of later neighbors of $a$ in $A$, let $f_a \coloneqq o_{A_{> a}}(a)$ be the number of forward internal arcs from $a$, and let $b_a \coloneqq o_{A_{< a}}(a)$ be the number of backward internal arcs from $a$, so $o_A(a) = f_a + b_a$ \lean{ferrers\_deg\_split}.
+
+\begin{lemma}[Slot shifting and internal loss \lean{ferrers\_slot\_partition, ferrers\_internal\_row}]\label{lem:slots}
+For every $a \in A$,
+\begin{equation}\label{eq:internal-row}
+  \sum_{j=i(a)+1}^{r-1} \mathrm{Loss}_j\bigl(x_a, o_A(a)\bigr)
+  \le f_a \pos{c - x_a} + b_a \pos{c - H_a} + m_a \min(b_a, k_a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\mathrm{slot}(k, c, z) \coloneqq \pos{\min(k, c - z)}$.
+Swapping the sums over $j \in \{i(a)+1, \dots, c\}$ and $l \in \{0, \dots, f_a + b_a - 1\}$ yields \lean{ferrers\_slot\_sum}
+\[
+  \sum_{j=i(a)+1}^{c} \mathrm{Loss}_j(x_a, f_a + b_a) = \sum_{l=0}^{f_a + b_a - 1} \mathrm{slot}(k_a, c, x_a + l).
+\]
+Split the sum into the first $f_a$ slots and the remaining $b_a$ slots.
+Since $z \mapsto \mathrm{slot}(k_a, c, z)$ is nonincreasing and bounded above by $\pos{c - z}$, the first $f_a$ terms are bounded by $f_a \pos{c - x_a}$.
+For the remaining $b_a$ terms ($l = f_a + t$, $0 \le t < b_a$), we shift their arguments upward by $m_a$: for any integer $z$, the unit step $\mathrm{slot}(k_a, c, z) - \mathrm{slot}(k_a, c, z+1) = \ind{c - k_a \le z < c}$ \lean{ferrers\_slot\_step}.
+Summing over $t = 0, \dots, b_a - 1$ at fixed $z = x_a + f_a + s$ counts how many of the $b_a$ distinct integers $\{z + t\}$ fall into the half-open interval $[c - k_a, c)$ of length $k_a$, which is at most $\min(b_a, k_a)$ \lean{ferrers\_slot\_indicator\_count}.
+Telescoping $m_a$ unit shifts \lean{ferrers\_slot\_shift} gives
+\begin{align*}
+  \sum_{t=0}^{b_a - 1} \mathrm{slot}(k_a, c, x_a + f_a + t)
+  &\le m_a \min(b_a, k_a) + \sum_{t=0}^{b_a - 1} \mathrm{slot}(k_a, c, x_a + m_a + f_a + t) \\
+  &\le m_a \min(b_a, k_a) + b_a \pos{c - H_a},
+\end{align*}
+since $x_a + m_a = H_a$. Adding the $f_a$-term gives \eqref{eq:internal-row}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ferrers}]
+Summing Lemma~\ref{lem:ferrers-cut} over $j = 0, \dots, c$ and substituting \eqref{eq:col-to-row} \lean{ferrers\_sum\_cut} yields
+\begin{equation}\label{eq:ferrers-sum}
+\begin{aligned}
+  \sum_{j=0}^{c} T_j &\ge \sum_{j=0}^{c} j^2
+  - \sum_{a \in U_c}\sum_{b \in F(a)} \min\bigl(k_a, o_{A_{> a}}(b)\bigr)
+  + \sum_{a \in A} k_a m_a \\
+  &\quad + \sum_{a \in A}\sum_{j=i(a)+1}^{c} \pos{x_a - j}
+  - \sum_{a \in A}\sum_{j=i(a)+1}^{c} \mathrm{Loss}_j(x_a, o_A(a)),
+\end{aligned}
+\end{equation}
+where $U_c = X_c = \{a \in A : i(a) < c\}$ (rows with $i(a) \ge c$ have $k_a = 0$ and contribute~$0$).
+
+For each $a \in U_c$, split $F(a)$ into $M_B(a)$ (size $m_a$) and $N_B^+(a) = \{b \in B : a \to b\}$ (size $x_a$).
+The gap terms satisfy $\sum_{b \in M_B(a)} \min(k_a, o_{A_{> a}}(b)) \le k_a m_a$.
+For $b \in N_B^+(a)$, partitioning $A_{> a}$ into neighbors of $a$ (count $p_a$) and non-neighbors $N_{\mathrm{non}}(a) \coloneqq \{v \in A_{> a} : a \not\sim v\}$ gives
+\[
+  \min\bigl(k_a, o_{A_{> a}}(b)\bigr) \le \min(k_a, p_a) + o_{N_{\mathrm{non}}(a)}(b).
+\]
+Summing over $b \in N_B^+(a)$ and invoking Lemma~\ref{lem:nesting} for each $v \in N_{\mathrm{non}}(a)$ (using $H_a \le H_v$) yields \lean{ferrers\_pivot\_real}
+\[
+  \sum_{b \in N_B^+(a)} \min\bigl(k_a, o_{A_{> a}}(b)\bigr)
+  \le x_a \min(k_a, p_a) + \sum_{v \in N_{\mathrm{non}}(a)} |\mathrm{Inv}(a,v)|
+  \le x_a \min(k_a, p_a) + \sum_{v \in N_{\mathrm{non}}(a)} m_v.
+\]
+Using the elementary inequality $x_a \min(k_a, p_a) \le \min(x_a, c)\, p_a + k_a \pos{x_a - c}$ \lean{ferrers\_pivot\_budget}, we obtain \lean{ferrers\_pivot\_full}
+\[
+  \sum_{b \in F(a)} \min\bigl(k_a, o_{A_{> a}}(b)\bigr)
+  \le k_a m_a + k_a \pos{x_a - c} + \min(x_a, c)\, p_a + \sum_{v \in N_{\mathrm{non}}(a)} m_v.
+\]
+Observe that $\sum_{j=i(a)+1}^{c} \pos{x_a - j} \ge k_a \pos{x_a - c}$ \lean{ferrers\_slack\_budget}, so both $k_a m_a$ and $k_a \pos{x_a - c}$ cancel against the positive terms in \eqref{eq:ferrers-sum}.
+Inserting Lemma~\ref{lem:slots} into \eqref{eq:ferrers-sum} leaves only two negative sums to bound:
+
+\emph{1.\ Internal arcs \lean{ferrers\_arc\_cost}:}
+\[
+  \sum_{a \in A} \Bigl(p_a \min(x_a, c) + f_a \pos{c - x_a} + b_a \pos{c - H_a}\Bigr) \le c \cdot a.
+\]
+Indeed, rewrite the sum over all internal arcs $u \to v$ inside $A$: if $i(u) < i(v)$ (forward), $u \to v$ contributes $\min(x_u, c)$ to $p_u \min(x_u, c)$ and $\pos{c - x_u}$ to $f_u \pos{c - x_u}$, totaling $\min(x_u, c) + \pos{c - x_u} = c$; if $i(v) < i(u)$ (backward), $u \to v$ contributes $\min(x_v, c)$ to $p_v \min(x_v, c)$ and $\pos{c - H_u}$ to $b_u \pos{c - H_u}$, totaling $\min(x_v, c) + \pos{c - H_u} \le c$ because $x_v \le H_v \le H_u$.
+
+\emph{2.\ Missing cross edges \lean{ferrers\_missing\_pay}:}
+Swap the order of summation to get
+\[
+  \sum_{u \in U_c} \sum_{v \in N_{\mathrm{non}}(u)} m_v + \sum_{v \in A} m_v \min(b_v, k_v)
+  = \sum_{v \in A} m_v \Bigl(|\mathrm{Prior}(v)| + \min(b_v, k_v)\Bigr),
+\]
+where $\mathrm{Prior}(v) = \{u \in A : i(u) < \min(c, i(v)),\, u \not\sim v\}$.
+Inside the prefix $X_{i(v)}$ of size $i(v)$, the set $\mathrm{Prior}(v)$ is disjoint from the $b_v$ backward out-neighbors of $v$, so $|\mathrm{Prior}(v)| + b_v \le i(v)$, while obviously $|\mathrm{Prior}(v)| \le c$.
+Hence $|\mathrm{Prior}(v)| + \min(b_v, \pos{c - i(v)}) \le c$ \lean{ferrers\_early\_budget}, and the total is at most $c \cdot m$.
+
+Combining both bounds in \eqref{eq:ferrers-sum} yields
+\[
+  \sum_{j=0}^{c} T_j \ge \sum_{j=0}^{c} j^2 - c(a + m) = \frac{r(r-1)(2r-1)}{6} - (r-1)e
+\]
+since $b = 0$ implies $e = a + m$.
+Multiplying by $6$ and recalling $Q = 2\sum_{j=0}^{c} T_j$ yields \eqref{eq:ferrers}.
+\end{proof}
+
+
+\section{Directed Clone Symmetrization for General Cores}\label{sec:clone}
+
+To drop the assumption $b = 0$ in Theorem~\ref{thm:ferrers}, we symmetrize vertices inside $B$ by directed cloning while monitoring a combined potential that absorbs the change in $Q$, $e$, $b$, and $\Phi(B)$.
+
+\begin{theorem}[General-core directed bounds \lean{qsum\_clone\_bounds}]\label{thm:clone}
+Let $\Gamma$ be a $\Cfour$-free oriented graph, and let $A, B \subseteq V$ be disjoint with $|A| \ge r$, $|B| \ge r$, and $r \ge 2$.
+Then
+\begin{align}
+  6Q &\ge 2r(r-1)(2r-1) - 12(r-1)e - 6(|A| - 2)b - 6\Phi(B), \label{eq:D1}\tag{$D_1$}\\
+  3Q &\ge r(r-1)(2r-1) - 6(r-1)e - 3(|A| + |B| - 2)b. \label{eq:D0}\tag{$D_0$}
+\end{align}
+By symmetry, the analogous inequalities also hold with $(A, a, \Phi(A))$ and $(B, b, \Phi(B))$ interchanged.
+\end{theorem}
+
+For any map $f : V \to V$, define the \emph{pullback oriented graph} $\Gamma_f$ on $V$ by $\Gamma_f(x,y) \iff \Gamma(f(x), f(y))$ \lean{cloneLift}.
+It is immediate that $\Gamma_f$ is oriented \lean{clone\_oriented\_pull}.
+Moreover, $\Gamma_f$ remains $\Cfour$-free \lean{clone\_clean\_pull}: if $x_1 \to x_2 \to x_3 \to x_4 \to x_1$ were an induced $\Cfour$ in $\Gamma_f$, then $f(x_i) \neq f(x_{i+1})$ by irreflexivity of $\Gamma$, and $f(x_1) \neq f(x_3)$, $f(x_2) \neq f(x_4)$ by asymmetry (since $f(x_1) \to f(x_2) \to f(x_3)$), so $f(x_1), f(x_2), f(x_3), f(x_4)$ would form an induced $\Cfour$ in $\Gamma$.
+
+Define the combined potential \lean{clonePotential}
+\begin{equation}\label{eq:clone-pot}
+  \Psi(\Gamma') \coloneqq 2Q(\Gamma') + 4(r-1)e(\Gamma') + 2(|A|-2)b(\Gamma') + 2\Phi(\Gamma'[B]).
+\end{equation}
+Notice that \eqref{eq:D1} is simply the statement $3\Psi(\Gamma) \ge 2r(r-1)(2r-1)$.
+
+\begin{lemma}[Weighted merge drift \lean{clone\_q\_mean, clone\_phi\_mean, clone\_err\_mean, clone\_potential\_mean}]\label{lem:clone-drift}
+Fix $f : V \to V$, let $a, b \in f(B)$ be two image vertices with $a \to b$ in $\Gamma$, and set the nonempty fibers
+\[
+  U \coloneqq \{x \in B : f(x) = a\}, \qquad W \coloneqq \{x \in B : f(x) = b\}, \qquad u \coloneqq |U| \ge 1,\quad v \coloneqq |W| \ge 1.
+\]
+Let $f_{a}$ (resp.\ $f_{b}$) be obtained from $f$ by reassigning all of $U \cup W$ to $a$ (resp.\ to $b$) while keeping $f$ unchanged on $V \setminus (U \cup W)$.
+Then
+\begin{equation}\label{eq:psi-drift}
+  u\,\Psi(\Gamma_{f_a}) + v\,\Psi(\Gamma_{f_b}) \le (u + v)\,\Psi(\Gamma_f).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $O_S \coloneqq (A \cup B) \setminus (U \cup W)$ and $O_B \coloneqq B \setminus (U \cup W)$, and define
+\[
+  \mathrm{split} \coloneqq \sum_{x \in O_S} \ind{f(x) \to a \;\not\leftrightarrow\; f(x) \to b}, \qquad
+  R \coloneqq \sum_{x \in O_B} \ind{f(x) \sim a \text{ or } f(x) \sim b}.
+\]
+Clearly $\mathrm{split} \le |A| + R$ \lean{clone\_split\_bound}, since $O_S = A \sqcup O_B$ and any $x \in O_B$ with an arc to $a$ or $b$ is adjacent to $a$ or $b$.
+We evaluate the $(u,v)$-weighted average of each of the four terms in $\Psi$:
+
+\emph{1.\ Core dispersion $Q$ \lean{clone\_cost\_jensen, clone\_q\_mean}:}
+First verify the discrete second-order support inequality \lean{clone\_cost\_support}: for all $h, z \in \mathbb{Z}$,
+\[
+  \mathrm{cost}_r(z) \le \mathrm{cost}_r(h) + \bigl(\ind{h \le r}(1 - 2r + 2h)\bigr)(z - h) + (z - h)^2.
+\]
+(Indeed, $\mathrm{cost}_r(t) = (r-t)(r-1-t)$ for $t \le r$ and $0$ for $t \ge r$; checking the four sign regions of $(h-r, z-r)$ confirms the inequality directly.)
+Taking the $(u,v)$-weighted combination of $z = p + u + v$ and $z = p$ around $h = p + u$ cancels the linear term and gives \lean{clone\_cost\_jensen}
+\[
+  u\,\mathrm{cost}_r(p + u + v) + v\,\mathrm{cost}_r(p) \le (u+v)\,\mathrm{cost}_r(p + u) + (u+v)uv.
+\]
+For every $x \in O_S$, letting $p = o_{O_S}(\Gamma_f; x)$, if $f(x)$ sends arcs to both $a$ and $b$ or to neither, then its out-degree is identical under $f_a, f_b, f$; if it sends an arc to exactly one of $a, b$, the above inequality applies, contributing at most $(u+v)uv$ to the weighted sum.
+For vertices in $U \cup W$: in $\Gamma_f$, each $x \in U$ has $v$ arcs into $W$ (since $a \to b$), which vanish in $\Gamma_{f_a}$; because $\mathrm{cost}_r(p) - \mathrm{cost}_r(p+1) \le 2(r-1)$ for all $p \ge 0$ \lean{clone\_cost\_step}, dropping $v$ arcs increases $\mathrm{cost}_r$ by at most $2(r-1)v$ \lean{clone\_cost\_drop}.
+Vertices in $W$ have the same out-degree under $f_b$ and $f$ (as $b \not\to a$).
+Summing over $O_S, U, W$ yields
+\[
+  u\, Q(\Gamma_{f_a}) + v\, Q(\Gamma_{f_b}) \le (u+v)\, Q(\Gamma_f) + (u+v)uv\bigl(\mathrm{split} + 2(r-1)\bigr).
+\]
+
+\emph{2.\ Error counts $b$ and $e$ \lean{clone\_arc\_mean, clone\_err\_mean}:}
+Merging $U$ and $W$ is affine on all arcs incident to $O_S$ and eliminates the $uv$ arcs from $U$ to $W$, while leaving $e_G(A)$ unchanged and being affine on missing cross edges $m(A,B)$ \lean{clone\_miss\_mean}.
+Hence
+\[
+  u\, b(\Gamma_{f_a}) + v\, b(\Gamma_{f_b}) = (u+v)\, b(\Gamma_f) - (u+v)uv, \qquad
+  u\, e(\Gamma_{f_a}) + v\, e(\Gamma_{f_b}) = (u+v)\, e(\Gamma_f) - (u+v)uv.
+\]
+
+\emph{3.\ Degree--triangle potential $2\Phi(B)$ \lean{clone\_phi\_mean}:}
+Write $3 \cdot 2\Phi(B) = \sum_{x,y,z \in B} K(f(x), f(y), f(z))$ using the trilinear kernel \lean{cloneK, clone\_k\_sum}
+\begin{align*}
+  K(x,y,z) &\coloneqq 2\bigl(\ind{x\sim y}\ind{x\sim z} + \ind{y\sim x}\ind{y\sim z} + \ind{z\sim x}\ind{z\sim y}\bigr) \\
+           &\quad - 3\ind{x\sim y}\ind{x\sim z}\ind{y\sim z}.
+\end{align*}
+Because $K(a,a,a) = K(b,b,b) = 0$, the exact trilinear expansion \lean{clone\_tri\_diff} gives
+\begin{align*}
+  u\sum_{B^3} K(f_a) + v\sum_{B^3} K(f_b) - (u+v)\sum_{B^3} K(f)
+  &= (u+v)uv \Bigl(\sum_{x \in O_B} \Delta_K(f(x)) - u \cdot 6 - v \cdot 6\Bigr),
+\end{align*}
+where for $a \sim b$ direct case-checking on the four values of $(z \sim a, z \sim b)$ yields
+\[
+  \Delta_K(z) = \sum_{\text{perm}} \bigl(K(a,a,z) + K(b,b,z) - K(a,b,z) - K(b,a,z)\bigr) = -6\,\ind{a \sim z \text{ or } b \sim z},
+\]
+and the six terms $K(a,a,b), \dots, K(b,b,a)$ each equal~$2$.
+Dividing by~$3$ gives the exact identity
+\[
+  u\cdot 2\Phi(\Gamma_{f_a}[B]) + v\cdot 2\Phi(\Gamma_{f_b}[B])
+  = (u+v)\cdot 2\Phi(\Gamma_f[B]) - 2(u+v)uv\,(R + u + v).
+\]
+
+\emph{4.\ Cancellation:}
+Combining items 1--3 with $\mathrm{split} \le |A| + R$ gives
+\begin{align*}
+  u\,\Psi(\Gamma_{f_a}) + v\,\Psi(\Gamma_{f_b}) - (u+v)\,\Psi(\Gamma_f)
+  &\le (u+v)uv\Bigl(2(|A|+R+2r-2) - 4(r-1) \\
+  &\qquad\qquad\quad - 2(|A|-2) - 2(R+u+v)\Bigr) \\
+  &= -2(u+v)uv\,(u + v - 2) \le 0,
+\end{align*}
+since $u \ge 1$ and $v \ge 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clone}]
+We prove $3\Psi(\Gamma_f) \ge 2r(r-1)(2r-1)$ for every $f : V \to V$ by strong induction on $|f(B)|$ \lean{clone\_potential\_bound}.
+If there exist $a, b \in f(B)$ with $a \to b$ in $\Gamma$, Lemma~\ref{lem:clone-drift} implies that at least one of $\Gamma_{f_a}$ or $\Gamma_{f_b}$ satisfies $\Psi(\Gamma_{f_*}) \le \Psi(\Gamma_f)$.
+Since merging $U$ and $W$ removes $b$ (resp.\ $a$) from the image of $B$, we have $|f_*(B)| < |f(B)|$ \lean{clone\_merge\_image}, so the induction hypothesis applies and yields $3\Psi(\Gamma_f) \ge 3\Psi(\Gamma_{f_*}) \ge 2r(r-1)(2r-1)$.
+
+In the base case, no arc exists between vertices of $f(B)$, so $b(\Gamma_f) = 0$ and $\Phi(\Gamma_f[B]) = 0$.
+Since $\Gamma_f$ is oriented and $\Cfour$-free, Theorem~\ref{thm:ferrers} applies directly to $\Gamma_f$ and gives
+\[
+  3\Psi(\Gamma_f) = 6Q(\Gamma_f) + 12(r-1)e(\Gamma_f) \ge 2r(r-1)(2r-1).
+\]
+Taking $f = \mathrm{id}$ establishes \eqref{eq:D1}.
+
+Finally, for any simple graph on $B$ with $b$ edges \lean{clone\_phi\_cap},
+\[
+  2\Phi(B) = 2\sum_{x \in B} d_B(x)^2 - 6t_B = \sum_{x,y,z \in B} \ind{x \sim y}\,\ind{x \sim z \text{ or } y \sim z} \le |B| \cdot 2b,
+\]
+so $\Phi(B) \le |B|\,b$.
+Substituting this into \eqref{eq:D1} and dividing by~$2$ gives \eqref{eq:D0}.
+\end{proof}
+
+
+\section{Closing the Inequality: Large and Finite Core Regimes}\label{sec:closure}
+
+We now assemble the shadow upper bounds \eqref{eq:U1}, \eqref{eq:U2} from Proposition~\ref{prop:outer-guard} and the directed dispersion bounds \eqref{eq:D0}, \eqref{eq:D1} from Theorem~\ref{thm:clone} to deduce $H(\Gamma) \le D(\Gamma)$ for all core excess parameters $r = \alpha + \beta \ge 2$.
+We first record the global Cauchy--Schwarz bound linking $D(\Gamma)$ to the total arc deficit $\Delta \coloneqq 3n^2 - M$.
+
+\begin{lemma}[Global Cauchy--Schwarz deficit chain \lean{deficit\_chain}]\label{lem:deficit-chain}
+For any core $(A,B)$ with $|A| = n+\alpha$, $|B| = n+\beta$, $r = \alpha+\beta$, and $|C| = n - r$, setting $\Delta \coloneqq 3n^2 - M$, we have
+\begin{equation}\label{eq:deficit-chain}
+  0 \le Q \le D(\Gamma), \qquad
+  4\Delta \ge L \coloneqq 3r^2 - 4e - 2(n-r)^2, \qquad
+  \Delta^2 \le 3n\bigl(D(\Gamma) + \Delta\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first inequality $0 \le Q \le D(\Gamma)$ was noted at the start of Section~\ref{sec:ferrers}.
+For the arc-count lower bound on $\Delta$, write $M = a + b + (|A||B| - m) + e_G(A \cup B, C) + e_G(C)$.
+Bounding $e_G(A \cup B, C) \le (2n+r)(n-r)$ and $2e_G(C) \le (n-r)^2$, and using $4\alpha\beta = r^2 - (\alpha-\beta)^2 \le r^2$ and $e = a + b + m$ ($m \ge 0$), we compute
+\begin{align*}
+  4\Delta &= 12n^2 - 4M
+  \ge 12n^2 - 4\bigl((n+\alpha)(n+\beta) + a + b - m + (2n+r)(n-r) + \tfrac{1}{2}(n-r)^2\bigr) \\
+  &= 4r^2 - 4\alpha\beta - 4(a+b-m) - 2(n-r)^2
+  \ge 3r^2 - 4e - 2(n-r)^2 = L.
+\end{align*}
+For the last inequality, set $g_v \coloneqq n - o_v$ for $v \in V$, so $\sum_{v \in V} g_v = 3n^2 - M = \Delta$ and $\sum_{v \in V} g_v^2 = \sum_{v \in V} g_v(g_v-1) + \sum_{v \in V} g_v = D(\Gamma) + \Delta$.
+Cauchy--Schwarz on $|V| = 3n$ vertices gives $\Delta^2 = (\sum_{v \in V} g_v)^2 \le 3n\sum_{v \in V} g_v^2 = 3n(D(\Gamma) + \Delta)$.
+\end{proof}
+
+\subsection{The large-core regime (\texorpdfstring{$r \ge 40$}{r >= 40})}
+For $r \ge 40$, a purely algebraic polynomial comparison closes the proof without calculus or case enumeration.
+
+\begin{proposition}[Large-core closure \lean{large\_scalar}]\label{prop:large}
+Suppose $n \ge r \ge 40$, $e \ge 0$, $k \ge 0$, $2k \le e$, $4e < r^2$, and $d \coloneqq n - r \ge 0$.
+Assume that integers $H, Q, D, \Delta$ satisfy:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item $4H \le r^3 - 4re - 8dk$,
+  \item $3Q \ge r(r-1)(2r-1) - 6(r-1)e - 3(2n + r - 2)k$,
+  \item $0 \le Q \le D$, $4\Delta \ge L \coloneqq 3r^2 - 4e - 2d^2$, and $\Delta^2 \le 3n(D + \Delta)$.
+\end{enumerate}
+Then $H \le D$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $H > D$.
+Notice first that $H > D \ge Q \ge 0$.
+We deduce three parameter constraints:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Lower bound on $e + 3k$:} From (i) and (ii) combined with $H > Q$, we have $r^3 - 4re - 8dk > 4Q \ge \frac{4}{3}\bigl(r(r-1)(2r-1) - 6(r-1)e - 3(3r + 2d - 2)k\bigr)$.
+  Clearing the denominator~$3$ and simplifying gives
+  \[
+    r^2(5r - 12) + 4r < 12r(e + 3k) - 24(e + k),
+  \]
+  which since $r \ge 40$ forces $100(e + 3k) > 39r^2$ (otherwise $100r(e+3k) \le 39r^3$, whereas $r^2(8r-300) \ge 0$).
+  Since $2k \le e$, we have $e + 3k \le \frac{5}{2}e$, hence $20e > 3r^2$ (i.e.\ $e > 0.15\, r^2$).
+  \item \emph{Upper bound on $d$:} From (i) and $H > 0$, we have $4re + 8dk < r^3$.
+  If $8d \ge 5r$, then $4re + 8dk \ge r(4e + 5k)$; however, $100(e + 3k) > 39r^2$ and $20e > 3r^2$ combine to give
+  \[
+    300(4e + 5k) = 500(e + 3k) + 700e > 195r^2 + 105r^2 = 300r^2,
+  \]
+  so $4e + 5k > r^2$ and therefore $4re + 8dk > r^3$, a contradiction.
+  Hence $8d < 5r$ (and $64d^2 \le 25r^2$).
+  \item \emph{Bounds on $L$:} Using $4e < r^2$ and $64d^2 \le 25r^2$, we obtain $5L = 15r^2 - 20e - 10d^2 > 10r^2 - \frac{125}{32}r^2 > 6r^2$, so $5L \ge 6r^2$.
+  Using $20e > 3r^2$ and $d^2 \ge 0$, we get $5L \le 12r^2$.
+  Moreover, since $r \ge 40$ and $n = r + d < \frac{13}{8}r$, we have $L \ge \frac{6}{5}r^2 \ge 48r > 6n$.
+\end{itemize}
+
+Because $4\Delta \ge L \ge 6n$, we have $4\Delta + L - 12n \ge 0$, so $(4\Delta - L)(4\Delta + L - 12n) \ge 0$, which rearranges to
+\[
+  L^2 - 12nL \le 16\Delta^2 - 48n\Delta \le 48n D,
+\]
+using $\Delta^2 \le 3n(D + \Delta)$.
+Since $D < H$ and $4H \le r^3 - 4re - 8dk$, multiplying by $12n > 0$ gives
+\[
+  L^2 - 12nL < 12n(r^3 - 4re - 8dk) \quad\Longrightarrow\quad
+  25L^2 - 300nL < 300n(r^3 - 4re - 8dk).
+\]
+Now substitute two linear bounds:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item $300nL \le 18nr^3$, since $5L \le 12r^2$ and $r \ge 40$ give $300L \le 720r^2 \le 18r^3$;
+  \item $2400ndk \ge 312ndr^2 - 800nde$, obtained by multiplying $100(e + 3k) > 39r^2$ by $8nd \ge 0$.
+\end{enumerate}
+Inserting (a) and (b) into $25L^2 - 300nL < 300nr^3 - 1200nre - 2400ndk$ yields the strict polynomial inequality
+\begin{equation}\label{eq:large-contra}
+  25L^2 + 312ndr^2 - 800nde - 318nr^3 + 1200nre < 0.
+\end{equation}
+Set $V \coloneqq 12r^2 - 10d^2$, so $5L = V - 20e + 3r^2$.
+An exact algebraic identity (verifiable by expanding both sides) rewrites the left-hand side of \eqref{eq:large-contra} as
+\begin{equation}\label{eq:large-id}
+  \bigl(6r^4 + r^2 d(54r - 48d) + 100d^4\bigr)
+  + (20e - 3r^2)\bigl(20n(3r - 2d) - (V + 5L)\bigr).
+\end{equation}
+Every term in \eqref{eq:large-id} is nonnegative:
+\begin{itemize}[leftmargin=1.5em]
+  \item $54r - 48d > 0$ because $8d < 5r$, so $6r^4 + r^2 d(54r - 48d) + 100d^4 \ge 0$;
+  \item $20e - 3r^2 > 0$;
+  \item $20n(3r - 2d) - (V + 5L) \ge 0$, because $8d < 5r$ gives $3r - 2d > \frac{7}{4}r$, $n \ge r$ gives $20n(3r - 2d) \ge 35r^2$, whereas $V \le 12r^2$ and $5L \le 12r^2$ give $V + 5L \le 24r^2$.
+\end{itemize}
+Thus \eqref{eq:large-id} is nonnegative, contradicting \eqref{eq:large-contra}.
+Hence $H \le D$.
+\end{proof}
+
+\subsection{The finite core regime (\texorpdfstring{$2 \le r \le 39$}{2 <= r <= 39})}
+When $2 \le r \le 39$, the dependence on $n$ disappears completely after shifting both $H$ and $Q$ by $2(n-r)k$: put
+\[
+  H^* \coloneqq H + 2(n-r)k, \qquad Q^* \coloneqq Q + 2(n-r)k.
+\]
+Clearly $H \le Q$ (and hence $H \le D$) is equivalent to $H^* \le Q^*$.
+Write $B_r \coloneqq \frac{1}{3}r(r-1)(2r-1) \in \mathbb{Z}$ \lean{smallBase}.
+Notice that the coefficients of $n$ in \eqref{eq:D0} and \eqref{eq:D1} cancel with $2(n-r)k$:
+\begin{itemize}[leftmargin=1.5em]
+  \item In \eqref{eq:D0} applied to the smaller side $k = \min(a,b)$, since $|A| + |B| - 2 = 2n + r - 2 = 2(n-r) + (3r - 2)$, adding $2(n-r)k$ gives
+  \begin{equation}\label{eq:Qstar-1}
+    Q^* \ge B_r - 2(r-1)e - (3r-2)k.
+  \end{equation}
+  \item In \eqref{eq:D1} applied to side $B$ when $b = k$ (so $|A| - 2 = (n-r) + (r + \alpha - 2)$), adding $2(n-r)k$ and dropping $(n-r)k \ge 0$ gives
+  \begin{equation}\label{eq:Qstar-B}
+    Q^* \ge B_r - 2(r-1)e - (r + \alpha - 2)k - \Phi(B),
+  \end{equation}
+  and symmetrically when $a = k$,
+  \begin{equation}\label{eq:Qstar-A}
+    Q^* \ge B_r - 2(r-1)e - (r + \beta - 2)k - \Phi(A).
+  \end{equation}
+\end{itemize}
+Meanwhile, \eqref{eq:U1} and \eqref{eq:U2} read directly in terms of $H^*$:
+\begin{equation}\label{eq:Hstar-bounds}
+  H^* \le r\alpha\beta - re - 2rm, \qquad
+  H^* \le r\alpha\beta - 2re - 2rm + 2(D_A + D_B)m + \Phi(A) + \Phi(B).
+\end{equation}
+
+\begin{proposition}[Finite-core closure \lean{smallConvex, smallScalarCore, smallScalar, smallFinite}]\label{prop:small}
+For every integer $r$ with $2 \le r \le 39$ and every integer tuple $(\alpha, \beta, a, b, m, e, H^*, Q^*, \Phi_A, \Phi_B)$ satisfying $\alpha, \beta > 0$, $\alpha+\beta = r$, $a,b,m \ge 0$, $a+b+m = e < \alpha\beta$, $k = \min(a,b)$, $Q^* \ge 0$, the bounds \eqref{eq:Qstar-1}--\eqref{eq:Hstar-bounds}, and $\Phi_A \le D_A a + a^2/D_A$, $\Phi_B \le D_B b + b^2/D_B$ (with $D_A, D_B$ from \eqref{eq:DA-DB}), we have $H^* \le Q^*$.
+\end{proposition}
+
+\begin{proof}
+By symmetry between $(A, \alpha, a, D_A, \Phi_A)$ and $(B, \beta, b, D_B, \Phi_B)$, assume $1 \le \alpha \le \beta$ (so $\alpha \le \lfloor r/2\rfloor$ and $D_A = \beta + d \ge \alpha + d = D_B > 0$).
+Suppose for contradiction that $H^* > Q^*$.
+Comparing $H^* \le r\alpha\beta - re$ with \eqref{eq:Qstar-1} yields the strict threshold
+\begin{equation}\label{eq:small-cut}
+  B_r - r\alpha\beta < (r-2)e + (3r-2)k.
+\end{equation}
+Since $2k \le e$, \eqref{eq:small-cut} implies $e \ge e_{\mathrm{lo}}(r,\alpha) \coloneqq \lceil (2(B_r - r\alpha\beta + 1))/(5r-6) \rceil$ and $k \ge k_{\mathrm{lo}}(r,\alpha,e) \coloneqq \max\bigl(0,\, \lceil (B_r - r\alpha\beta + 1 - (r-2)e)/(3r-2)\rceil\bigr)$ \lean{smallElo, smallLo}.
+
+Set $L_{\mathrm{den}} \coloneqq D_A D_B > 0$, and clear denominators by defining the integer quadratics \lean{smallS, smallT}
+\[
+  S(z) \coloneqq D_A L_{\mathrm{den}}\, z + D_B z^2, \qquad
+  T(z) \coloneqq D_B L_{\mathrm{den}}\, z + D_A z^2,
+\]
+so that $L_{\mathrm{den}}\Phi_A \le S(a)$ and $L_{\mathrm{den}}\Phi_B \le T(b)$.
+Observe that $D_A \ge D_B$ and $L_{\mathrm{den}} \ge \alpha\beta > e \ge a + b$ give $S(a) + T(b) \le S(e-k-m) + T(k)$ (equality when $b=k$, and $S(b) + T(a) - (S(a) + T(b)) = (D_A - D_B)(b - a)(L_{\mathrm{den}} - a - b) \ge 0$ when $a = k \le b$).
+Moreover, whenever $4d \le D_A$ holds (which is checked for every active triple $(r,\alpha,e)$), using $D_A + D_B = r + 2d$ gives
+\[
+  S(e-k-m) + 4dmL_{\mathrm{den}} \le S(e-k)
+\]
+because $S(e-k) - S(e-k-m) - 4dmL_{\mathrm{den}} = (D_A - 4d)mL_{\mathrm{den}} + D_B m(2(e-k)-m) \ge 0$.
+Thus $m$ is eliminated completely from \eqref{eq:Hstar-bounds}:
+\begin{align*}
+  L_{\mathrm{den}} H^* &\le H_{\mathrm{cap}}(r,\alpha,e) \coloneqq L_{\mathrm{den}}\bigl(r\alpha\beta - re\bigr), \\
+  L_{\mathrm{den}} H^* &\le H_{\mathrm{poly}}(r,\alpha,e,k) \coloneqq L_{\mathrm{den}}\bigl(r\alpha\beta - 2re\bigr) + S(e-k) + T(k).
+\end{align*}
+Similarly, since $T(k) \le S(k)$ (as $D_A \ge D_B$ and $L_{\mathrm{den}} > k$) and $\alpha \le \beta$, both \eqref{eq:Qstar-A} and \eqref{eq:Qstar-B} imply
+\begin{align*}
+  L_{\mathrm{den}} Q^* &\ge \max\bigl(0,\, Q_{\min}(r,\alpha,e,k)\bigr), \\
+  Q_{\min}(r,\alpha,e,k) &\coloneqq L_{\mathrm{den}}\bigl(B_r - 2(r-1)e - (r+\beta-2)k\bigr) - S(k).
+\end{align*}
+
+To contradict $H^* > Q^*$, it therefore suffices to show that for every active triple $(r,\alpha,e)$ (meaning $2 \le r \le 39$, $1 \le \alpha \le \lfloor r/2\rfloor$, $e_{\mathrm{lo}}(r,\alpha) \le e < \alpha(r-\alpha)$, and $k_{\mathrm{lo}}(r,\alpha,e) \le \lfloor e/2\rfloor$), we have $4d \le D_A$ and
+\begin{equation}\label{eq:small-min-max}
+  \min\bigl(H_{\mathrm{cap}}(r,\alpha,e),\, H_{\mathrm{poly}}(r,\alpha,e,k)\bigr)
+  \le \max\bigl(0,\, Q_{\min}(r,\alpha,e,k)\bigr)
+\end{equation}
+for all integers $k \in [k_{\mathrm{lo}}, \lfloor e/2\rfloor]$.
+Now consider the three functions of $k$:
+\begin{align*}
+  F_0(k) &\coloneqq H_{\mathrm{poly}}(r,\alpha,e,k), \\
+  F_1(k) &\coloneqq H_{\mathrm{cap}}(r,\alpha,e) - Q_{\min}(r,\alpha,e,k), \qquad
+  F_2(k) \coloneqq H_{\mathrm{poly}}(r,\alpha,e,k) - Q_{\min}(r,\alpha,e,k).
+\end{align*}
+Each $F_j(k)$ is a convex quadratic in $k$ with nonnegative leading coefficient $c_0 = D_A + D_B$, $c_1 = D_B$, $c_2 = D_A + 2D_B$, satisfying the exact secant identity \lean{smallConvexSign}
+\[
+  (y - x) F_j(k) = (y - k) F_j(x) + (k - x) F_j(y) - c_j(y - x)(k - x)(y - k)
+\]
+for all $x \le k \le y$.
+Consequently, if \emph{any one} of $F_0, F_1, F_2$ is nonpositive at both endpoints $x = k_{\mathrm{lo}}$ and $y = \lfloor e/2\rfloor$, then it is nonpositive on the entire interval $[k_{\mathrm{lo}}, \lfloor e/2\rfloor]$, which implies \eqref{eq:small-min-max} throughout the interval \lean{smallPieceSound}.
+
+For $2 \le r \le 39$, there are $9{,}583$ triples $(r,\alpha,e)$ in the search range, of which $9{,}517$ have nonempty intervals $k_{\mathrm{lo}} \le \lfloor e/2\rfloor$.
+In every single one of these $9{,}517$ cells, both $4d \le D_A$ and the endpoint test $\bigvee_{j=0}^2 (F_j(k_{\mathrm{lo}}) \le 0 \wedge F_j(\lfloor e/2\rfloor) \le 0)$ hold in exact integer arithmetic, as certified directly inside the Lean~4 kernel via \texttt{decide +kernel} across the eleven verification modules \lean{SmallNumA}--\lean{SmallNumK}.
+This contradicts $H^* > Q^*$ and completes the proof.
+\end{proof}
+
+\subsection{Proof of the Main Theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} \lean{coord\_complete, TargetFonDerFlaassConjecture}]
+Let $\Gamma$ be a $\Cfour$-free oriented graph on $3n$ vertices.
+By Proposition~\ref{prop:global-red}, it suffices to prove $H(\Gamma) \le D(\Gamma)$ under the assumption $H(\Gamma) > 0$.
+By Theorem~\ref{thm:existence}, $\Gamma$ admits a positive core; choose a core $(A,B)$ maximizing $P(A,B)$ as in Lemma~\ref{lem:core-caps}, with $|A| = n+\alpha$, $|B| = n+\beta$, $r = \alpha + \beta \ge 2$, and $0 \le e < \alpha\beta$.
+Because $n \ge r$, we have $|A| > n \ge r$ and $|B| > n \ge r$.
+
+Proposition~\ref{prop:outer-guard} supplies the shadow upper bounds \eqref{eq:U1} and \eqref{eq:U2}, Lemma~\ref{lem:phi} supplies the bounds on $\Phi(A)$ and $\Phi(B)$, Theorem~\ref{thm:clone} (in both orientations of $(A,B)$) supplies the directed dispersion lower bounds \eqref{eq:D0} and \eqref{eq:D1}, and Lemma~\ref{lem:deficit-chain} supplies the global Cauchy--Schwarz chain \eqref{eq:deficit-chain}.
+If $r \ge 40$, then since $4\alpha\beta \le r^2$, \eqref{eq:U1} implies $4H \le r^3 - 4re - 8(n-r)k$ and Proposition~\ref{prop:large} gives $H(\Gamma) \le D(\Gamma)$.
+If $2 \le r \le 39$, Proposition~\ref{prop:small} gives $H^* \le Q^*$, hence $H(\Gamma) \le Q \le D(\Gamma)$.
+This establishes \eqref{eq:main} and \eqref{eq:main-comp} for all $n \ge 0$.
+\end{proof}
+
+
+\section{Formal Verification and Reproducibility}\label{sec:formal}
+
+The complete proof of Theorem~\ref{thm:main} has been formalized in Lean~4 (\texttt{v4.36.0}) against pinned Mathlib commit \texttt{fc4f59e5}, and is preserved byte-for-byte in the accompanying standalone repository.
+The formalization consists of $75$ Lean source modules totaling $7{,}187$ lines ($302{,}255$ bytes), with:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Zero external conjecture dependencies:} no module imports any other contribution outside its own directory and $15$ elementary Mathlib modules (finite sets, powersets, products, sorting, big operators, and linear/ring arithmetic tactics).
+  \item \emph{Zero escape hatches:} static inspection confirms zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, or \texttt{partial} across all $75$ modules.
+  \item \emph{Standard axioms only:} independent kernel checking with \texttt{lean {-}{-}trust=0} on \texttt{Audit.lean} (which restates the full theorem type using only core Lean and Mathlib \texttt{Finset} primitives) and independent replay by \texttt{leck 0.3.7} confirm that the theorem \texttt{TargetFonDerFlaassConjecture} (under \texttt{Conjectures.\allowbreak TuranHypergraphs}) depends solely on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{itemize}
+Table~\ref{tab:modules} summarizes the module layout corresponding to Sections~\ref{sec:reduction}--\ref{sec:closure}; a complete file-by-file dependency blueprint is included in the repository (\texttt{paper/blueprint.md}), along with an optional standalone module \texttt{Corollaries.lean} formalizing Corollary~\ref{cor:any-N} without modifying any of the $75$ frozen upstream files.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Organization of the $75$ Lean~4 modules proving Theorem~\ref{thm:main}.}
+\label{tab:modules}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Subsystem & Paper section & Files & Lines \\
+\midrule
+\texttt{Basic} & Preliminaries (\S\ref{sec:reduction}--\S\ref{sec:clone}) & 1 & 107 \\
+\texttt{Global\{Local,Algebra,Count,Frozen\}} & Global reduction (\S\ref{sec:reduction}) & 4 & 337 \\
+\texttt{Core*} & Core caps, $\Phi$-bounds, repair (\S\ref{sec:core}) & 11 & 1{,}354 \\
+\texttt{Outer*} & Peripheral flow \& deficit (\S\ref{sec:outer}, \S\ref{sec:closure}) & 8 & 1{,}320 \\
+\texttt{Coord*} & Core existence \& assembly (\S\ref{sec:existence}, \S\ref{sec:closure}) & 15 & 1{,}394 \\
+\texttt{Ferrers*}, \texttt{Global\{Sort,Bubble,Transport\}} & Independent-side bound (\S\ref{sec:ferrers}) & 12 & 1{,}259 \\
+\texttt{Clone*} & Clone symmetrization (\S\ref{sec:clone}) & 5 & 720 \\
+\texttt{LargeScalar}, \texttt{Small*} (\texttt{SmallNumA}--\texttt{K}) & Scalar closure (\S\ref{sec:closure}) & 18 & 671 \\
+\texttt{TargetFonDerFlaassConjecture} & Entry theorem (\S\ref{sec:intro}, \S\ref{sec:closure}) & 1 & 25 \\
+\midrule
+\textbf{Total} & & \textbf{75} & \textbf{7{,}187} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+The author thanks the \texttt{goldbach.tech} platform (\texttt{turan-hypergraphs} roadmap) for formulating the public formalization target \texttt{L-turan-hypergraphs-target-fon-der-flaass-conjecture} and providing independent kernel verification through \texttt{Goldbach CI v4} (\texttt{leck}).
+In the interest of transparency, the author discloses that the AI system \texttt{gpt-6.3-astra} (via \texttt{Codex}) was used to assist with proof discovery and Lean~4 formalization; no AI system is listed as a co-author.
+All mathematical arguments in this manuscript have been mechanically verified in Lean~4 and reviewed by the author, who assumes full responsibility for the accuracy and presentation of this work.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

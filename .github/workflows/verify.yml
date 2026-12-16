@@ -1,0 +1,124 @@
+name: Verify Lean 4 Proof
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Build and Audit (Lean 4.36.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Static integrity and SHA-256 audit
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          lean_files = sorted((root / "lean").rglob("*.lean"))
+          assert len(lean_files) == 75, f"Expected 75 frozen Lean files, found {len(lean_files)}"
+
+          # Verify SHA256SUMS for all 75 frozen Lean files and pinned toolchain/manifest
+          sums = {}
+          for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+              if line.strip():
+                  h, p = line.split("  ", 1)
+                  sums[p] = h
+
+          for f in lean_files + [root / "lean-toolchain", root / "lake-manifest.json"]:
+              rel = f.as_posix()
+              actual = hashlib.sha256(f.read_bytes()).hexdigest()
+              assert rel in sums, f"Missing {rel} in SHA256SUMS"
+              assert actual == sums[rel], f"SHA-256 mismatch for {rel}: {actual} != {sums[rel]}"
+
+          def strip_comments(text: str) -> str:
+              out, i, n, depth = [], 0, len(text), 0
+              while i < n:
+                  if depth == 0 and text[i:i+2] == "--":
+                      while i < n and text[i] != "\n":
+                          i += 1
+                  elif text[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and text[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(text[i])
+                      i += 1
+              return "".join(out)
+
+          forbidden = ["sorry", "admit", "axiom", "native_decide", "unsafe", "partial"]
+          for f in lean_files:
+              code = strip_comments(f.read_text(encoding="utf-8"))
+              for line in code.splitlines():
+                  m = re.match(r"^\s*import\s+([A-Za-z0-9_.]+)", line)
+                  if m:
+                      mod = m.group(1)
+                      ok = (
+                          mod.startswith("Mathlib.")
+                          or mod == "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture"
+                          or mod.startswith("Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.")
+                      )
+                      assert ok, f"Disallowed external import {mod} in {f}"
+              for tok in forbidden:
+                  assert not re.search(rf"\b{tok}\b", code), f"Forbidden token '{tok}' in {f}"
+
+          print("Static audit passed: 75 frozen files, 0 external imports, 0 forbidden tokens, SHA256SUMS verified.")
+          PY
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Fetch pinned Mathlib olean cache
+        run: lake exe cache get
+
+      - name: Build Results and Corollaries from source
+        run: lake build
+
+      - name: Independent --trust=0 statement and axiom audit
+        run: |
+          lake env lean --trust=0 Audit.lean | tee audit_output.txt
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("audit_output.txt").read_text(encoding="utf-8")
+          matches = re.findall(r"depends on axioms:\s*\[([^\]]+)\]", out)
+          assert len(matches) >= 2, f"Expected >= 2 axiom reports, got:\n{out}"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for m in matches:
+              axioms = {x.strip() for x in m.split(",") if x.strip()}
+              assert axioms.issubset(allowed), f"Unexpected axioms: {axioms}"
+              assert "sorryAx" not in axioms, "Found sorryAx!"
+          print("Audit.lean verified with --trust=0; axioms:", matches)
+          PY
+
+      - name: Audit Corollaries axioms with --trust=0
+        run: |
+          lake env lean --trust=0 --stdin <<'LEAN' | tee corollaries_audit.txt
+          import Corollaries
+          #print axioms FonDerFlaassCorollaries.target_fon_der_flaass_any_N
+          #print axioms FonDerFlaassCorollaries.target_fon_der_flaass_poly_any_N
+          #print axioms FonDerFlaassCorollaries.target_fon_der_flaass_complement_density
+          LEAN
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("corollaries_audit.txt").read_text(encoding="utf-8")
+          matches = re.findall(r"depends on axioms:\s*\[([^\]]+)\]", out)
+          assert len(matches) == 3, f"Expected 3 axiom reports, got:\n{out}"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for m in matches:
+              axioms = {x.strip() for x in m.split(",") if x.strip()}
+              assert axioms.issubset(allowed), f"Unexpected axioms: {axioms}"
+          print("Corollaries.lean verified with --trust=0; axioms:", matches)
+          PY

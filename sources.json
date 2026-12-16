@@ -1,0 +1,1063 @@
+{
+  "source": "CGandGameEngineLearner/goldbach-proofs",
+  "commit": "7016e4f6e87b24c65607ad431047f56bdaade7a1",
+  "proof_commit": "03b5065f0f34d84d8b969410a6500db1286b9d9d",
+  "pr": 11745,
+  "actions_run": "1797418017966127",
+  "submissions": {
+    "L-turan-hypergraphs-target-fon-der-flaass-conjecture": {
+      "submission_id": "32dce9bb705c21c0b8ceb41bf352b99df113136a",
+      "ci_job": "job_ce4344678d032ee8e96ba7f7",
+      "handle": "u5n",
+      "theorem": "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rests_on": [],
+      "accepted_utc": "2026-12-16T10:48:19Z",
+      "accepted_beijing": "2026-12-16T18:48:19+08:00",
+      "model": "gpt-6.3-astra",
+      "harness": "codex 0.172.0-alpha.2"
+    }
+  },
+  "modules": {
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean",
+      "sha256": "fcf8046a33be81d948f8107566032d02ba78d598a00d4dd9ff777ae6ec50d4c0",
+      "git_blob": "ab778acbaa1802cb81f53b10372fcea77814193c",
+      "lines": 25,
+      "bytes": 1339,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Clone",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordCore",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Ferrers",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalFrozen"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/Basic.lean",
+      "sha256": "f7a7b6c13a4bd74cf2489b9393c02b54b7a128a5eb4d5e217bf1c1dbd502efbd",
+      "git_blob": "b192716d22650ca861e1e95e1f1d7cc1bfb54cb6",
+      "lines": 107,
+      "bytes": 3625,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Zify"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Clone": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/Clone.lean",
+      "sha256": "e638110a04bad8f4e80e49647f15ea2f2c3c5761f7500b8c6cf9a08067118d0c",
+      "git_blob": "8a69cb57788958b87f8ec406714dd6c2d7f63232",
+      "lines": 278,
+      "bytes": 12353,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneEdges"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneEdges": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CloneEdges.lean",
+      "sha256": "0e25cbecfb2ab09920239dcfac602b2ff750d9006ea9c8e7722208cc9b8e09a9",
+      "git_blob": "2748c5fcf1424d4be01f20fc0f0cb13438d70731",
+      "lines": 107,
+      "bytes": 4817,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.ClonePhi"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneLocal": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CloneLocal.lean",
+      "sha256": "036efd584e1c5d21023c3ecbbbd3961863359e8402a7c4a5b559daf0cd7e6df9",
+      "git_blob": "9a8f455631cbd821eabb9c866332b5760a3f5268",
+      "lines": 115,
+      "bytes": 5396,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneScalar"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.ClonePhi": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/ClonePhi.lean",
+      "sha256": "2b474ef07bc2ced33c921cbda3f2fbb4c787d254272853e36fccfa8b68e1bac7",
+      "git_blob": "7e0e6c3d1a9cbfd54e363e81e1b7e4668fd84f14",
+      "lines": 132,
+      "bytes": 5553,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneLocal"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneScalar": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CloneScalar.lean",
+      "sha256": "3108f3273dceba0dd3aa25b1a399df93de656e331d93a2adeeb5f3df903ea896",
+      "git_blob": "e17c158bd2ce12651a6605a5caeebc64259d6918",
+      "lines": 88,
+      "bytes": 3098,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordCore": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordCore.lean",
+      "sha256": "2f83b71ba627c13ee6708d01119e3f40e0cc736f9a6efb5d8d95af57449f2f49",
+      "git_blob": "91cf3fb497af5f10d29505784af5fd1b262a7df8",
+      "lines": 75,
+      "bytes": 3409,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExistence",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPieces",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBest",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterDeficit",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallBridge"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordDelete": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordDelete.lean",
+      "sha256": "05dae5603c52f4c47c4243e97703e0615899b0d0f55e8d1adbbc21e8270dc627",
+      "git_blob": "c652aca4153b85e341e7aa04e367468b06e802ee",
+      "lines": 86,
+      "bytes": 3588,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMax",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSplit"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExistence": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordExistence.lean",
+      "sha256": "dcfcf264c035838913b2b01be421bcae36496b4153c6a6a36e01f6599b5718a9",
+      "git_blob": "7745ba2bdddb5d8ccac409bbbda847dd9e0f39ed",
+      "lines": 68,
+      "bytes": 2978,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMultipartite",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordRound",
+        "Mathlib.Data.Int.Interval"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExpand": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordExpand.lean",
+      "sha256": "61b8db295b8dbb5275ae9cfc29775f13cba7b3f8a1b3687e06d3acd3de145a43",
+      "git_blob": "d97c81c67bda00a6c7edc747ec4c66afbde2437b",
+      "lines": 103,
+      "bytes": 5021,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordJump": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordJump.lean",
+      "sha256": "6cf66163b448cd2a1d6670d87ed722e72b07b35f534eb2573609cbb6ef8fba57",
+      "git_blob": "ed6924353da894f81afe5809c66e3ad371a3018a",
+      "lines": 99,
+      "bytes": 4431,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordDelete"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMax": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordMax.lean",
+      "sha256": "577be6f7e3c84f98428098d014dc6e2f65fc17b37a0da3674ab92e8f10f84951",
+      "git_blob": "d01ceb769ec7b860ca34a8755e25f6a5476447b1",
+      "lines": 72,
+      "bytes": 3038,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMove": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordMove.lean",
+      "sha256": "402931a5be5bffc267f25dd2daa17c59808e43545db190214b4421165e951af3",
+      "git_blob": "10849924c64510427a5348377460bfab680e3b91",
+      "lines": 109,
+      "bytes": 4925,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSums"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMultipartite": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordMultipartite.lean",
+      "sha256": "c4f440467a57f11297f12d480ea26124f886ee9e7d19f9f0c721bb1b8a9c05cd",
+      "git_blob": "9fcf012b9c24ae5b7a7f57eb4d5907d8a46a8207",
+      "lines": 117,
+      "bytes": 4708,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPart"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordPairs.lean",
+      "sha256": "36da8b5af2e7de7be96960ac786aa5f112b31d7e24153b37be38fa8634b7d3a7",
+      "git_blob": "ca06e92ddd0bd322e61da9abcd691c9f53ba4689",
+      "lines": 90,
+      "bytes": 3420,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPart": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordPart.lean",
+      "sha256": "35fb80c1732f899949fdc94a1904a2fee3dbb84873499d408ca5ed2102c40f3a",
+      "git_blob": "e632560fc7786640ea3cfe68694487a42107ec4f",
+      "lines": 127,
+      "bytes": 5363,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordTwin"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPieces": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordPieces.lean",
+      "sha256": "222fc064e4390ce37da0dfe214be6f99ac585e65d4f88f73aa6616649898a496",
+      "git_blob": "68115e4c8368e46bd4275ed39b5bf2e6576aa96f",
+      "lines": 47,
+      "bytes": 1949,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordJump"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordRound": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordRound.lean",
+      "sha256": "98e6829788c3b27cd4b553e5e5916ed370dce64fb9e686c67b53a260aa1031b9",
+      "git_blob": "45230ff8c3acb27836d4335462797ceeac2e43c2",
+      "lines": 104,
+      "bytes": 4596,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordScale",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordUniform"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordScale": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordScale.lean",
+      "sha256": "ecbeec639a9b05ffba9a9a190bc0f063fe79e37292ac9a447770883d403d7492",
+      "git_blob": "6f405eb017edb5fe21e65c27a4b3769e17039376",
+      "lines": 82,
+      "bytes": 3111,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMax",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs",
+        "Mathlib.Data.Finset.Prod"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordTwin": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordTwin.lean",
+      "sha256": "c2f79ef40f9cdf00eeffd2c05c6c1750f341cb818f9ebaf2ffb1b79122bb8ad1",
+      "git_blob": "fe12fc97ef1d8a564217650421f982bb49c948a2",
+      "lines": 92,
+      "bytes": 3931,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordJump",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMove"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordUniform": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoordUniform.lean",
+      "sha256": "a9d4a398a4627e9bf87aec0555c45bff5947af1d90ff23476756e23ab0fa88d5",
+      "git_blob": "6badcf3f614865f89423145439b80beaa7e91ad9",
+      "lines": 123,
+      "bytes": 5565,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMax",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBest": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreBest.lean",
+      "sha256": "ee8e874ccaf3fe2fd76fe604eb23b423dfee77251aa2f3e89d6ee4890ac759b5",
+      "git_blob": "16714b8b6bfb973e6cdf4e75fedb182927a8a871",
+      "lines": 80,
+      "bytes": 3994,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExpand",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBestCaps",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterBridge"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBestCaps": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreBestCaps.lean",
+      "sha256": "fc5f114fa88ff7c52b9752fe0ee21b8e4c5fdd2b0486689889fcf8cf4ad15fca",
+      "git_blob": "4ffc4e5007375664152df248c1ca2706f1dd6918",
+      "lines": 41,
+      "bytes": 1600,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordDelete"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreCombine": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreCombine.lean",
+      "sha256": "d52877fdf1f54acd0bc38ee4b3de5cd6a658e7f87d0e936d6576484b4d58bdfc",
+      "git_blob": "148d3e0909bebbbd33465b37c7c8e005566a4c6c",
+      "lines": 114,
+      "bytes": 5156,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreRepair",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreZ"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterBridge": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreOuterBridge.lean",
+      "sha256": "d376524654ce099bb4d4bd7d583e5cf6f3dd8e7e82f20e423e3b0d539ce9aab0",
+      "git_blob": "0591161443f5809d6ae4b3ee07f58cb500359bc8",
+      "lines": 111,
+      "bytes": 5631,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterCompat",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterGuard"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterCompat": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreOuterCompat.lean",
+      "sha256": "616d7a86574cd4d704aa01433195444a1e952f7bb996334c2ad24e9914183b55",
+      "git_blob": "f64c70dad229c494968e4e6c9dbaafc68da45e15",
+      "lines": 47,
+      "bytes": 1838,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreCombine",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterExpand"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreParity": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreParity.lean",
+      "sha256": "022f53daaf0fd7745b51564f2d8e673802dcc82acefbe5cfc4e3eec5dea2ae9e",
+      "git_blob": "78f6fd9589ec8c7f02cd4badd8481a2d93a1ded9",
+      "lines": 87,
+      "bytes": 3527,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CorePhi": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CorePhi.lean",
+      "sha256": "522a453ba1f0e8ce953533ecdb39202b85218b280263087d752533a48968a9ee",
+      "git_blob": "6ee66e6e079b4cce8147b7a95551e7979c5a48d4",
+      "lines": 121,
+      "bytes": 4997,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreRepair": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreRepair.lean",
+      "sha256": "37b58122014f5bc2d5c07db9c8bc0e4e4772c0575e62280d71b97b17fdc8665d",
+      "git_blob": "bbca5f7a052595aeedcad157a5d9c2d2a59d2f39",
+      "lines": 411,
+      "bytes": 18235,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreParity",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSplit"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSplit": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreSplit.lean",
+      "sha256": "64db4a67e22726d9475179c19a0440a7fa534e0913fe0e8f0584d0a68809e884",
+      "git_blob": "4bd62a33034f28d6bb4740fc2c7b01810ba91b66",
+      "lines": 209,
+      "bytes": 8935,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSums"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSums": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreSums.lean",
+      "sha256": "f1e9eb5178e5ee58c6035ff86c720a79879d9abed5cd71c2cb85c3bccf4dad0d",
+      "git_blob": "22cd06b0a0c1b557793bc0f5adfc76af9e8a3241",
+      "lines": 63,
+      "bytes": 2451,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreZ": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CoreZ.lean",
+      "sha256": "968ae23a704fb699c3c79ecd66b4c7a488f3a16af44efd6bb5eed922d1f9938e",
+      "git_blob": "c4967d5d12f29a7c7dbe02bb46c7392e71792f2c",
+      "lines": 70,
+      "bytes": 3015,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CorePhi",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSplit"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Ferrers": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/Ferrers.lean",
+      "sha256": "46ea3a6a7c549e4d0e51532a9b61c7333ed3a27d7b0140424d778d35580f5612",
+      "git_blob": "905677636b7ecab7d5cb40a34ae6ba8bcdd05e99",
+      "lines": 67,
+      "bytes": 2877,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersAssemble",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalSort",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalTransport"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersAssemble": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersAssemble.lean",
+      "sha256": "a92ffddb15fb8b7efefaf866c41e18912cc68dddeaa815b65aaae90e1294cefd",
+      "git_blob": "4d1a1fa4e73055cd854b13905f82cc8ade17aa93",
+      "lines": 131,
+      "bytes": 6016,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersMissing"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBasic": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBasic.lean",
+      "sha256": "c7ea958794c027394d9f37292198cc60c8efb85e9fedefe392dbbc5c831d18d9",
+      "git_blob": "a55e619c14f687aeaf937e3b166d26cc16c2ea0a",
+      "lines": 155,
+      "bytes": 5670,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBudget": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBudget.lean",
+      "sha256": "64ed40f2dbb7d28de207af11a6c9313c5e640fe4b5dd72fa70fb2b64894bc81d",
+      "git_blob": "82387f96b16d613cdc2653b45629393facc13502",
+      "lines": 140,
+      "bytes": 5741,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersInternal"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersFinish": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersFinish.lean",
+      "sha256": "f361601590760062893782f9c4f84d1123025e91f53f122ee108c339f4c5cf73",
+      "git_blob": "4ff71db70a5de146f5953179ec26560ad4666f7e",
+      "lines": 77,
+      "bytes": 2843,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBasic",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersInternal": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersInternal.lean",
+      "sha256": "b9b4a1e55e605585b0139cedd712001aadd7c3a91f78a2f4c376b9ca7886f2dc",
+      "git_blob": "9d211c73beeafe5a2bb52f9cda2db660af121854",
+      "lines": 84,
+      "bytes": 3598,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersNesting",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersSlots"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersMissing": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersMissing.lean",
+      "sha256": "ae2ad8987fb8df20a62fd3c8d3729ff5c8cc7619a383bbe9047806d617ad4e0e",
+      "git_blob": "670f5c5a7201ced102cc54e9dd091e6014c6c3b5",
+      "lines": 76,
+      "bytes": 3314,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBudget",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersFinish"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersNesting": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersNesting.lean",
+      "sha256": "6924437e62917f7e264b0fd907fe1e39e86c10afe4a60cd45ede031a7a86eff3",
+      "git_blob": "b4b1464176c54712eb0fdd7d87e362c706ac7a1d",
+      "lines": 114,
+      "bytes": 4133,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBasic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersSlots": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersSlots.lean",
+      "sha256": "26bbae5f1a5b14da0c84db25fdc1749156ef61608ec49035ace802c66500375d",
+      "git_blob": "f5c81a50cc37cb11c4266490ef6ee785a3c10a5c",
+      "lines": 150,
+      "bytes": 5609,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBasic",
+        "Mathlib.Data.Int.Interval",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalAlgebra": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalAlgebra.lean",
+      "sha256": "ac7d13f139e62fa8928dfa0016892c61cacb3ba8b5eb76bbd62190edd97ec85a",
+      "git_blob": "611aa52c81fe041395929b3a891b9bb692c93373",
+      "lines": 104,
+      "bytes": 4217,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalLocal"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalBubble": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalBubble.lean",
+      "sha256": "40f09983102de110b400f075465ac03412ca9c4113af5166f13906e42269dc0b",
+      "git_blob": "7da61be72c192334153e73f1c146ea6adbe0f122",
+      "lines": 117,
+      "bytes": 4480,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalCount": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalCount.lean",
+      "sha256": "6e6bf0a4dac04c646b0433c093ffb51fc89e52d0f073c3ee9c9b8a82e08c1484",
+      "git_blob": "ad8f4eb75da53890cd26dede91416572738aaa9c",
+      "lines": 120,
+      "bytes": 4992,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalAlgebra"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalFrozen": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalFrozen.lean",
+      "sha256": "12ac7738e363e421f809e209066b2ad496008eec2bc2b862779751eaa7604fe8",
+      "git_blob": "a616d6a7b53a1176bde7fdc7fb90ac76f8ab692b",
+      "lines": 51,
+      "bytes": 2047,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalCount"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalLocal": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalLocal.lean",
+      "sha256": "dce570bc3bf2438a916d01002f708cb4c26b8c41c4a6ee692e70d42fe6712688",
+      "git_blob": "9931b2eb2a59a32baad9c04aeb6b120a3a7fec54",
+      "lines": 62,
+      "bytes": 2385,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalSort": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalSort.lean",
+      "sha256": "9d8d483eeb84e9cf137bcc19605a976d70c6373bab97c4db1b9ea3b280afe7e7",
+      "git_blob": "7591ec014034c3ecff5b0e23a9a329950ead754d",
+      "lines": 35,
+      "bytes": 1541,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic",
+        "Mathlib.Data.List.NodupEquivFin",
+        "Mathlib.Data.List.Sort"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalTransport": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalTransport.lean",
+      "sha256": "771555ebaf940b9fb7af8902eb82947131f458ff062d353c1c0635f9faf11f0e",
+      "git_blob": "2a2ccab2a4e421de820b8cf8826e6a01e29128d9",
+      "lines": 113,
+      "bytes": 5058,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersFinish",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersNesting",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalBubble"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.LargeScalar": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/LargeScalar.lean",
+      "sha256": "59a7018a02f8f75e5b1a536cf461d6d2482a45334f147671a5b59d78b5a9a991",
+      "git_blob": "4fbb8d272ada62169d012b710e483110e1d591a3",
+      "lines": 101,
+      "bytes": 3943,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterCompress": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterCompress.lean",
+      "sha256": "b09c81227a65d6dea16f7085cd25f66e60839065c1d84b3a467cfa16186926dc",
+      "git_blob": "fd8016fdaaee237311b664973d9098d2c4d3f5de",
+      "lines": 171,
+      "bytes": 7002,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterExpand"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterDeficit": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterDeficit.lean",
+      "sha256": "59e44b2ba8898afa8234f700de7ee2df3f3936aade6eff918c20d2aff5414f55",
+      "git_blob": "14c6f0fd6594a5152c81df70f143e7e020b332cb",
+      "lines": 104,
+      "bytes": 4215,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordJump",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterExpand": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean",
+      "sha256": "ef7d255e65e875943011196182474e624d358463f72810e32b4c1886f2429bf7",
+      "git_blob": "0967d02620cb8bfd4a3ce5247b72e558c9199a1d",
+      "lines": 220,
+      "bytes": 9462,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreParity",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSums"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterFlow": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterFlow.lean",
+      "sha256": "59eb69ac86cebec7a71dc7c120192a8d3ade05d91fffcc360968caf920e12142",
+      "git_blob": "e553da4e4c8d420f025464c9b970131c53cb8cda",
+      "lines": 178,
+      "bytes": 8660,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterPay",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterScalar",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterWeights"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterGuard": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean",
+      "sha256": "70419024e1aa4fb0780436a7969f811f48b5de74e6f9db5d71d575525fcbfc42",
+      "git_blob": "564f9b7a9880625272e8de4a83044e46ed17e30d",
+      "lines": 233,
+      "bytes": 10112,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterCompress",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterFlow"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterPay": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterPay.lean",
+      "sha256": "b283034d8a1a5771ed4420d19ed3a6d5837915b78de7604c262f02e3952d2a7f",
+      "git_blob": "85c6219394b0a768340b7a24e71dbaba5b709bba",
+      "lines": 172,
+      "bytes": 7337,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreParity"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterScalar": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterScalar.lean",
+      "sha256": "192819544393642c017360c6619f3f11d0db7e4e264f03f78a4353459c3c1a1a",
+      "git_blob": "94321cd8b37348b9dd7718eec179ec861fbdc331",
+      "lines": 103,
+      "bytes": 3751,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterWeights": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean",
+      "sha256": "e07af89c6eba7b791065b65d0d3fc37c6b7b8eab83098ccdd2c09130ecf7330e",
+      "git_blob": "8380e27857c68e207d4762887e9de0a75ff57a04",
+      "lines": 139,
+      "bytes": 5370,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallBridge": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallBridge.lean",
+      "sha256": "b01ed18aa9b1f5ded881ce80bb5466db8142f01582cd0d1a439f94aae76a677c",
+      "git_blob": "b0864655a28c2dcaa14aa3216582e0dfb9b3332a",
+      "lines": 58,
+      "bytes": 2722,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.LargeScalar",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalar"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallCheck": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallCheck.lean",
+      "sha256": "74e9de05f9d176a47be77f568a093d223c0556810c7bc783d0c07eff516e33fd",
+      "git_blob": "5a51a4fd6ec6025e368b8c90253cd914c2375655",
+      "lines": 28,
+      "bytes": 1175,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic",
+        "Mathlib.Tactic.IntervalCases"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallConvex.lean",
+      "sha256": "d7f87c45d73d819c46e95a9885a96cb9f5b35f95d72adaa2cc8a59895b7e9ef4",
+      "git_blob": "e57c7fcacd747d8d903d965efcbbabb8c554abf1",
+      "lines": 76,
+      "bytes": 2881,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallCheck"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallFinite": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallFinite.lean",
+      "sha256": "90829efc540764ac3f4f5233247b2378d6eb2e9b9f956bacf11c5515f2a36401",
+      "git_blob": "bef0c9a7378818dc4f1009a118f82b1735edb85d",
+      "lines": 39,
+      "bytes": 1609,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumA",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumB",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumC",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumD",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumE",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumF",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumG",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumH",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumI",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumJ",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumK"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumA": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumA.lean",
+      "sha256": "6a7f87afe5e5978f99764f3666e05a0a0a70a6e5869b5e33681c1e1ee06bdacf",
+      "git_blob": "ebc84e6dc911498e3ff13d002f0d6dcf2b27f2c1",
+      "lines": 11,
+      "bytes": 301,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumB": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumB.lean",
+      "sha256": "18aa6a27f1a6207cc209ddfe0a54226f2e59aa8356b010a65f33be2386dee8f6",
+      "git_blob": "bde33bbe3e91d0bfe2c7535c0b860e07089d8434",
+      "lines": 11,
+      "bytes": 302,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumC": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumC.lean",
+      "sha256": "b9774f75d8d4b52029fe04c2dc896fd78d23fe2e844042b5ce3808482000f4c3",
+      "git_blob": "03cbfccc1afee7a6bc1dfca7fd6bea980f72d3dd",
+      "lines": 11,
+      "bytes": 302,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumD": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumD.lean",
+      "sha256": "86d9a0d61bab69ae579387fa545d3b12b024f9598c83eee1bf49a7ba90a37744",
+      "git_blob": "623865118ab9e80e09666461c49962013432dd41",
+      "lines": 11,
+      "bytes": 302,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumE": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumE.lean",
+      "sha256": "d4c725d43199d27e0d0aed1551b1d9982755cd1deab25c3dc2c82c4271013db5",
+      "git_blob": "9aa32d4476674b8229846e8ae421eb2085bc3689",
+      "lines": 11,
+      "bytes": 302,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumF": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumF.lean",
+      "sha256": "8e0f3136178cd91d9f77c4cdd86b38f37a3fab468eab8a37b6d9ac2cb48b9c3f",
+      "git_blob": "ce06520bff3a788b623710389898287811370b59",
+      "lines": 12,
+      "bytes": 300,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumG": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumG.lean",
+      "sha256": "7b1a4a95291f5d12bcf427e4e4cda5e7c6eb8325a8abbdcf609cb19235503076",
+      "git_blob": "d0063f4422d5a0c66b622ef1cfc36f82bf60db39",
+      "lines": 12,
+      "bytes": 300,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumH": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumH.lean",
+      "sha256": "6be13ff81de239db30087fb87e22336d5111c291fc5a9e8606b5eb4da1682038",
+      "git_blob": "7fb33094fac57e03bbde979a2ed71d9d2403e957",
+      "lines": 12,
+      "bytes": 300,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumI": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumI.lean",
+      "sha256": "ac28efe351a9d9f4a41352a6d77bad6ca55f86fb7152d1bfab83bd4a76e25fe5",
+      "git_blob": "4065ada1b1ee0ade1cd0982566f3a569a1db1ba0",
+      "lines": 12,
+      "bytes": 300,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumJ": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumJ.lean",
+      "sha256": "b6f67497cc4c5c4fd3bacc9f7aa0cbd3b8a27fa00445906af098968dcc9f49ea",
+      "git_blob": "f3d97d147ff4c076d11c6c8a9cd6392a0764efa1",
+      "lines": 12,
+      "bytes": 300,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumK": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallNumK.lean",
+      "sha256": "2334662feebf20f0dbbdf30595b9c699b676c89a1bc6183c966dab005ef6a9f8",
+      "git_blob": "2f3ce5534fb46951a836aa7ecf39f49c86c1810f",
+      "lines": 12,
+      "bytes": 300,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalar": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallScalar.lean",
+      "sha256": "bcab480564a85fa10845e8acbdcdefdea6cb298fd60e25788a14e4da35fe4f62",
+      "git_blob": "608af937a71eb429eeffeeb4b205e3cf2722e26a",
+      "lines": 24,
+      "bytes": 1072,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallFinite",
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalarCore"
+      ]
+    },
+    "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalarCore": {
+      "path": "lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/SmallScalarCore.lean",
+      "sha256": "3ba514fe5e70cdcbe03fe0b459b5956619e84a261649c92020b80f51ab8e8251",
+      "git_blob": "9f690cbb7c1d2793dbd6e7ec75bad6de9c5ae1e2",
+      "lines": 218,
+      "bytes": 9521,
+      "provenance": [
+        "L-turan-hypergraphs-target-fon-der-flaass-conjecture"
+      ],
+      "imports": [
+        "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex"
+      ]
+    }
+  }
+}

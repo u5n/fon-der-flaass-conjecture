@@ -1,0 +1,29 @@
+name = "conjectures"
+defaultTargets = ["Results", "Corollaries"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Conjectures"
+srcDir = "lean"
+globs = ["Conjectures.+"]
+allowNonModules = true
+moreLeanArgs = ["--tstack=131072"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Results"
+roots = ["Results"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "Corollaries"
+roots = ["Corollaries"]
+allowNonModules = true

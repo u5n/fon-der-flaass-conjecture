@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or paper, please cite it as below."
+type: software
+title: "An Exact Proof of the Fon-Der-Flaass Conjecture for Turán's (3,4)-Problem"
+authors:
+  - family-names: "Huang"
+    given-names: "Haozun"
+    affiliation: "Independent Researcher"
+    email: "huanghaozun@alumni.hust.edu.cn"
+    alias: "u5n"
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/u5n/fon-der-flaass-conjecture"
+keywords:
+  - Turan (3,4)-problem
+  - Fon-Der-Flaass conjecture
+  - extremal hypergraph theory
+  - oriented graphs
+  - Lean 4
+  - formal verification
+abstract: >-
+  An exact, self-contained, elementary combinatorial proof and Lean 4 formalization
+  of the 1988 Fon-Der-Flaass conjecture: for every integer n >= 0 and every
+  C4-free oriented graph on 3n vertices, 2 |FDF(Gamma)| <= n^2 (5n - 3),
+  equivalently the complementary Turan (3,4)-graph has at least 2n^3 - 3n^2 + n
+  edges. Includes an arbitrary-N corollary yielding edge density >= 4/9 - O(1/N),
+  75 frozen Lean 4 source files preserved byte-for-byte from goldbach-proofs,
+  an independent Audit.lean check, and a full amsart manuscript.
+references:
+  - type: article
+    authors:
+      - family-names: "Fon-Der-Flaass"
+        given-names: "D. G."
+    title: "Method for construction of (3,4)-graphs"
+    journal: "Mathematical Notes of the Academy of Sciences of the USSR"
+    volume: 44
+    issue: 4
+    start: 781
+    end: 783
+    year: 1988
+    doi: "10.1007/BF01158925"
+  - type: article
+    authors:
+      - family-names: "Razborov"
+        given-names: "Alexander A."
+    title: "On the Fon-Der-Flaass interpretation of extremal examples for Turán's (3,4)-problem"
+    journal: "Proceedings of the Steklov Institute of Mathematics"
+    volume: 274
+    issue: 1
+    start: 247
+    end: 266
+    year: 2011
+    doi: "10.1134/S0081543811060150"
