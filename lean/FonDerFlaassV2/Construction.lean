@@ -87,6 +87,25 @@ private theorem cyclic_tri6 (e : Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c)) :
   simp [cyclic, adj, part, successor, Fdf.bit]
   ring
 
+/-- Twice the FDF triple count of a cyclic blow-up of part sizes `a, b, c`. -/
+def cyclicCount2 (a b c : ℕ) : ℤ :=
+  2 * (a : ℤ) * b * c + (a : ℤ) * ((a : ℤ) - 1) * b +
+    (b : ℤ) * ((b : ℤ) - 1) * c + (c : ℤ) * ((c : ℤ) - 1) * a
+
+theorem cyclicCount2_balanced (N : ℕ) :
+    cyclicCount2 ((N + 2) / 3) ((N + 1) / 3) (N / 3) = (fdfExactBound2 N : ℤ) := by
+  obtain ⟨n, rfl | rfl | rfl⟩ :
+      ∃ n : ℕ, N = 3 * n ∨ N = 3 * n + 1 ∨ N = 3 * n + 2 := ⟨N / 3, by omega⟩
+  · rw [cast_fdfExactBound2_mul3, show (3 * n + 2) / 3 = n by omega,
+      show (3 * n + 1) / 3 = n by omega, show 3 * n / 3 = n by omega]
+    unfold cyclicCount2; ring
+  · rw [cast_fdfExactBound2_mul3_add1, show (3 * n + 1 + 2) / 3 = n + 1 by omega,
+      show (3 * n + 1 + 1) / 3 = n by omega, show (3 * n + 1) / 3 = n by omega]
+    unfold cyclicCount2; push_cast; ring
+  · rw [cast_fdfExactBound2_mul3_add2, show (3 * n + 2 + 2) / 3 = n + 1 by omega,
+      show (3 * n + 2 + 1) / 3 = n + 1 by omega, show (3 * n + 2) / 3 = n by omega]
+    unfold cyclicCount2; push_cast; ring
+
 /-- The four contributions correspond to ABC, AAB, BBC, and CCA triples. -/
 theorem cyclic_card (e : Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c)) :
     2 * ((FDF N (cyclic e)).card : ℤ) =
@@ -99,7 +118,7 @@ theorem cyclic_card (e : Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c)) :
   rw [← mul_assoc, show (3 : ℤ) * 2 = 6 by norm_num, h]
   ring
 
-private def intervals (N : ℕ) :
+def balancedSplit (N : ℕ) :
     Fin N ≃ Fin ((N + 2) / 3) ⊕ (Fin ((N + 1) / 3) ⊕ Fin (N / 3)) :=
   let a := (N + 2) / 3
   let b := (N + 1) / 3
@@ -111,29 +130,21 @@ private def intervals (N : ℕ) :
     (Equiv.sumCongr (Equiv.refl (Fin a)) finSumFinEquiv.symm)
 
 /-- The balanced cyclic tripartite construction on the canonical vertex set. -/
-def balanced (N : ℕ) : Fin N → Fin N → Prop := cyclic (intervals N)
+def balanced (N : ℕ) : Fin N → Fin N → Prop := cyclic (balancedSplit N)
 
-theorem balanced_oriented (N : ℕ) : oriented (balanced N) := cyclic_oriented (intervals N)
+theorem balanced_oriented (N : ℕ) : oriented (balanced N) := cyclic_oriented (balancedSplit N)
 
-theorem balanced_clean (N : ℕ) : clean (balanced N) := cyclic_clean (intervals N)
+theorem balanced_clean (N : ℕ) : clean (balanced N) := cyclic_clean (balancedSplit N)
 
-theorem balanced_card (N : ℕ) : 2 * (FDF N (balanced N)).card = fdfExactBound2 N := by
-  have h : 2 * ((FDF N (balanced N)).card : ℤ) = (fdfExactBound2 N : ℤ) := by
+theorem balancedSplit_card (N : ℕ) :
+    2 * (FDF N (cyclic (balancedSplit N))).card = fdfExactBound2 N := by
+  change 2 * (FDF N (balanced N)).card = fdfExactBound2 N
+  exact_mod_cast (show 2 * ((FDF N (balanced N)).card : ℤ) = (fdfExactBound2 N : ℤ) by
     rw [balanced, cyclic_card]
-    obtain ⟨n, rfl | rfl | rfl⟩ :
-        ∃ n : ℕ, N = 3 * n ∨ N = 3 * n + 1 ∨ N = 3 * n + 2 := ⟨N / 3, by omega⟩
-    · rw [cast_fdfExactBound2_mul3, show (3 * n + 2) / 3 = n by omega,
-        show (3 * n + 1) / 3 = n by omega, show 3 * n / 3 = n by omega]
-      ring
-    · rw [cast_fdfExactBound2_mul3_add1, show (3 * n + 1 + 2) / 3 = n + 1 by omega,
-        show (3 * n + 1 + 1) / 3 = n by omega, show (3 * n + 1) / 3 = n by omega]
-      push_cast
-      ring
-    · rw [cast_fdfExactBound2_mul3_add2, show (3 * n + 2 + 2) / 3 = n + 1 by omega,
-        show (3 * n + 2 + 1) / 3 = n + 1 by omega, show (3 * n + 2) / 3 = n by omega]
-      push_cast
-      ring
-  exact_mod_cast h
+    exact cyclicCount2_balanced N)
+
+theorem balanced_card (N : ℕ) : 2 * (FDF N (balanced N)).card = fdfExactBound2 N :=
+  balancedSplit_card N
 
 theorem balanced_card_half (N : ℕ) : (FDF N (balanced N)).card = fdfExactBound N := by
   unfold fdfExactBound

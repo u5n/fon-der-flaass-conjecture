@@ -24,20 +24,7 @@ private theorem complete_directed (ho : oriented G) (hclean : clean G)
     (he : err G A B=0) (hx : arcs G B=0) : 2≤deficit G (A∪B∪C) (t+2) := by
   have hq := qsum_ferrers G A B 2 ho hclean hd (by omega) ha hb hx
   rw [he] at hq
-  by_contra! hD
-  have h0 : qsum G (A∪B) 2=0 := by
-    refine sum_eq_zero fun u hu => ?_
-    have hv : (t+2-deg G (A∪B∪C) u)*(t+2-deg G (A∪B∪C) u-1)≤
-        deficit G (A∪B∪C) (t+2) :=
-      single_le_sum (fun v _ => integer_gap_nonneg (t+2-deg G (A∪B∪C) v))
-        (mem_union_left C hu)
-    have hde : deg G (A∪B∪C) u=deg G (A∪B) u+deg G C u := sum_union hc
-    have hout := coord_deg_le G C u
-    have hg : t+2-deg G (A∪B∪C) u≤1 := by
-      by_contra! hn
-      have hn' : 2≤t+2-deg G (A∪B∪C) u := by omega
-      nlinarith only [hn',hv,hD]
-    rw [cost,max_eq_left (by omega : 2-1-deg G (A∪B) u≤0),mul_zero]
+  have h := qsum_le_deficit G (A∪B) C (t+2) 2 hc (by omega)
   omega
 
 private theorem complete_small (ho : oriented G)

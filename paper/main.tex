@@ -8,6 +8,8 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{microtype}
+\DeclareMicrotypeSet[expansion]{body}{encoding=T1,family=lmr,series=m,shape=n}
+\UseMicrotypeSet[expansion]{body}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
@@ -56,7 +58,7 @@ We determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every o
 \]
 Balanced cyclic tripartite orientations attain all three values (and are optimal among all cyclic blow-ups). The edge density is at least $4/9-2/(3(N-2))$ for all $N\ge3$, and at least $4/9-\varepsilon$ once $N\ge 2+\lceil 2/(3\varepsilon)\rceil$.
 
-The proof reduces the count to comparing a functional of the undirected shadow against a sum of out-degree penalties. The divisible case uses a maximizing bipartite core, parity repair, clone symmetrization, and Ferrers nesting. For the other two residue classes we shift the core threshold, interpolate rationally along a vertex-copying operation, and resolve zero-score equality uniformly without order-specific case bashing. We further establish all-order nonuniqueness of extremal oriented graphs ($N\ge4$) and extremal $3$-graphs (every $N\ge9$, including $N=10$), characterize clean extremizers on balanced tripartite shadows via Ferrers nesting, prove an explicit quadratic local stability and shadow rigidity theorem around balanced tripartitions, give a dense-regime defect identity, and completely classify all complete multipartite extremizers for $N\ge7$. All results are formalized in Lean~4 and verified with \texttt{{-}{-}trust=0} using only the three standard axioms.
+The proof reduces the count to comparing a functional of the undirected shadow against a sum of out-degree penalties. The divisible case uses a maximizing bipartite core, parity repair, clone symmetrization, and Ferrers nesting. For the other two residue classes we shift the core threshold, interpolate rationally along a vertex-copying operation, and analyze the equality case at zero score. We further establish all-order nonuniqueness of extremal oriented graphs ($N\ge4$) and extremal $3$-graphs (every $N\ge9$, including $N=10$), characterize clean extremizers on balanced tripartite shadows via Ferrers nesting, prove an explicit quadratic local stability and shadow rigidity theorem around balanced tripartitions, give a dense-regime defect identity, and completely classify all complete multipartite extremizers for $N\ge7$. All results are formalized in Lean~4 and verified with \texttt{{-}{-}trust=0} using only the three standard axioms.
 \end{abstract}
 \maketitle
 
@@ -102,7 +104,15 @@ Orient all cross pairs $X\to Y\to Z\to X$. Every directed walk advances through 
 \[
  |\FDF|=abc+\binom a2 b+\binom b2 c+\binom c2 a .
 \]
-Substitution yields $B_N/2$ in each row and proves that $B_N$ is even, including $N=0,1,2$. Moreover, among all cyclic three-part blow-ups with arbitrary part sizes $(a,b,c)$ summing to $N$, sorting $(a,b,c)$ in nonincreasing cyclic order and balancing the largest and smallest parts increases $2|\FDF|$ by $(b-c)(b-c-1)+2c(a-c-1)\ge0$, confirming directly that the balanced partition is optimal within the blow-up family.
+Substitution yields $B_N/2$ in each row and proves that $B_N$ is even, including $N=0,1,2$. For optimality among cyclic blow-ups, write $F(a,b,c)$ for twice the displayed count. Cyclic rotation preserves $F$. For $a\ge b\ge c$,
+\[
+ F(a,b,c)-F(a,c,b)=(a-b)(a-c)(b-c)\ge0.
+\]
+Thus we may order the sizes after each step. If $a\ge c+2$, moving one vertex gives
+\[
+ F(a-1,b,c+1)-F(a,b,c)=(b-c)(b-c-1)+2c(a-c-1)\ge0.
+\]
+Each move decreases the sum of squared sizes by $2(a-c-1)>0$, so the process ends at the balanced sizes above.
 \end{proof}
 
 \begin{corollary}[Density \lean{turan34\_asymptotic\_all\_N}]\label{cor:any-N}
@@ -122,7 +132,7 @@ The threshold follows by rearrangement.
 \end{proof}
 
 \subsection*{How the proof is organized}
-We first prove the result at orders divisible by three, retaining the detailed argument of the first version \cite{HuangV1}. These sections supply the unrestricted degree and parity identities and the directed inequalities used at all orders.
+We begin with orders divisible by three. The degree and parity identities and the directed inequalities in this case also apply to the other two residue classes. We then shift the core and degree thresholds to handle those classes.
 
 \begin{theorem}[Divisible orders \lean{TargetFonDerFlaassConjecture}]\label{thm:main}
 Every $\Cfour$-free oriented graph on $3n$ vertices, $n\ge0$, satisfies
@@ -718,7 +728,7 @@ We check the cases according to $P(u), P(v)$ and adjacency:
     \min(s_u, s_v) \le \beta + \bigl||A| - s_u - s_v\bigr| + \opp(u) \le f(u,v) + \opp(u)
   \]
   \lean{outer\_same\_aux}.
-  Using $w_u w_v \le 2\min(s_u, s_v)\cdot D$ yields $w_u w_v \le 2D(f(u,v) + \opp(u))$ \lean{outer\_same\_hi}.
+  Now $w_u w_v \le 2D\min(s_u, s_v)\le 2D(f(u,v) + \opp(u))$ \lean{outer\_same\_hi}.
 \end{itemize}
 
 Now sum the point inequality over $u \in C$ (multiplied by $6D$), sum \eqref{eq:flow-pair} over $(u,v) \in C^2$ (multiplied by~$3$), and combine with \eqref{eq:flow-W} (multiplied by~$3$) and Lemma~\ref{lem:outer-pay} (multiplied by $2D$).
@@ -1087,7 +1097,7 @@ since $x_a + m_a = H_a$. Adding the $f_a$-term gives \eqref{eq:internal-row}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ferrers}]
-Summing Lemma~\ref{lem:ferrers-cut} over $j = 0, \dots, c$ and substituting \eqref{eq:col-to-row} \lean{ferrers\_sum\_cut} yields
+Sum Lemma~\ref{lem:ferrers-cut} over $0\le j\le c$ and apply \eqref{eq:col-to-row} to get \lean{ferrers\_sum\_cut}
 \begin{equation}\label{eq:ferrers-sum}
 \begin{aligned}
   \sum_{j=0}^{c} T_j &\ge \sum_{j=0}^{c} j^2
@@ -1215,7 +1225,7 @@ Hence
   u\, e(\Gamma_{f_a}) + v\, e(\Gamma_{f_b}) = (u+v)\, e(\Gamma_f) - (u+v)uv.
 \]
 
-\emph{3.\ Degree--triangle potential $2\Phi(B)$ \lean{clone\_phi\_mean}:}
+\emph{3.\ The potential $2\Phi(B)$ \lean{clone\_phi\_mean}.}
 Write $3 \cdot 2\Phi(B) = \sum_{x,y,z \in B} K(f(x), f(y), f(z))$ using the trilinear kernel \lean{cloneK, clone\_k\_sum}
 \begin{align*}
   K(x,y,z) &\coloneqq 2\bigl(\ind{x\sim y}\ind{x\sim z} + \ind{y\sim x}\ind{y\sim z} + \ind{z\sim x}\ind{z\sim y}\bigr) \\
@@ -1398,7 +1408,7 @@ Meanwhile, \eqref{eq:U1} and \eqref{eq:U2} read directly in terms of $H^*$:
   H^* \le r\alpha\beta - 2re - 2rm + 2(D_A + D_B)m + \Phi(A) + \Phi(B).
 \end{equation}
 
-\begin{proposition}[Finite-core closure \lean{smallConvex, smallScalarCore, smallScalar, smallFinite}]\label{prop:small}
+\begin{proposition}[Finite-core closure \lean{smallScalarCore, smallScalar, smallRFastChecked}]\label{prop:small}
 For every integer $r$ with $2 \le r \le 39$ and every integer tuple $(\alpha, \beta, a, b, m, e, H^*, Q^*, \Phi_A, \Phi_B)$ satisfying $\alpha, \beta > 0$, $\alpha+\beta = r$, $a,b,m \ge 0$, $a+b+m = e < \alpha\beta$, $k = \min(a,b)$, $Q^* \ge 0$, the bounds \eqref{eq:Qstar-1}--\eqref{eq:Hstar-bounds}, and $\Phi_A \le D_A a + a^2/D_A$, $\Phi_B \le D_B b + b^2/D_B$ (with $D_A, D_B$ from \eqref{eq:DA-DB}), we have $H^* \le Q^*$.
 \end{proposition}
 
@@ -1980,7 +1990,7 @@ Let $\Gamma$ be an oriented graph whose shadow is complete multipartite with par
 If two vertices $a,c$ in the same part have incomparable out-neighborhoods in some part $i$, pick $b\in N^+(a)\setminus N^+(c)$ and $d\in N^+(c)\setminus N^+(a)$ in $p^{-1}(i)$. Complete multipartiteness forces $b\to c$, $d\to a$, $a\not\sim c$, and $b\not\sim d$, producing an induced $\Cfour$. Conversely, any induced $a\to b\to c\to d\to a$ must have $p(a)=p(c)$ and $p(b)=p(d)$, contradicting comparability of $N^+(a)$ and $N^+(c)$ in part $p(b)$. For a balanced complete tripartite shadow, substituting the three part sizes into the global counting identity yields $2|\FDF(\Gamma)|+D_h(\Gamma)=B_N$ \lean{balanced\_gap}, so equality holds if and only if $D_h(\Gamma)=0$, i.e., $o_v\in\{h-1,h\}$ for every $v\in V$.
 \end{proof}
 
-Next, for any oriented graph $\Gamma$ (not assumed $\Cfour$-free) and any balanced tripartition $p:V\to\{0,1,2\}$, define the symmetric \emph{edit graph} $E_{\mathrm{ed}}$ by $uv\in E_{\mathrm{ed}}\iff (u\sim v\leftrightarrow p(u)=p(v))$, with degrees $d^{\mathrm{ed}}_v$ and triangle count $T(E_{\mathrm{ed}})$.
+Next, for any oriented graph $\Gamma$ (not assumed $\Cfour$-free) and any balanced tripartition $p:V\to\{0,1,2\}$, define the symmetric \emph{edit graph} $E_{\mathrm{ed}}$ on distinct vertices by $uv\in E_{\mathrm{ed}}\iff (u\sim v\leftrightarrow p(u)=p(v))$, with degrees $d^{\mathrm{ed}}_v$ and triangle count $T(E_{\mathrm{ed}})$.
 
 \begin{proposition}[Local stability and shadow rigidity \lean{perturbation, local\_rigidity}]\label{prop:rigidity}
 For every oriented graph $\Gamma$ on $N$ vertices and every balanced tripartition $p:V\to\{0,1,2\}$,
@@ -1991,17 +2001,25 @@ For every oriented graph $\Gamma$ on $N$ vertices and every balanced tripartitio
 In particular, if $d^{\mathrm{ed}}_v\le m$ for every $v\in V$, then $2|\FDF(\Gamma)|\le B_N$ \lean{fdf\_exact\_near\_balanced}; if $d^{\mathrm{ed}}_v<m$ for every $v\in V$ and $2|\FDF(\Gamma)|=B_N$, then $E_{\mathrm{ed}}=\emptyset$, i.e., the shadow of $\Gamma$ equals the complete tripartite graph of $p$.
 \end{proposition}
 \begin{proof}
-Compare the odd-triple count $O(G)$ with that of the complete tripartite shadow $H_p$ of $p$. On each triple $\{u,v,w\}$, a case check on $(p(u),p(v),p(w))$ shows that the odd-triple indicator of $E_{\mathrm{ed}}$ is bounded above by the difference of the odd-triple indicators of $G$ and $H_p$ plus twice the number of missing cross-edges of $G$ inside $\{u,v,w\}$ that lie in a rainbow triple ($p(u),p(v),p(w)$ pairwise distinct). Each missing cross-edge belongs to at most $h$ rainbow triples because every part has size at most $h$, giving
+Write $H_p$ for the complete tripartite shadow of $p$, $R=E_{\mathrm{ed}}$ for the symmetric difference of $G$ and $H_p$, and $q$ for the number of unordered edges of $H_p$ missing from $G$. On each triple the parity in $R$ is the sum modulo two of the parities in $G$ and $H_p$. The only triples odd in $H_p$ are rainbow triples. On a rainbow triple the odd indicator of $R$ exceeds the difference of the indicators for $G$ and $H_p$ by two if the triple spans an even number of edges in $G$, and the two quantities agree otherwise. Each such even triple misses at least one cross-edge, and each missing edge lies in at most $h$ rainbow triples. Hence
 \[
- O(E_{\mathrm{ed}})\le O(G)-O(H_p)+h\cdot e_{\mathrm{miss}}(G,p).
+ O(R)\le O(G)-O(H_p)+2hq.
 \]
-Expressing $O(G)$ and $O(E_{\mathrm{ed}})$ via \eqref{eq:odd6-eq}, substituting $|E(G)|-|E(H_p)|=|E(E_{\mathrm{ed}})|-2e_{\mathrm{miss}}(G,p)$ together with $e_{\mathrm{miss}}(G,p)\le |E(E_{\mathrm{ed}})|$ and $N=m+2h$, and combining with $2|\FDF(H_p)|+D_h(H_p)=B_N$ yields \eqref{eq:perturbation}. Since $D_h(\Gamma)\ge0$ and $T(E_{\mathrm{ed}})\ge0$, if $d^{\mathrm{ed}}_v\le m$ for all $v$ then $\sum (d^{\mathrm{ed}}_v)^2\le m\sum d^{\mathrm{ed}}_v$, giving $2|\FDF|\le B_N$; if $d^{\mathrm{ed}}_v\le m-1$ for all $v$ and $2|\FDF|=B_N$, then $\sum d^{\mathrm{ed}}_v\le 0$, forcing $E_{\mathrm{ed}}=\emptyset$.
+Put $e=|E(R)|$. By \eqref{eq:6fdf} and \eqref{eq:odd6-eq},
+$2|\FDF(\Gamma)|+D_h(\Gamma)=m|E(G)|-O(G)+Nh(h-1)$.
+Subtract the corresponding identity for the balanced cyclic orientation of $H_p$. As $|E(G)|-|E(H_p)|=e-2q$, $q\le e$, $m\le h$ and $N=m+2h$, we obtain
+\begin{align*}
+ 2|\FDF(\Gamma)|+D_h(\Gamma)-B_N
+ &\le me-O(R)+2(h-m)q\\
+ &\le -2me+\sum_v(d^{\mathrm{ed}}_v)^2-4T(R).
+\end{align*}
+Here we used $O(R)=Ne-\sum_v(d^{\mathrm{ed}}_v)^2+4T(R)$. Since $2e=\sum_v d^{\mathrm{ed}}_v$, this proves \eqref{eq:perturbation}. When all edit degrees are at most $m$, their squared sum is at most $2me$, strictly so if all are below $m$ and $e>0$. Both conclusions follow from $D_h(\Gamma),T(R)\ge0$.
 \end{proof}
 
 \subsection{Complete classification of multipartite extremizers}
 Proposition~\ref{prop:dense} characterizes extremizers with at least $\lfloor N^2/3\rfloor$ arcs, all of which have complete multipartite shadows. For arbitrary arc counts, whenever the shadow of a $\Cfour$-free orientation is complete multipartite (with an unrestricted number and sizes of parts), equality is completely classified for every $N\ge7$.
 
-\begin{theorem}[Complete multipartite classification \lean{multipartite\_rigidity, multipartite\_equality\_iff}]\label{thm:multipartite-class}
+\begin{theorem}[Multipartite extremizers \lean{multipartite\_rigidity, multipartite\_equality\_iff}]\label{thm:multipartite-class}
 Let $N\ge7$, set $h=\lceil N/3\rceil$ and $t=3h-N\in\{0,1,2\}$, and let $\Gamma$ be a $\Cfour$-free oriented graph on $N$ vertices. Then $\Gamma$ simultaneously has a complete multipartite shadow and satisfies $2|\FDF(\Gamma)|=B_N$ if and only if its nonadjacency equivalence classes form \emph{exactly three} nonempty independent parts $A,B,C$ of ordered sizes $a\ge b\ge c\ge1$ such that:
 \begin{enumerate}[leftmargin=1.8em]
  \item the offset triple $(a-h,\,b-h,\,c-h)$ appears in Table~\ref{tab:multipartite}; and
@@ -2027,26 +2045,30 @@ In a complete multipartite shadow with class sizes $\{u_v\}_{v\in V}$ (where $u_
  3(2|\FDF|-B_N)+3D_h(\Gamma)-3t(t-1)=\sum_{v\in V}w(u_v)-tN^2-6h(h-t)^2,
  \qquad w(u)=u(3h-u).
 \]
-For the forward implication, let $A$ and $B$ be two largest independent classes ($|A|=a\ge|B|=b\ge1$), let $C=V\setminus(A\cup B)$ of size $c=h-r$, and set $x=a-(h-t)$, $y=b-(h-t)$, so $x+y=r+t$. Bounding every $u_v\le \min(c,b)$ for $v\in C$ and using monotonicity of $w(u)$ on $u\le 3h/2$ gives the two upper bounds \lean{flat\_bounds}
+Denote the right-hand side by $H_h$. At equality there are at least two classes, since an edgeless graph has no $\FDF$ triples and $B_N>0$. Take the two largest classes $A,B$ of sizes $a\ge b$, and let $C=V\setminus(A\cup B)$ have size $c=h-r$. Put $x=a-h+t$, $y=b-h+t$, so $x+y=r+t$. For $v\in C$ we have $u_v\le\min(c,b)$ and $b+c\le 3h$. Thus $w(j)-w(u_v)=(j-u_v)(3h-j-u_v)\ge0$ for both $j=b$ and $j=c$. Substitution gives \lean{flat\_bounds}
 \[
  H_h\le 3(r-t)xy,
  \qquad H_h\le 3(r-t)xy - c(c-b)(h+x),
 \]
-where $H_h+3t(t-1)=3D_h(\Gamma)$ at equality. Because $A$ and $B$ are error-free independent sets and $\Gamma$ is $\Cfour$-free, Theorem~\ref{thm:ferrers} applied to $(A,B)$ at threshold $r=h-c$ yields $3D_h(\Gamma)\ge r(r-1)(2r-1)$ whenever $r\ge2$ \lean{independent\_core}. For $r\ge3$, the AM--GM estimate $4xy\le(r+t)^2$ implies $3\bigl((r-t)xy+t(t-1)\bigr)<r(r-1)(2r-1)$, contradicting equality. Hence $r\le2$.
+and $H_h+3t(t-1)=3D_h(\Gamma)$. If $r\ge2$, then $2a\ge N-c\ge 2r$. Apply Theorem~\ref{thm:ferrers} on $A\cup B$. If $b<r$, first add $r-b$ independent sources to $B$, each sending arcs to all of $A$ and having no other incident arcs. This creates no directed cycle and leaves the error zero. The old vertices retain their out-degrees within the union. Each new source has out-degree $a\ge r$ and cost zero. As each old vertex has at most $c=h-r$ further out-neighbors, $Q\le D_h(\Gamma)$. Hence $3D_h(\Gamma)\ge r(r-1)(2r-1)$ \lean{qsum\_one\_side, independent\_core}.
+For $r\ge3$, the estimate $4xy\le(r+t)^2$ gives $3((r-t)xy+t(t-1))<r(r-1)(2r-1)$ for $t=0,1,2$, a contradiction. Thus $r\le2$.
 
-Next, the second bound forces $c\le b$ (otherwise the negative term $-c(c-b)(h+x)$ creates strict slack against $3D_h(\Gamma)$), and checking the remaining finite integer triples $(t,r,y)$ with $0\le t\le 2$ and $0\le r\le 2$ leaves precisely the ten offset triples of Table~\ref{tab:multipartite}, with $D_h(\Gamma)=2$ when $r=2$ and $D_h(\Gamma)=0$ otherwise, and forces equality $H_h=3(r-t)xy$ \lean{equality\_pattern}. Since $w(u)<w(c)$ strictly for every $u<c\le h$, equality in $\sum_{v\in C}w(u_v)=c\,w(c)$ forces $u_v=c$ for every $v\in C$, so $C$ itself is a single nonempty independent class \lean{tail\_is\_class}.
+We show $c\le b$ \lean{tail\_small}. Suppose $\delta=c-b>0$, and put $P=(r-t)xy+t(t-1)$. Then $3D_h(\Gamma)\le3P-c\delta(h+x)$ and $h+x=a+t>0$. If $r=2$, then $xy\le\lfloor(2+t)^2/4\rfloor$ gives $P\le2\le D_h(\Gamma)$. For $t\le r\le1$, we have $P\le0$ since $xy\le0$ when $x+y=1$. Both cases are impossible.
+
+It remains that $r<t$. Set $z=t-r$, so $\delta=z-y$, $x+y=2t-z$, and $P=t(t-1)-zxy$. If $y>0$, then $z>y$ and $x\ge y$ force $t=z=2$ and $x=y=1$, giving $P=0$. If $y\le0$ and $x>0$, then $3z(-y)\le3\delta^2/4<c\delta$ and $3t(t-1)\le6\le c\delta h$, since $h\ge3$ and $c>b\ge1$. Hence $3P<c\delta(h+x)$. If $x\le0$, then $P\le t(t-1)$, which is zero unless $t=2$. In that case $z=4-x-y\ge4$, so $c\delta(h+x)\ge 2\cdot4(a+2)>6$. This rules out $c>b$.
+
+Now $c\le b\le a$ implies $0\le r\le2$ and $c=h-r\ge1$. For each $t,r\in\{0,1,2\}$, substitute $t-r\le y\le\lfloor(r+t)/2\rfloor$ and $x=r+t-y$ into $2\cdot\ind{r=2}\le D_h(\Gamma)\le P$. Of the sixteen integer triples $(t,r,y)$, precisely the ten patterns in Table~\ref{tab:multipartite} survive, each with $P=2\cdot\ind{r=2}$ \lean{equality\_pattern}. Thus $H_h=3(r-t)xy$, giving $\sum_{v\in C}w(u_v)=c\,w(c)$. As $w(u)<w(c)$ for $u<c\le h$, $C$ must be a single class \lean{tail\_is\_class}.
 
 Conversely, if $A,B,C$ are three nonempty independent classes covering $V$, then the shadow is complete multipartite and evaluates identically to $H_h=-3(a-h+t)(b-h+t)(c-h+t)$ \lean{flat\_identity}. Substituting each of the ten rows of Table~\ref{tab:multipartite} yields $H_h+3t(t-1)=3D_h(\Gamma)$ under condition~(2), hence $2|\FDF(\Gamma)|=B_N$.
 \end{proof}
-Note that Theorem~\ref{thm:multipartite-class} is a characterization test on a given clean orientation; it does not assert that every unbalanced offset row in Table~\ref{tab:multipartite} is realizable by a $\Cfour$-free orientation with the required dispersion. Combined with Proposition~\ref{prop:nesting}, the balanced rows $(0,0,0)$, $(0,-1,-1)$, and $(0,0,-1)$ yield an exact characterization of all balanced complete tripartite extremizers.
+Theorem~\ref{thm:multipartite-class} tests a given $\Cfour$-free orientation. Realizability of each unbalanced row in Table~\ref{tab:multipartite} with the required dispersion is a separate question. Combined with Proposition~\ref{prop:nesting}, the balanced rows $(0,0,0)$, $(0,-1,-1)$, and $(0,0,-1)$ yield an exact characterization of all balanced complete tripartite extremizers.
 
 \section{Formal verification and comparison}\label{sec:formal}
 
 \subsection{Proof organization and reproducibility}
-The divisible-order formalization is archived under the concept DOI
-\url{https://doi.org/10.5281/zenodo.25297850}, and the all-order source repository is hosted at
-\url{https://github.com/u5n/fon-der-flaass-conjecture}.
-The divisible-order proof retains all $75$ frozen source files ($7{,}187$ lines) of version~1.0.0 \cite{HuangV1} byte-for-byte under \texttt{lean/Conjectures/}. They supply Theorem~\ref{thm:main}, the directed estimates, and the algebraic identities used here. The all-order extension adds $54$ modules in \texttt{lean/FonDerFlaassV2/} ($129$ Lean modules in total), verified with Lean~4.36.0 and the Mathlib revision pinned in \texttt{lake-manifest.json}. The following guide identifies the main entry points.
+The Lean formalization is available on GitHub in the repository
+\href{https://github.com/u5n/fon-der-flaass-conjecture}{\texttt{u5n/fon-der-flaass-conjecture}}.
+The $75$ modules in \texttt{lean/Conjectures/} establish Theorem~\ref{thm:main}, the directed estimates and the algebraic identities used throughout the proof. The $54$ modules in \texttt{lean/FonDerFlaassV2/} treat the remaining orders, attainment, density and extremal structure. All $129$ modules use Lean~4.36.0 and the Mathlib revision pinned in \texttt{lake-manifest.json}. The proof of Theorem~\ref{thm:exact} is assembled in \texttt{Main.lean} from the two cases of the shifted inequality and Theorem~\ref{thm:main}. The table lists the modules used at each step.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.17}
 \begin{tabular}{@{}ll@{}}
@@ -2072,7 +2094,7 @@ The declaration \texttt{FonDerFlaassV2.fdf\_exact\_all\_N} is the doubled upper 
 lake build
 lake env lean --trust=0 Audit.lean
 \end{verbatim}
-The axiom reports for the audited theorems list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The checks of Section~\ref{sec:closure} and of Proposition~\ref{prop:shift-finite} use kernel reduction. No external search program, solver output or native evaluation axiom is needed by the all-order theorem.
+Each report lists exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The checks of Section~\ref{sec:closure} and of Proposition~\ref{prop:shift-finite} use kernel reduction. No external search program, solver output or native evaluation axiom is needed by the all-order theorem.
 
 \subsection{Relation to the result of Bettens}
 Bettens \cite[pp.~2--3, 25--26]{Bettens2026} proves the sharp asymptotic result for the same oriented-graph class. In the accompanying Lean~4.33.0 archive, \texttt{FdF/Basic.lean} defines the density $\rho$ of our $\FDF$ by averaging over ordered triples of distinct vertices. The theorem \texttt{FdF.Bridge.fdf\_conjecture} in \texttt{FdF/BridgeFinal4.lean} states that for each positive rational $\varepsilon$ one has $\rho\le5/9+\varepsilon$ at all sufficiently large orders. Table~\ref{tab:comparison} compares the two statements and their proofs.
@@ -2113,7 +2135,7 @@ The constants $K_1,K_2$ are witnesses for \texttt{S2a}, \texttt{S2b} in \texttt{
 Bettens reports the three standard Lean axioms and $22$ additional evaluation axioms for compiled finite checks \cite[pp.~25--26]{Bettens2026}. In the published version-one sources there are $21$ occurrences of the tactic \texttt{native\_decide} outside comments. The occurrence in \texttt{FdF/S2Main.lean}, line~19, is applied to two goals, accounting for the count of $22$. These computations rely on Lean's compiler and runtime. Our proof uses combinatorial inequalities and integer comparisons checked by the kernel. Both methods use exact arithmetic for their final checks.
 
 \section*{Acknowledgments}
-The author thanks the \texttt{goldbach.tech} platform for formulating the divisible-order formalization target and for its verification of that proof. The AI system \texttt{gpt-6.3-astra} via Codex assisted with mathematical exploration, Lean formalization and manuscript preparation. The author is responsible for the content.
+The author thanks the \texttt{goldbach.tech} platform for formulating the divisible-order formalization target and for its verification of that proof. The author used Codex and Antigravity/Gemini for mathematical exploration, Lean formalization and manuscript preparation and takes responsibility for the content. The Zenodo concept DOI for the project is \href{https://doi.org/10.5281/zenodo.25297850}{\texttt{10.5281/zenodo.25297850}}.
 
 \clearpage
 \bibliographystyle{amsplain}

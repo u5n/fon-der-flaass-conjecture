@@ -74,7 +74,7 @@ theorem shifted_noCore_reduction {G : V → V → Prop} (ho : oriented G)
   · exact ⟨hzero.le,fun _ => hw⟩
   · have hle := zeroCore_integral_nonpos hR S t s ht hs hN hnoR hw
     omega
-  · letI : DecidableEq (V×ℕ) := Classical.decEq (V×ℕ)
+  · let _ : DecidableEq (V×ℕ) := Classical.decEq (V×ℕ)
     let C := (S×ˢrange d)\(A∪B)
     let α := (A.card : ℤ)-t*d
     let β := (B.card : ℤ)-t*d

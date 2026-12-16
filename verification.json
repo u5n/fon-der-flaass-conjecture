@@ -1,14 +1,14 @@
 {
   "version": "2.0.0",
-  "utc": "2026-12-16T18:16:00.600235+00:00",
+  "utc": "2026-12-16T19:04:58+00:00",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "modules": 129,
   "frozen_modules": 75,
   "v2_modules": 54,
   "total_lean_files": 132,
-  "total_lines": 16436,
-  "total_bytes": 717478,
+  "total_lines": 16283,
+  "total_bytes": 710795,
   "external_conjecture_imports": 0,
   "forbidden_tokens": {
     "sorry": 0,
@@ -25,7 +25,6 @@
   "historical_v1": {
     "tag": "v1.0.0",
     "commit": "689b7acef43a8f0c70736664a923ab9720a9a1ac",
-    "zenodo_version_doi": "10.5281/zenodo.25297851",
     "zenodo_concept_doi": "10.5281/zenodo.25297850",
     "manifest": "provenance/v1.0.0/SHA256SUMS",
     "verification_record": "provenance/v1.0.0/verification.json",
@@ -50,7 +49,7 @@
     }
   },
   "local_verification": {
-    "lean_sources_sha256": "d03189609e624038c6350fce74917b6192f6cc819a261a57e2a876cfb9ecf1ab",
+    "lean_sources_sha256": "3e8aff14fe59f91776d17e46e7949cc8f9ef36b972c1ada0d8b52e788af93a99",
     "source_hashes": {
       "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
       "lake-manifest.json": "417bd1396920d57f7b887c0716a110ab4cab2e66302f5f5537136009168628d0",
@@ -63,22 +62,72 @@
       {
         "command": "lake build",
         "exit_code": 0,
+        "started_utc": "2026-12-16T18:54:12+00:00",
+        "elapsed_seconds": 216.53,
         "log": "verification/lake-build.txt",
-        "log_sha256": "bc508ff50e9bbbe50166b1b891c95d8a02200b50376978c3485abb138eb5ca19"
+        "log_sha256": "a39eedaee3a7473a19745941fe56a8a61ff88279fe943a98a1380a6ce1c04281",
+        "raw_log_sha256": "8675e38e7b807638f913f5e30f2b9fa3e61e679b5819e741f02f769abb8ba1db",
+        "log_normalization": "Trimmed two trailing spaces from build diagnostics."
       },
       {
         "command": "lake env lean --trust=0 Audit.lean",
         "exit_code": 0,
+        "started_utc": "2026-12-16T18:57:49+00:00",
+        "elapsed_seconds": 7.95,
         "log": "verification/audit-trust0.txt",
         "log_sha256": "10f128ef824d030ec5bdcaaaee79df7aef1a5a4f37bb874bc76ce7fddde74f7f"
       },
       {
         "command": "lake env lean --trust=0 --stdin (Corollaries)",
         "exit_code": 0,
+        "started_utc": "2026-12-16T18:57:57+00:00",
+        "elapsed_seconds": 7.5,
         "log": "verification/corollaries-trust0.txt",
         "log_sha256": "bc3320a9029359a7b0554f557849a50f8ed91c03deff72f6d58a9824b16b0bc6"
       }
-    ]
+    ],
+    "environment": {
+      "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+      "build": "Project modules rebuilt without local project artifacts. The nine pinned dependencies were reused.",
+      "project_modules_rebuilt": 129,
+      "jobs": 2474,
+      "frozen_warnings": 55,
+      "v2_warnings": 0
+    },
+    "guard_negative_cases_rejected": 16,
+    "kernel_replay": {
+      "record": "verification/kernel-replay.txt",
+      "record_sha256": "7beaea987c60ddea3f7664675b1ed76f27596a9266beba8dcba8f8bf92d9ae56",
+      "format": "3.1.0",
+      "export_bytes": 146084674,
+      "export_sha256": "eba049c6179d41c683930674d10f0557129d1c3600d72682708ccf25230331d2",
+      "export_exit_code": 0,
+      "theorem_records": 9873,
+      "audited_declarations": 23,
+      "additional_declarations": 10,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "runs": [
+        {
+          "command": "leanchecker --from-export .lake/proof.ndjson",
+          "started_utc": "2026-12-16T18:58:22+00:00",
+          "elapsed_seconds": 173.55,
+          "exit_code": 0,
+          "output": "Lean default kernel accepts the solution"
+        },
+        {
+          "command": "leanchecker-paranoid --from-export .lake/proof.ndjson",
+          "started_utc": "2026-12-16T19:01:15+00:00",
+          "elapsed_seconds": 211.98,
+          "exit_code": 0,
+          "output": "Lean default kernel accepts the solution"
+        }
+      ]
+    }
   },
   "axioms": {
     "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture": [
@@ -196,5 +245,91 @@
       "Classical.choice",
       "Quot.sound"
     ]
+  },
+  "small_order_recheck": {
+    "scope": "Separate numerical checks. No numerical input is used in the Lean proof.",
+    "maxima": [
+      0,
+      0,
+      1,
+      3,
+      7,
+      14,
+      23,
+      36
+    ],
+    "labeled_histograms_match_orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "clean_isomorphism_classes": [
+      1,
+      2,
+      7,
+      41,
+      559,
+      19305
+    ],
+    "milp": [
+      {
+        "N": 7,
+        "balanced": 23,
+        "solver": "SciPy 1.17.1 HiGHS",
+        "status": 0,
+        "opt": 23.0,
+        "upper": 23.0,
+        "relative_gap": 0.0,
+        "nodes": 29
+      },
+      {
+        "N": 8,
+        "balanced": 36,
+        "solver": "SciPy 1.17.1 HiGHS",
+        "status": 0,
+        "opt": 36.0,
+        "upper": 36.0,
+        "relative_gap": 0.0,
+        "nodes": 1937
+      }
+    ]
+  },
+  "paper": {
+    "pages": 41,
+    "pdf_sha256": "07d88f9ff6f8a5341749a16758bba61ef26a51886efdbaaa8000e6e5a7ad4eeb",
+    "sources": {
+      "main.tex": "924ba6eb78e4f95127a64e924874e8a187141ec4b11effa4cf18fad15f5d88e2",
+      "references.bib": "a4170d632d16ebb43d3ac30a1d404fcaed907cfb2b746cd86afc09278dcfcafc"
+    },
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "bibtex": "BibTeX 0.99e (TeX Live 2026)",
+    "bibliography_items": 9,
+    "source_date_epoch": 1797444000,
+    "arxiv": {
+      "path": "arxiv-submission-v2.tar.gz",
+      "sha256": "9af8160775d50f850ea6e78ecce1f7725862d8449d9a6c104038e56c2691267f",
+      "files": {
+        "main.tex": {
+          "bytes": 150646,
+          "sha256": "924ba6eb78e4f95127a64e924874e8a187141ec4b11effa4cf18fad15f5d88e2"
+        },
+        "main.bbl": {
+          "bytes": 2359,
+          "sha256": "ff63eaf89c5c7788f1733f8bd53fb707fc5f6d91b7b96e47629509f82bb1d79f"
+        }
+      },
+      "isolated_compilation": "Three passes of pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error main.tex",
+      "matches_repository_pdf_byte_for_byte": true,
+      "final_pass": {
+        "errors": 0,
+        "warnings": 0,
+        "overfull": 0,
+        "underfull": 0,
+        "unresolved_references": 0
+      }
+    }
   }
 }

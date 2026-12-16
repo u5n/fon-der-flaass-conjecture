@@ -142,13 +142,13 @@ def reports(path, expected):
                                  text, re.MULTILINE):
         require(name not in results, f"Duplicate dependency report for {name}")
         names = [item.strip() for item in raw.split(",") if item.strip()]
-        require(set(names) <= STANDARD,
+        require(len(names) == len(STANDARD) and set(names) == STANDARD,
                 f"Unexpected dependencies for {name}: {names}")
         results[name] = names
     for name in re.findall(r"^'([^'\n]+)' does not depend on any axioms",
                            text, re.MULTILINE):
         require(name not in results, f"Duplicate dependency report for {name}")
-        results[name] = []
+        raise SystemExit(f"Missing standard dependencies for {name}")
     require(set(results) == set(expected),
             f"Wrong theorem list for {path}: {sorted(set(expected) ^ set(results))}")
     return results

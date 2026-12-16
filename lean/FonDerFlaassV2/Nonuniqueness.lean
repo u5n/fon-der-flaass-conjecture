@@ -122,36 +122,6 @@ private theorem transitive_obstruction {G H : Fin N → Fin N → Prop} (hc : Cl
   obtain ⟨w, rfl⟩ := f.surjective z
   exact ho.2 _ _ hxz ((hf w u).mp (hc _ _ _ ((hf u v).mpr hxy) ((hf v w).mpr hyz)))
 
-private def balancedSplit (N : ℕ) :
-    Fin N ≃ Fin ((N + 2) / 3) ⊕ (Fin ((N + 1) / 3) ⊕ Fin (N / 3)) :=
-  let a := (N + 2) / 3
-  let b := (N + 1) / 3
-  let c := N / 3
-  let h : N = a + (b + c) := by
-    dsimp [a, b, c]
-    omega
-  ((finCongr h).trans finSumFinEquiv.symm).trans
-    (Equiv.sumCongr (Equiv.refl (Fin a)) finSumFinEquiv.symm)
-
-private theorem balancedSplit_card (N : ℕ) :
-    2 * (FDF N (cyclic (balancedSplit N))).card = fdfExactBound2 N := by
-  have h : 2 * ((FDF N (cyclic (balancedSplit N))).card : ℤ) = (fdfExactBound2 N : ℤ) := by
-    rw [cyclic_card]
-    obtain ⟨n, rfl | rfl | rfl⟩ :
-        ∃ n : ℕ, N = 3 * n ∨ N = 3 * n + 1 ∨ N = 3 * n + 2 := ⟨N / 3, by omega⟩
-    · rw [cast_fdfExactBound2_mul3, show (3 * n + 2) / 3 = n by omega,
-        show (3 * n + 1) / 3 = n by omega, show 3 * n / 3 = n by omega]
-      ring
-    · rw [cast_fdfExactBound2_mul3_add1, show (3 * n + 1 + 2) / 3 = n + 1 by omega,
-        show (3 * n + 1 + 1) / 3 = n by omega, show (3 * n + 1) / 3 = n by omega]
-      push_cast
-      ring
-    · rw [cast_fdfExactBound2_mul3_add2, show (3 * n + 2 + 2) / 3 = n + 1 by omega,
-        show (3 * n + 2 + 1) / 3 = n + 1 by omega, show (3 * n + 2) / 3 = n by omega]
-      push_cast
-      ring
-  exact_mod_cast h
-
 private def X (e : Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c)) (i : Fin a) : Fin N := e.symm (.inl i)
 private def Y (e : Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c)) (i : Fin b) : Fin N := e.symm (.inr (.inl i))
 private def Z (e : Fin N ≃ Fin a ⊕ (Fin b ⊕ Fin c)) (i : Fin c) : Fin N := e.symm (.inr (.inr i))

@@ -3,11 +3,15 @@
 [![Verify Lean 4 Proof](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25297850.svg)](https://doi.org/10.5281/zenodo.25297850)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(40%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(41%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
 
-Standalone, byte-for-byte reproducible Lean 4 formalization and companion `amsart` mathematical paper ([PDF](paper/fon-der-flaass-conjecture.pdf) · [LaTeX](paper/main.tex) · [arXiv tarball](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Blueprint](paper/blueprint.md)) by **Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400)) proving the **1988 Fon-Der-Flaass conjecture** for Turán's $(3,4)$-problem in **exact finite form for every integer $N \ge 0$**, together with attainment, quantitative density, all-order nonuniqueness, Ferrers nesting equivalence, local quadratic shadow rigidity, and a complete classification of complete multipartite extremizers for $N \ge 7$.
+**Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
 
-All **75 original Lean 4 modules** (7,187 lines) from `v1.0.0` (which settled orders divisible by three) are preserved **byte-for-byte** under [`lean/Conjectures/`](lean/Conjectures/). Version `v2.0.0` adds **54 new modules** under [`lean/FonDerFlaassV2/`](lean/FonDerFlaassV2/) (129 modules total), verified with Lean `4.36.0` (`--trust=0`) using **strictly the three standard axioms** (`propext`, `Classical.choice`, `Quot.sound`) and **zero** flag algebras, SDP certificates, or `native_decide` axioms.
+This paper and its Lean 4 formalization determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every order $N\ge 0$. Balanced cyclic tripartite orientations attain the minimum. The structural results include nonuniqueness, local stability and a classification of extremizers with complete multipartite shadow for $N\ge 7$.
+
+[Paper](paper/fon-der-flaass-conjecture.pdf) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [Citation](CITATION.cff)
+
+The combinatorial proof uses no flag algebras or SDP certificates. The 129 Lean modules use kernel reduction for the finite comparisons. All 23 audited declarations depend on exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ---
 
@@ -47,7 +51,7 @@ In particular, for every real $\varepsilon > 0$, density at least $4/9 - \vareps
 N \ge 2 + \left\lceil \frac{2}{3\varepsilon} \right\rceil.
 ```
 
-> **Scope note:** These theorems settle the 1988 Fon-Der-Flaass conjecture completely at every finite order and rule out every counterexample to Turán's $(3,4)$-conjecture within the Fon-Der-Flaass family. Turán's 1941 conjecture for arbitrary general $K_4^{(3)}$-free $3$-graphs remains open.
+> The exact bound applies to the Fon-Der-Flaass family. The general Turán problem for arbitrary $K_4^{(3)}$-free $3$-graphs remains open.
 
 ---
 
@@ -74,9 +78,8 @@ N \ge 2 + \left\lceil \frac{2}{3\varepsilon} \right\rceil.
 | 1988 | Fon-Der-Flaass | $\frac{3}{7}(1 - o(1)) \approx 0.4286$ | Asymptotic | Elementary counting |
 | 2011 | Razborov | $\frac{7}{16}(1 - o(1)) = 0.4375$ | Asymptotic | Flag algebras ($\frac{4}{9}$ conditionally) |
 | 2025 | Phan (`arXiv:2507.17666`) | $\frac{7}{16}(1 - o(1)) = 0.4375$ | Asymptotic | Elementary averaging |
-| Nov 2026 | Bettens (`doi:10.5281/zenodo.24508905`, preprint) | $\frac{4}{9} - o(1)$ | Asymptotic | Oriented flag algebras, SDP, Lean 4 (22 `native_decide` axioms) |
-| Dec 2026 | Huang (`v1.0.0`, `doi:10.5281/zenodo.25297851`) | Exact at $N = 3n$: $2n^3 - 3n^2 + n$ | Finite $3n$ + padding | Pure combinatorial structure (`CoordCore` + `Clone` + `Ferrers`) |
-| **Dec 2026** | **Huang (`v2.0.0`, this repository)** | **Exact at every $N \ge 0$; density $\ge \frac{4}{9} - \frac{2}{3(N-2)}$** | **Exact finite (all $N$) + structure** | **Uniform shifted core + rational boundary + stability and classification (pure kernel, 0 `native_decide`)** |
+| Nov 2026 | [Bettens](https://zenodo.org/records/24508905) | $\frac{4}{9} - o(1)$ | Asymptotic | Oriented flag algebras, SDP, and Lean 4 |
+| **Dec 2026** | **Huang (this work)** | $\frac{4}{9} - \frac{2}{3(N-2)}$ for $N\ge3$ | [Exact finite counts and attainment for every order](#exact-bounds-and-attainment) | Combinatorial inequalities and Lean kernel reduction |
 
 See [`docs/bettens-comparison.md`](docs/bettens-comparison.md) for primary-source verification notes comparing Bettens (2026) and this formalization.
 
@@ -107,21 +110,25 @@ lake build
 lake env lean --trust=0 Audit.lean
 ```
 
-[`Audit.lean`](Audit.lean) independently restates both the frozen $3n$ theorem and the exact all-order theorem using only core Lean and Mathlib `Finset` primitives (zero custom predicates), checks definitional equality, and verifies via `#print axioms` that all 20 headline declarations (plus all 3 historical corollaries in [`Corollaries.lean`](Corollaries.lean)) depend strictly on `[propext, Classical.choice, Quot.sound]`.
+[`Audit.lean`](Audit.lean) restates the divisible-order and all-order bounds directly in terms of the oriented relation and three-element subsets. It checks definitional equality and prints [20 axiom reports](verification/audit-trust0.txt). The [verification workflow](.github/workflows/verify.yml) separately imports [`Corollaries.lean`](Corollaries.lean) and prints [three more reports](verification/corollaries-trust0.txt). To check the stored reports against the exact three-axiom requirement, run
+
+```sh
+python3 verification/check.py --reports verification/audit-trust0.txt verification/corollaries-trust0.txt
+```
+
+The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker` and `leanchecker-paranoid` for the 23 declarations and 10 additional results.
 
 ---
 
-## Provenance, Integrity, and Citation
+## Reproducibility
 
-* **Frozen v1 foundation (75 modules, 7,187 lines):** Byte-for-byte identical to `v1.0.0` (commit `689b7acef43a8f0c70736664a923ab9720a9a1ac`) and upstream [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) PR #11745 merge commit [`7016e4f6e87b24c65607ad431047f56bdaade7a1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7016e4f6e87b24c65607ad431047f56bdaade7a1) (`leck 0.3.7` independent kernel replay archived in [`provenance/v1.0.0/`](provenance/v1.0.0/)).
-* **v2 extension (54 modules, `lean/FonDerFlaassV2/`):** Zero occurrences of `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `partial`, `native_decide`, `bv_decide`, `ofReduceBool`, or `implemented_by`; zero external `Conjectures.*` imports.
-* **Independent small-order checks:** [`docs/phase0.md`](docs/phase0.md) and [`verification/phase0/`](verification/phase0/) (exact enumeration through $N = 6$ and search/MILP at $N = 7, 8$; no numerical output enters any Lean proof).
-* **Manifests and logs:** [`SHA256SUMS`](SHA256SUMS) · [`sources.json`](sources.json) · [`verification.json`](verification.json) · [`CREDITS.md`](CREDITS.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`LICENSE`](LICENSE) (Apache-2.0).
+The [source inventory](sources.json) lists 75 modules for orders divisible by three and 54 modules for the all-order proof and its consequences. The [integrity checks](verification/check.py) compare the frozen modules byte for byte with the [archived manifest](provenance/v1.0.0/SHA256SUMS). The [changelog](CHANGELOG.md) and [credits](CREDITS.md) document the upstream verification.
 
-* **Zenodo Concept DOI (all versions):** [`10.5281/zenodo.25297850`](https://doi.org/10.5281/zenodo.25297850)
-* **Zenodo `v1.0.0` DOI:** [`10.5281/zenodo.25297851`](https://doi.org/10.5281/zenodo.25297851)
+[SHA-256 manifest](SHA256SUMS) · [Local verification](verification.json) · [Small-order checks](docs/phase0.md)
 
-See [`CITATION.cff`](CITATION.cff) or cite via BibTeX:
+## Citation
+
+Use the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25297850) for the paper and formalization. Citation metadata is also available in [`CITATION.cff`](CITATION.cff).
 
 ```bibtex
 @misc{Huang2026FonDerFlaass,
@@ -131,8 +138,7 @@ See [`CITATION.cff`](CITATION.cff) or cite via BibTeX:
   month        = dec,
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
-  url          = {https://doi.org/10.5281/zenodo.25297850},
-  howpublished = {Standalone Lean 4 formalization and preprint, \url{https://github.com/u5n/fon-der-flaass-conjecture}},
-  note         = {Version 2.0.0. Verified in Lean 4.36.0 (Mathlib fc4f59e5) with --trust=0 using only standard axioms; frozen 3n foundation archived at DOI 10.5281/zenodo.25297851}
+  url          = {https://github.com/u5n/fon-der-flaass-conjecture},
+  note         = {Version 2.0.0. Preprint and Lean 4 formalization}
 }
 ```

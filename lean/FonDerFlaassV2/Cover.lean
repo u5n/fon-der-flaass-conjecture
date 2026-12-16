@@ -26,10 +26,10 @@ theorem not_four_good {V : Type} {G : V → V → Prop}
   have p2 := globalLocal_eq G ho a b d
   have p3 := globalLocal_eq G ho a c d
   have p4 := globalLocal_eq G ho b c d
-  rw [show bit (globalGoodOrd G a b c) = 1 from if_pos ⟨hab,hac,hbc,h1⟩] at p1
-  rw [show bit (globalGoodOrd G a b d) = 1 from if_pos ⟨hab,had,hbd,h2⟩] at p2
-  rw [show bit (globalGoodOrd G a c d) = 1 from if_pos ⟨hac,had,hcd,h3⟩] at p3
-  rw [show bit (globalGoodOrd G b c d) = 1 from if_pos ⟨hbc,hbd,hcd,h4⟩] at p4
+  rw [show bit (globalGoodOrd G a b c) = 1 from ite_eq_left ⟨hab,hac,hbc,h1⟩] at p1
+  rw [show bit (globalGoodOrd G a b d) = 1 from ite_eq_left ⟨hab,had,hbd,h2⟩] at p2
+  rw [show bit (globalGoodOrd G a c d) = 1 from ite_eq_left ⟨hac,had,hcd,h3⟩] at p3
+  rw [show bit (globalGoodOrd G b c d) = 1 from ite_eq_left ⟨hbc,hbd,hcd,h4⟩] at p4
   clear h1 h2 h3 h4
   rcases arc_cases ho a b with ⟨e1, e2⟩ | ⟨e1, e2⟩ | ⟨e1, e2⟩ <;>
     rcases arc_cases ho a c with ⟨e3, e4⟩ | ⟨e3, e4⟩ | ⟨e3, e4⟩ <;>
@@ -74,10 +74,10 @@ theorem complement_covers_four {N : ℕ} (G : Fin N → Fin N → Prop)
         apply triple_in_complement G b c d hbc hbd hcd
         intro h4
         exact not_four_good ho hc a b c d hab hac had hbc hbd hcd
-          (by convert h1 using 1 <;> ext x <;> simp)
-          (by convert h2 using 1 <;> ext x <;> simp)
-          (by convert h3 using 1 <;> ext x <;> simp)
-          (by convert h4 using 1 <;> ext x <;> simp)
+          (by convert h1 using 1; ext x; simp)
+          (by convert h2 using 1; ext x; simp)
+          (by convert h3 using 1; ext x; simp)
+          (by convert h4 using 1; ext x; simp)
       · exact Or.inr (Or.inr (Or.inl (triple_in_complement G a c d hac had hcd h3)))
     · exact Or.inr (Or.inl (triple_in_complement G a b d hab had hbd h2))
   · exact Or.inl (triple_in_complement G a b c hab hac hbc h1)

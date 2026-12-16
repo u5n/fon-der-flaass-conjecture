@@ -12,13 +12,6 @@ authors:
 date-released: "2026-12-17"
 version: "v2.0.0"
 doi: "10.5281/zenodo.25297850"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25297850"
-    description: "Zenodo Concept DOI (always resolves to the latest version)"
-  - type: doi
-    value: "10.5281/zenodo.25297851"
-    description: "Zenodo Version DOI for release v1.0.0 (divisible-order foundation)"
 license: Apache-2.0
 repository-code: "https://github.com/u5n/fon-der-flaass-conjecture"
 keywords:
@@ -31,15 +24,14 @@ keywords:
   - Lean 4
   - formal verification
 abstract: >-
-  An exact, self-contained combinatorial proof and Lean 4 formalization of the
-  1988 Fon-Der-Flaass conjecture at every finite order N >= 0, proving sharp
-  bounds for all three residue classes N = 3n, 3n+1, 3n+2, balanced cyclic
-  attainment, quantitative density >= 4/9 - 2/(3(N-2)), all-order nonuniqueness
-  of extremal orientations (N >= 4) and 3-graphs (every N >= 9, including N = 10),
-  Ferrers nesting equivalence, quadratic local shadow rigidity, dense equality
-  structure, and a complete classification of complete multipartite extremizers
-  for N >= 7. Preserves all 75 frozen v1.0.0 Lean modules byte-for-byte and adds
-  54 new modules verified with lean --trust=0 using only standard axioms.
+  We determine the exact minimum number of edges in a Fon-Der-Flaass
+  (3,4)-graph at every order N >= 0 and prove attainment by balanced
+  cyclic tripartite orientations. For N >= 3 the density is at least
+  4/9 - 2/(3(N-2)). The results include nonisomorphic extremal orientations
+  for N >= 4, nonisomorphic extremal triple systems for N >= 9, local
+  stability, Ferrers nesting and a classification of extremizers with
+  complete multipartite shadow for N >= 7. The proofs are formalized in
+  Lean 4.36.0 using only the three standard axioms.
 references:
   - type: article
     authors:
@@ -52,7 +44,6 @@ references:
     start: 781
     end: 783
     year: 1988
-    doi: "10.1007/BF01158925"
   - type: article
     authors:
       - family-names: "Razborov"
@@ -64,4 +55,3 @@ references:
     start: 247
     end: 266
     year: 2011
-    doi: "10.1134/S0081543811060150"

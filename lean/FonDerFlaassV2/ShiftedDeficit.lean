@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import FonDerFlaassV2.ShiftedPositive
 import FonDerFlaassV2.ShiftedCheck
 import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture
@@ -17,43 +18,18 @@ theorem integer_gap_nonneg (d : ℤ) : 0≤d*(d-1) := by
 
 theorem deficit_tangent (G : V → V → Prop) (S : Finset V) (L l : ℤ) :
     l*(2*((S.card : ℤ)*L-arcs G S)-(S.card : ℤ)*(l+1))≤deficit G S L := by
-  have h : 0≤∑ u∈S, (L-deg G S u-l)*(L-deg G S u-l-1) :=
-    sum_nonneg fun u _ => integer_gap_nonneg _
-  have he : (∑ u∈S, (L-deg G S u-l)*(L-deg G S u-l-1)) =
-      deficit G S L-l*(2*((S.card : ℤ)*L-arcs G S)-(S.card : ℤ)*(l+1)) := by
-    calc
-      _ = ∑ u∈S, ((L-deg G S u)*(L-deg G S u-1)-2*l*(L-deg G S u)+l*(l+1)) :=
-        sum_congr rfl fun u _ => by ring
-      _ = _ := by
-        unfold deficit arcs
-        simp only [sum_add_distrib,sum_sub_distrib,sum_const,nsmul_eq_mul,←mul_sum]
-        ring
-  rw [he] at h
-  omega
+  have h := deficit_nonneg G S (L-l)
+  rw [globalDeficit_eq] at h ⊢
+  linarith only [h]
 
 theorem deficit_cauchy (G : V → V → Prop) (S : Finset V) (L : ℤ) :
     ((S.card : ℤ)*L-arcs G S)^2≤
       (S.card : ℤ)*(deficit G S L+((S.card : ℤ)*L-arcs G S)) := by
-  let f := fun u => L-deg G S u
-  have hp : 0≤∑ u∈S,∑ v∈S,(f u-f v)^2 :=
-    sum_nonneg fun u _ => sum_nonneg fun v _ => sq_nonneg _
-  have hsum : (∑ u∈S,f u)=(S.card : ℤ)*L-arcs G S := by
-    simp only [f,sum_sub_distrib,sum_const,nsmul_eq_mul,arcs]
-  have hsq : (∑ u∈S,f u^2)=deficit G S L+((S.card : ℤ)*L-arcs G S) := by
-    rw [←hsum]
-    unfold deficit
-    rw [←sum_add_distrib]
-    exact sum_congr rfl fun u _ => by dsimp [f]; ring
-  have he : (∑ u∈S,∑ v∈S,(f u-f v)^2)=
-      2*((S.card : ℤ)*(∑ u∈S,f u^2))-2*(∑ u∈S,f u)^2 := by
-    calc
-      _ = ∑ u∈S,∑ v∈S,(f u^2+f v^2-2*(f u*f v)) :=
-        sum_congr rfl fun u _ => sum_congr rfl fun v _ => by ring
-      _ = _ := by
-        simp only [sum_add_distrib,sum_sub_distrib,sum_const,nsmul_eq_mul,←mul_sum,←sum_mul]
-        ring
-  rw [he,hsum,hsq] at hp
-  omega
+  have h := Finset.sum_mul_sq_le_sq_mul_sq S (fun _ => (1 : ℤ)) (deg G S)
+  simp only [one_mul, one_pow, sum_const, nsmul_eq_mul, mul_one] at h
+  change arcs G S ^ 2 ≤ (S.card : ℤ) * squares G S at h
+  rw [globalDeficit_eq]
+  linarith only [h]
 
 theorem oriented_arcs_bound {G : V → V → Prop} (ho : oriented G) (S : Finset V) :
     2*arcs G S≤(S.card : ℤ)*((S.card : ℤ)-1) := by
@@ -61,6 +37,30 @@ theorem oriented_arcs_bound {G : V → V → Prop} (ho : oriented G) (S : Finset
   simp only [sum_const,nsmul_eq_mul] at h
   change arcs (adj G) S≤_ at h
   rwa [core_adj_arcs ho S] at h
+
+/-- An exterior vertex contributes at most one to a core out-degree. -/
+theorem qsum_le_deficit (G : V → V → Prop) (U C : Finset V) (n r : ℤ)
+    (hc : Disjoint U C) (hC : (C.card : ℤ) ≤ n - r) :
+    qsum G U r ≤ deficit G (U ∪ C) n := by
+  unfold deficit qsum
+  rw [sum_union hc]
+  have h1 : (∑ v ∈ U, cost r (deg G U v)) ≤
+      ∑ v ∈ U, (n - deg G (U ∪ C) v) * (n - deg G (U ∪ C) v - 1) := by
+    apply sum_le_sum
+    intro v _
+    have hde : deg G (U ∪ C) v = deg G U v + deg G C v := by
+      unfold deg
+      exact sum_union hc
+    have hh := coord_deg_le G C v
+    have hh' : r - deg G U v ≤ n - deg G (U ∪ C) v := by omega
+    unfold cost
+    by_cases h : 1 ≤ r - deg G U v
+    · rw [max_eq_right (by omega), max_eq_right (by omega)]
+      exact mul_le_mul hh' (by omega) (by omega) (by omega)
+    · rw [max_eq_left (by omega : r - 1 - deg G U v ≤ 0), mul_zero]
+      exact integer_gap_nonneg _
+  refine h1.trans (le_add_of_nonneg_right ?_)
+  exact sum_nonneg fun v _ => integer_gap_nonneg (n - deg G (U ∪ C) v)
 
 theorem shifted_deficit_chain {G : V → V → Prop} (ho : oriented G)
     {A B C : Finset V} (hd : Disjoint A B) (hc : Disjoint (A∪B) C)
@@ -95,25 +95,7 @@ theorem shifted_deficit_chain {G : V → V → Prop} (ho : oriented G)
     unfold err
     nlinarith only [hcAr,habAr,hallAr,hm,hmCross,hm0,hcSum]
   refine ⟨sum_nonneg fun _ _ => mul_nonneg (le_max_left ..) (le_max_left ..),?_,hstrong,?_,?_⟩
-  · unfold deficit qsum
-    rw [sum_union hc]
-    have h1 : (∑ u∈A∪B,cost r (deg G (A∪B) u))≤
-        ∑ u∈A∪B,(r+c-deg G (A∪B∪C) u)*(r+c-deg G (A∪B∪C) u-1) := by
-      apply sum_le_sum
-      intro u _
-      have hde : deg G (A∪B∪C) u=deg G (A∪B) u+deg G C u := by
-        unfold deg
-        exact sum_union hc
-      have hh := coord_deg_le G C u
-      have hh' : r-deg G (A∪B) u≤r+c-deg G (A∪B∪C) u := by omega
-      unfold cost
-      by_cases h : 1≤r-deg G (A∪B) u
-      · rw [max_eq_right (by omega),max_eq_right (by omega)]
-        exact mul_le_mul hh' (by omega) (by omega) (by omega)
-      · rw [max_eq_left (by omega : r-1-deg G (A∪B) u≤0),mul_zero]
-        exact integer_gap_nonneg _
-    refine h1.trans (le_add_of_nonneg_right ?_)
-    exact sum_nonneg fun u _ => integer_gap_nonneg _
+  · exact qsum_le_deficit G (A∪B) C (r+c) r hc (by omega)
   · have hsq : (α+β)^2=(r+s)^2 := by rw [hr]
     have hprod : (r-s)*(α+β)=(r-s)*(r+s) := by rw [hr]
     have hm := miss_nonneg G A B

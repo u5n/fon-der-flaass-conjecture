@@ -1,6 +1,6 @@
 # Reading the All-Order Proof (`v2.0.0`)
 
-The **54 modules** in [`lean/FonDerFlaassV2/`](../lean/FonDerFlaassV2/) extend the frozen 75-module proof in [`lean/Conjectures/`](../lean/Conjectures/). The original [entry point](../lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean) handles orders divisible by three. All v2 public declarations are collected in [`Main.lean`](../lean/FonDerFlaassV2/Main.lean) and checked in [`Results.lean`](../Results.lean) and [`Audit.lean`](../Audit.lean).
+The **54 modules** in [`lean/FonDerFlaassV2/`](../lean/FonDerFlaassV2/) extend the frozen 75-module proof in [`lean/Conjectures/`](../lean/Conjectures/). The original [entry point](../lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean) handles orders divisible by three. [`Main.lean`](../lean/FonDerFlaassV2/Main.lean) collects the all-order results. [`Results.lean`](../Results.lean) prints their types, and [`Audit.lean`](../Audit.lean) reports dependencies for 20 selected declarations.
 
 ## From counts to a shifted inequality
 
@@ -14,6 +14,12 @@ D = \sum_v (L - o_v)(L - o_v - 1).
 Each summand of $D$ is nonnegative because its two factors are consecutive integers. The graph argument proves $H_3 + 3s(s - 1) < 3D + 6$. Because $B(N)$ is even, $6F - 3B(N)$ is a multiple of six, so being strictly below six forces $2F \le B(N)$.
 
 [`AllOrders.lean`](../lean/FonDerFlaassV2/AllOrders.lean) applies this with $(t, s) = (n, 1)$ for $N = 3n + 2 \ge 5$ and $(n - 1, 2)$ for $N = 3n + 1 \ge 7$. Orders below three are trivial, [`Cover.lean`](../lean/FonDerFlaassV2/Cover.lean) handles $N = 4$, and the frozen theorem handles all multiples of three.
+
+## Shared estimates
+
+* [`Construction.lean`](../lean/FonDerFlaassV2/Construction.lean) defines `balancedSplit` and proves `cyclicCount2_balanced`. The cyclic optimality and nonuniqueness proofs reuse this construction and count.
+* [`ShiftedCore.lean`](../lean/FonDerFlaassV2/ShiftedCore.lean) proves both the nonpositive and strict estimates in `shiftedH3_flat_bounds`. [`FlatBoundary.lean`](../lean/FonDerFlaassV2/FlatBoundary.lean) uses the strict estimate at equality.
+* [`ShiftedDeficit.lean`](../lean/FonDerFlaassV2/ShiftedDeficit.lean) bounds the core cost by the global degree penalty in `qsum_le_deficit`. The same bound applies in the zero-score and multipartite arguments. The one-sided Ferrers estimate in [`MultipartiteClassification.lean`](../lean/FonDerFlaassV2/MultipartiteClassification.lean) allows the second part to have fewer than $r$ vertices.
 
 ## Where the shifted graph argument splits
 

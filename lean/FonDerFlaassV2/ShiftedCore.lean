@@ -89,16 +89,20 @@ theorem shiftedH3_flat_eq {G : V → V → Prop} (ho : oriented G)
   rw [hsum, shiftedH3, h3, coord_flat_tri G S hf, links_diag ho, hs]
   ring
 
-/-- Absence of a positive core suffices on a complete multipartite shadow.
-The part sizes need only have total 3t + 2s with t and s nonnegative. -/
-theorem shiftedH3_flat_nonpos {G : V → V → Prop} (ho : oriented G)
+/-- A single estimate bounds the flat shadow and detects strictness when
+a class above the threshold has no companion at the threshold. -/
+theorem shiftedH3_flat_bounds {G : V → V → Prop} (ho : oriented G)
     (S : Finset V) (t s : ℤ) (ht : 0 ≤ t) (hs : 0 ≤ s)
     (hN : (S.card : ℤ)=3*t+2*s) (hf : coordFlat G S) (hn : ¬hasCore G S t) :
-    shiftedH3 G S t s ≤ 0 := by
-  rw [shiftedH3_flat_eq ho S t s hN hf, sub_nonpos]
+    shiftedH3 G S t s ≤ 0 ∧
+    (0 < t → 0 < s →
+      (∀ x ∈ S, t < ((coordClass G S x).card : ℤ) →
+        ∀ y ∈ S \ coordClass G S x, ((coordClass G S y).card : ℤ) < t) →
+      shiftedH3 G S t s < 0) := by
+  rw [shiftedH3_flat_eq ho S t s hN hf, sub_nonpos, sub_neg]
   let q := fun x => ((coordClass G S x).card : ℤ)
   let g := fun x => shiftedPart t s (q x)
-  change (∑ x ∈ S, g x) ≤ 6*(t+s)*t^2
+  change (∑ x ∈ S, g x) ≤ 6*(t+s)*t^2 ∧ (_ → _ → _ → (∑ x ∈ S, g x) < 6*(t+s)*t^2)
   have cap (W : Finset V) (x : ℤ) (hx : x ≤ t) (hh : ∀ y ∈ W, q y ≤ x) :
       (∑ y ∈ W, g y) ≤ (W.card : ℤ)*shiftedPart t s x := by
     rw [← nsmul_eq_mul, ← sum_const]
@@ -114,7 +118,10 @@ theorem shiftedH3_flat_nonpos {G : V → V → Prop} (ho : oriented G)
     rw [hN] at hu
     have hp := mul_nonneg (mul_nonneg (add_nonneg ht hs) hs) (show 0 ≤ t+2*s by omega)
     unfold shiftedPart at hu
-    linarith only [hp, hu]
+    refine ⟨by linarith only [hp, hu], ?_⟩
+    intro ht' hs' _
+    have hp' := mul_pos (mul_pos (add_pos ht' hs') hs') (show 0 < t+2*s by omega)
+    linarith only [hu, hp']
   simp only [not_forall, not_le] at h
   obtain ⟨x,hx,hxlarge⟩ := h
   let X := coordClass G S x
@@ -143,14 +150,28 @@ theorem shiftedH3_flat_nonpos {G : V → V → Prop} (ho : oriented G)
       (mul_nonneg (show 0 ≤ a+s by omega) (show 0 ≤ 2*s+t-a by omega))
       (show 0 ≤ 2*s+2*t-a by omega)
     unfold shiftedPart at hu ⊢
-    linarith only [hp,hu]
+    refine ⟨by linarith only [hp,hu], ?_⟩
+    intro ht' hs' hstrict
+    have upper := cap W (t-1) (by omega) (fun y hy => by
+      have h : q y < t := hstrict x hx hxlarge y hy
+      omega)
+    have inc : shiftedPart t s (t-1) < shiftedPart t s t := by
+      unfold shiftedPart
+      linarith only [ht',hs']
+    have strict := upper.trans_lt (mul_lt_mul_of_pos_left inc (by omega))
+    rw [hw] at strict
+    unfold shiftedPart at strict
+    linarith only [hp,strict]
   by_cases H : ∀ y ∈ W, q y ≤ 2*t+2*s-a
   · have hu := cap W (2*t+2*s-a) (by omega) H
     rw [hw] at hu
     have hp := mul_nonneg
       (mul_nonneg ht (show 0 ≤ a+s by omega)) (show 0 ≤ a-t-2*s by omega)
     unfold shiftedPart at hu ⊢
-    linarith only [hp,hu]
+    refine ⟨by linarith only [hp,hu], ?_⟩
+    intro ht' hs' _
+    have hp' := mul_pos (mul_pos ht' (show 0 < a+s by omega)) (show 0 < a-t-2*s by omega)
+    linarith only [hp',hu]
   simp only [not_forall,not_le] at H
   obtain ⟨y,hy,hybig⟩ := H
   let Y := coordClass G S y
@@ -189,6 +210,17 @@ theorem shiftedH3_flat_nonpos {G : V → V → Prop} (ho : oriented G)
     (mul_nonneg (show 0 ≤ a-t by omega) (show 0 ≤ t-b by omega))
     (show 0 ≤ a+b-2*t-2*s by omega)
   unfold shiftedPart at hu ⊢
-  linarith only [hp,hu]
+  refine ⟨by linarith only [hp,hu], ?_⟩
+  intro _ _ hstrict
+  have hbt : b < t := hstrict x hx hxlarge y hy
+  have hp' := mul_pos (mul_pos (sub_pos.mpr ha) (sub_pos.mpr hbt)) (show 0 < a+b-2*t-2*s by omega)
+  linarith only [hp',hu]
+
+/-- On a complete multipartite shadow, absence of a positive core suffices. -/
+theorem shiftedH3_flat_nonpos {G : V → V → Prop} (ho : oriented G)
+    (S : Finset V) (t s : ℤ) (ht : 0 ≤ t) (hs : 0 ≤ s)
+    (hN : (S.card : ℤ)=3*t+2*s) (hf : coordFlat G S) (hn : ¬hasCore G S t) :
+    shiftedH3 G S t s ≤ 0 :=
+  (shiftedH3_flat_bounds ho S t s ht hs hN hf hn).1
 
 end FonDerFlaassV2

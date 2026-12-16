@@ -1,0 +1,62 @@
+Lean kernel replay for the all-order Fon-Der-Flaass proof
+
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Project Lean sources SHA-256  3e8aff14fe59f91776d17e46e7949cc8f9ef36b972c1ada0d8b52e788af93a99
+
+Run these commands in the project root with the pinned dependencies.
+The export uses byte-preserving stdout redirection in a POSIX shell.
+The first 23 declarations match the two audit reports. The last 10
+also cover the four-set property, density, the construction, and exact counts.
+
+lake build
+lake env lean --trust=0 -o .lake/build/lib/lean/Audit.olean Audit.lean
+lake env leanexport Audit Corollaries -- \
+  Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture \
+  audit_target_fon_der_flaass_conjecture \
+  audit_fdf_exact_all_N \
+  FonDerFlaassV2.fdf_exact_all_N \
+  FonDerFlaassV2.fdf_exact_all_N_card \
+  FonDerFlaassV2.fdf_exact_sharp_all_N \
+  FonDerFlaassV2.cyclic_upper_bound \
+  FonDerFlaassV2.turan34_exact_all_N \
+  FonDerFlaassV2.turan34_exact_sharp_all_N \
+  FonDerFlaassV2.turan34_asymptotic_all_N \
+  FonDerFlaassV2.fdf_arc_nonuniqueness_all_N \
+  FonDerFlaassV2.fdf_triple_nonuniqueness_all_N \
+  FonDerFlaassV2.fdf_dense_equality_structure \
+  FonDerFlaassV2.clean_iff_nested \
+  FonDerFlaassV2.balanced_structure_iff \
+  FonDerFlaassV2.perturbation \
+  FonDerFlaassV2.fdf_exact_near_balanced \
+  FonDerFlaassV2.local_rigidity \
+  FonDerFlaassV2.multipartite_rigidity \
+  FonDerFlaassV2.multipartite_equality_iff \
+  FonDerFlaassCorollaries.target_fon_der_flaass_any_N \
+  FonDerFlaassCorollaries.target_fon_der_flaass_poly_any_N \
+  FonDerFlaassCorollaries.target_fon_der_flaass_complement_density \
+  FonDerFlaassV2.complement_covers_four \
+  FonDerFlaassV2.complement_density_of_exact_bound \
+  FonDerFlaassV2.fdf_exact_of_dense \
+  FonDerFlaassV2.fdf_exact_difference \
+  FonDerFlaassV2.reverse_triangle_card \
+  FonDerFlaassV2.balanced_card \
+  FonDerFlaassV2.balanced_complement_card \
+  FonDerFlaassV2.turan34ExactLowerBound_mul3 \
+  FonDerFlaassV2.turan34ExactLowerBound_mul3_add1 \
+  FonDerFlaassV2.turan34ExactLowerBound_mul3_add2 > .lake/proof.ndjson
+
+Started 2026-12-16T18:58:12+00:00    Elapsed 9.59 s    Exit 0
+Export format 3.1.0
+Export bytes  146084674
+Export SHA-256  eba049c6179d41c683930674d10f0557129d1c3600d72682708ccf25230331d2
+All 33 targets appear among 9873 theorem records.
+The complete list of axiom records is propext, Classical.choice, Quot.sound.
+
+leanchecker --from-export .lake/proof.ndjson
+Started 2026-12-16T18:58:22+00:00    Elapsed 173.55 s    Exit 0
+Lean default kernel accepts the solution
+
+leanchecker-paranoid --from-export .lake/proof.ndjson
+Started 2026-12-16T19:01:15+00:00    Elapsed 211.98 s    Exit 0
+Lean default kernel accepts the solution

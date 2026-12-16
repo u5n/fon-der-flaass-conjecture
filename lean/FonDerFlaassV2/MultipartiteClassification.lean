@@ -1,3 +1,4 @@
+import FonDerFlaassV2.ShiftedDeficit
 import FonDerFlaassV2.Nesting
 import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Ferrers
 import Mathlib.Tactic.IntervalCases
@@ -51,34 +52,6 @@ private theorem qsum_one_side (G : V → V → Prop) (A B : Finset V) (r : ℤ)
     (ferrers_sorted_prefix_card A e) hmono (ferrers_cut_sum_eq G A B e r.toNat haN ho)
   rwa [hR] at hass
 
-private theorem outer_disc_nonneg (d : ℤ) : 0 ≤ d * (d - 1) := by
-  by_cases h : 1 ≤ d
-  · exact mul_nonneg (by omega) (by omega)
-  · exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
-
-private theorem deficit_on_core (G : V → V → Prop) (A B C : Finset V) (n r : ℤ)
-    (hc : Disjoint (A ∪ B) C) (hC : (C.card : ℤ) = n - r) :
-    qsum G (A ∪ B) r ≤ deficit G (A ∪ B ∪ C) n := by
-  unfold deficit qsum
-  rw [sum_union hc]
-  have h1 : (∑ v ∈ A ∪ B, cost r (deg G (A ∪ B) v)) ≤
-      ∑ v ∈ A ∪ B, (n - deg G (A ∪ B ∪ C) v) * (n - deg G (A ∪ B ∪ C) v - 1) := by
-    apply sum_le_sum
-    intro v _
-    have hde : deg G (A ∪ B ∪ C) v = deg G (A ∪ B) v + deg G C v := by
-      unfold deg
-      exact sum_union hc
-    have hh := coord_deg_le G C v
-    have hh' : r - deg G (A ∪ B) v ≤ n - deg G (A ∪ B ∪ C) v := by omega
-    unfold cost
-    by_cases h : 1 ≤ r - deg G (A ∪ B) v
-    · rw [max_eq_right (by omega), max_eq_right (by omega)]
-      exact mul_le_mul hh' (by omega) (by omega) (by omega)
-    · rw [max_eq_left (by omega : r - 1 - deg G (A ∪ B) v ≤ 0), mul_zero]
-      exact outer_disc_nonneg _
-  refine h1.trans (le_add_of_nonneg_right ?_)
-  exact sum_nonneg fun v _ => outer_disc_nonneg (n - deg G (A ∪ B ∪ C) v)
-
 private theorem independent_core (G : V → V → Prop) (A B C : Finset V) (n r : ℤ)
     (ho : oriented G) (hc : clean G) (hd : Disjoint A B) (hu : Disjoint (A ∪ B) C)
     (hC : (C.card : ℤ) = n - r) (hr : 2 ≤ r) (ha : r ≤ (A.card : ℤ))
@@ -86,7 +59,7 @@ private theorem independent_core (G : V → V → Prop) (A B C : Finset V) (n r 
     r * (r - 1) * (2 * r - 1) ≤ 3 * deficit G (A ∪ B ∪ C) n := by
   have he := qsum_one_side G A B r ho hc hd hr ha hB
   rw [err, hA, hB, hm] at he
-  have h := deficit_on_core G A B C n r hu hC
+  have h := qsum_le_deficit G (A ∪ B) C n r hu hC.le
   linarith only [h, he]
 
 private def flatWeight (n u : ℤ) : ℤ := u * (3 * n - u)

@@ -2,7 +2,7 @@
 
 ## Frozen v1.0.0 foundation (orders divisible by three)
 
-This repository preserves all **75 original Lean 4 source modules** (7,187 lines, 302,255 bytes), plus `lean-toolchain`, `lake-manifest.json`, and `LICENSE` (Apache-2.0), **byte-for-byte** from the upstream repository [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/7016e4f6e87b24c65607ad431047f56bdaade7a1/lean/Conjectures/TuranHypergraphs) at merge commit `7016e4f6e87b24c65607ad431047f56bdaade7a1` and published tag `v1.0.0` (commit `689b7acef43a8f0c70736664a923ab9720a9a1ac`, Zenodo DOI `10.5281/zenodo.25297851`).
+This repository preserves all **75 original Lean 4 source modules** (7,187 lines, 302,255 bytes), plus `lean-toolchain`, `lake-manifest.json`, and `LICENSE` (Apache-2.0), **byte-for-byte** from the upstream repository [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/7016e4f6e87b24c65607ad431047f56bdaade7a1/lean/Conjectures/TuranHypergraphs) at merge commit `7016e4f6e87b24c65607ad431047f56bdaade7a1` and published tag `v1.0.0` (commit `689b7acef43a8f0c70736664a923ab9720a9a1ac`).
 
 | Task ID | Contributor | Proof Commit | Merge Commit (PR #11745) | Accepted (UTC) | Modules |
 |---|---|---|---|---|---:|
@@ -15,7 +15,7 @@ This repository preserves all **75 original Lean 4 source modules** (7,187 lines
 
 ## Version 2.0.0 all-order extension
 
-Version 2.0.0 adds **54 new Lean 4 modules** under `lean/FonDerFlaassV2/` extending the exact bound, attainment, complementary Turán $(3,4)$-graph bound, quantitative density, all-order nonuniqueness, Ferrers nesting equivalence, local quadratic shadow rigidity, and complete multipartite classification to every order $N \ge 0$, verified locally and in GitHub Actions via `lake build` and `lake env lean --trust=0 Audit.lean` with strictly `[propext, Classical.choice, Quot.sound]`.
+The **54 modules** under `lean/FonDerFlaassV2/` give the exact bound and attainment at every order. The quantitative density estimate applies from $N=3$, nonuniqueness from $N=4$ for orientations and $N=9$ for triple systems, and the classification of extremizers with complete multipartite shadow from $N=7$. The [local verification record](verification.json) covers the clean build, the 23 axiom reports and [kernel replay](verification/kernel-replay.txt).
 
 ## AI assistance disclosure
 

@@ -14,29 +14,10 @@ noncomputable section
 
 namespace FonDerFlaassV2
 
-/-- Twice the FDF triple count of a cyclic blow-up of part sizes `a, b, c`. -/
-def cyclicCount2 (a b c : ℕ) : ℤ :=
-  2 * (a : ℤ) * b * c + (a : ℤ) * ((a : ℤ) - 1) * b +
-    (b : ℤ) * ((b : ℤ) - 1) * c + (c : ℤ) * ((c : ℤ) - 1) * a
-
 private theorem cyclicCount2_rotate (a b c : ℕ) :
     cyclicCount2 a b c = cyclicCount2 b c a := by
   unfold cyclicCount2
   ring
-
-private theorem cyclicCount2_balanced (N : ℕ) :
-    cyclicCount2 ((N + 2) / 3) ((N + 1) / 3) (N / 3) = (fdfExactBound2 N : ℤ) := by
-  obtain ⟨n, rfl | rfl | rfl⟩ :
-      ∃ n : ℕ, N = 3 * n ∨ N = 3 * n + 1 ∨ N = 3 * n + 2 := ⟨N / 3, by omega⟩
-  · rw [cast_fdfExactBound2_mul3, show (3 * n + 2) / 3 = n by omega,
-      show (3 * n + 1) / 3 = n by omega, show 3 * n / 3 = n by omega]
-    unfold cyclicCount2; ring
-  · rw [cast_fdfExactBound2_mul3_add1, show (3 * n + 1 + 2) / 3 = n + 1 by omega,
-      show (3 * n + 1 + 1) / 3 = n by omega, show (3 * n + 1) / 3 = n by omega]
-    unfold cyclicCount2; push_cast; ring
-  · rw [cast_fdfExactBound2_mul3_add2, show (3 * n + 2 + 2) / 3 = n + 1 by omega,
-      show (3 * n + 2 + 1) / 3 = n + 1 by omega, show (3 * n + 2) / 3 = n by omega]
-    unfold cyclicCount2; push_cast; ring
 
 private theorem sorted_bound (a b c : ℕ) (hab : b ≤ a) (hbc : c ≤ b)
     (ih : ∀ i j k : ℕ, i ^ 2 + j ^ 2 + k ^ 2 < a ^ 2 + b ^ 2 + c ^ 2 →

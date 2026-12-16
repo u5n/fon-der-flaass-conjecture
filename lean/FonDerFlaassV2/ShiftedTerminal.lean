@@ -195,8 +195,7 @@ private theorem terminal_directed (ho : oriented G) (hclean : clean G)
     dsimp [C]
     rw [card_sdiff_of_subset hsub,card_union_of_disjoint hd,card_union_of_disjoint hd']
     omega
-  have hD := (shifted_deficit_chain ho hd' hc 2 2 4 0 4
-    (by omega) (by omega) hC (by omega)).2.1
+  have hD := qsum_le_deficit G (T∪B) C (4+2) 2 hc (by omega)
   rw [show T∪B∪C=A∪B from union_sdiff_of_subset hsub] at hD
   exact (show 2≤qsum G (T∪B) 2 by omega).trans hD
 
