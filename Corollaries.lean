@@ -92,12 +92,12 @@ theorem target_fon_der_flaass_any_N (N : ℕ) (Γ : Fin N → Fin N → Prop)
     apply hclean
     refine ⟨⟨a.val, ha⟩, ⟨b.val, hb⟩, ⟨c.val, hc⟩, ⟨d.val, hd⟩,
       ?_, ?_, ?_, ?_, ?_, ?_, gab, gbc, gcd, gda, ?_, ?_, ?_, ?_⟩
-    · intro h; exact hab (Fin.ext (congrArg Fin.val h))
-    · intro h; exact hac (Fin.ext (congrArg Fin.val h))
-    · intro h; exact had (Fin.ext (congrArg Fin.val h))
-    · intro h; exact hbc (Fin.ext (congrArg Fin.val h))
-    · intro h; exact hbd (Fin.ext (congrArg Fin.val h))
-    · intro h; exact hcd (Fin.ext (congrArg Fin.val h))
+    · intro h; exact hab (Fin.ext (congrArg (fun x : Fin N => x.val) h))
+    · intro h; exact hac (Fin.ext (congrArg (fun x : Fin N => x.val) h))
+    · intro h; exact had (Fin.ext (congrArg (fun x : Fin N => x.val) h))
+    · intro h; exact hbc (Fin.ext (congrArg (fun x : Fin N => x.val) h))
+    · intro h; exact hbd (Fin.ext (congrArg (fun x : Fin N => x.val) h))
+    · intro h; exact hcd (Fin.ext (congrArg (fun x : Fin N => x.val) h))
     · intro h; exact hnac ⟨ha, hc, h⟩
     · intro h; exact hnca ⟨hc, ha, h⟩
     · intro h; exact hnbd ⟨hb, hd, h⟩
@@ -111,6 +111,7 @@ theorem target_fon_der_flaass_any_N (N : ℕ) (Γ : Fin N → Fin N → Prop)
       (∀ u ∈ e, ∀ v ∈ e, ∀ w ∈ e, Γ' u v → Γ' u w → v = w))
   let mapSet : Finset (Fin N) ↪ Finset (Fin (3 * n)) :=
     ⟨fun e => e.map emb, fun e₁ e₂ h => by
+      dsimp only at h
       ext x
       constructor
       · intro hx
@@ -169,8 +170,8 @@ theorem target_fon_der_flaass_poly_any_N (N : ℕ) (Γ : Fin N → Fin N → Pro
     54 * FDF.card ≤ (N + 2) ^ 2 * (5 * N + 1) := by
   intro FDF
   have h1 := target_fon_der_flaass_any_N N Γ hloop hasym hclean
-  dsimp only at h1
   set n := (N + 2) / 3
+  change 2 * FDF.card ≤ n ^ 2 * (5 * n - 3) at h1
   by_cases hN : N = 0
   · subst N
     have hn0 : n = 0 := rfl
