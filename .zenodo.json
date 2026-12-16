@@ -1,0 +1,50 @@
+{
+  "title": "An Exact Proof of the Fon-Der-Flaass Conjecture for Turán's (3,4)-Problem",
+  "upload_type": "software",
+  "description": "<p>Standalone, byte-for-byte reproducible Lean 4 formalization (75 frozen modules, 7,187 lines) and companion 27-page <code>amsart</code> mathematical manuscript proving the 1988 Fon-Der-Flaass conjecture for Turán's (3,4)-problem in exact finite form for every integer <em>n</em> &ge; 0: for every C&#x20d7;<sub>4</sub>-free oriented graph &Gamma; on 3<em>n</em> vertices, 2|FDF(&Gamma;)| &le; <em>n</em><sup>2</sup>(5<em>n</em> &minus; 3), equivalently the complementary Turán (3,4)-graph has at least 2<em>n</em><sup>3</sup> &minus; 3<em>n</em><sup>2</sup> + <em>n</em> edges, with equality on the balanced blow-up of C&#x20d7;<sub>3</sub>. Padding with <em>r</em> &isin; {0, 1, 2} isolated vertices immediately yields 54|FDF(&Gamma;)| &le; (<em>N</em> + 2)<sup>2</sup>(5<em>N</em> + 1) and complementary edge density &ge; 4/9 &minus; <em>O</em>(<em>N</em><sup>&minus;1</sup>) for every vertex count <em>N</em>.</p><p>Shortly before the completion of this work, an independent unrefereed preprint by Bettens (2026) appeared on Zenodo announcing an asymptotic bound of 4/9 &minus; <em>o</em>(1) via flag-algebra SDP certificates and Lean 4 formalization. This work is entirely independent of that preprint, makes no use of flag algebras or SDP certificates, and establishes the stronger exact finite bound for every <em>n</em> &isin; &Nopf; through a purely combinatorial structural proof (<code>CoordCore</code> + <code>Clone</code> + <code>Ferrers</code>), verified in Lean 4.36.0 (Mathlib <code>fc4f59e5</code>, <code>--trust=0</code>) and <code>leck 0.3.7</code> using only the three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>",
+  "creators": [
+    {
+      "name": "Huang, Haozun",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Turán (3,4)-problem",
+    "Fon-Der-Flaass conjecture",
+    "extremal hypergraph theory",
+    "oriented graphs",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.1007/BF01158925",
+      "relation": "cites"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1134/S0081543811060150",
+      "relation": "cites"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://arxiv.org/abs/2507.17666",
+      "relation": "cites"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24508905",
+      "relation": "cites"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/7016e4f6e87b24c65607ad431047f56bdaade7a1",
+      "relation": "isDerivedFrom"
+    }
+  ],
+  "notes": "Verified in Lean 4.36.0 (pinned Mathlib fc4f59e5) via GitHub Actions (lean --trust=0 Audit.lean) and independent kernel replay (leck 0.3.7), depending only on propext, Classical.choice, and Quot.sound. AI assistance disclosure: gpt-6.3-astra (via Codex) assisted with proof discovery and Lean 4 formalization; no AI system is listed as a co-author."
+}
