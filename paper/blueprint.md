@@ -7,9 +7,11 @@ This blueprint maps all **75 Lean 4 source modules** (7,187 lines; zero external
 ## 1. High-Level Proof Architecture
 
 The proof establishes that for every integer $n \ge 0$ and every $\vec{C}_4$-free oriented graph $\Gamma$ on $3n$ vertices,
-$$
-2|\mathrm{FDF}(\Gamma)| \le n^2(5n-3).
-$$
+
+```math
+2\,\lvert\mathrm{FDF}(\Gamma)\rvert \le n^2(5n-3).
+```
+
 Equivalently, setting $H(\Gamma) = \sum_v d_v^2 - 2nM - 4T - 2n^3$ (formalized as $\mathrm{h3} = 3H$) and $D(\Gamma) = \sum_v (n - o_v)(n - o_v - 1)$, the global counting identity (`GlobalCount`, `GlobalFrozen`) rewrites the conjecture as $H(\Gamma) \le D(\Gamma)$.
 
 ```mermaid
@@ -250,7 +252,7 @@ All modules below live under `lean/Conjectures/TuranHypergraphs/TargetFonDerFlaa
 | `LargeScalar` | 101 | `Basic` | `large_scalar` |
 | `SmallCheck` | 28 | `Basic` | `smallBase`, `smallD`, `smallDA`, `smallDB`, `smallDen`, `smallS`, `smallT`, `smallPoly`, `smallHCap`, `smallHPoly`, `smallQMin`, `smallLo`, `smallElo` |
 | `SmallConvex` | 76 | `SmallCheck` | `smallF0`, `smallF1`, `smallF2`, `smallPiece`, `smallCellFast`, `smallRFast`, `smallPieceSound` |
-| `SmallNumA`–`SmallNumK` | 127 | `SmallConvex` | `smallNumA` ($2 \le r \le 22$), `smallNumB` ($23$–$26$), `smallNumC` ($27$–$29$), `smallNumD` ($30$–$31$), `smallNumE` ($32$–$33$), `smallNumF`–`smallNumK` ($r=34,\dots,39$), verified by `decide +kernel` (9,583 $(r,\alpha,e)$ triples scanned; 9,517 active interval-endpoint cells) |
+| `SmallNumA`–`SmallNumK` | 127 | `SmallConvex` | `smallNumA` ($2 \le r \le 22$), `smallNumB` ($23 \le r \le 26$), `smallNumC` ($27 \le r \le 29$), `smallNumD` ($30 \le r \le 31$), `smallNumE` ($32 \le r \le 33$), `smallNumF`–`smallNumK` ($r = 34, \dots, 39$), verified by `decide +kernel` (9,583 $(r,\alpha,e)$ triples scanned; 9,517 active interval-endpoint cells) |
 | `SmallFinite` | 39 | `SmallNumA`–`SmallNumK` | `smallRFastChecked` |
 | `SmallScalarCore` | 218 | `SmallConvex` | `smallScalarCore` |
 | `SmallScalar` | 24 | `SmallScalarCore`, `SmallFinite` | `smallScalar` |
@@ -267,9 +269,9 @@ All modules below live under `lean/Conjectures/TuranHypergraphs/TargetFonDerFlaa
 
 | Paper Section | Mathematical Statement | Lean Module(s) & Declaration(s) |
 |---|---|---|
-| §1 | Main Theorem: $2|\mathrm{FDF}(\Gamma)| \le n^2(5n-3)$ on $3n$ vertices | `TargetFonDerFlaassConjecture` |
-| §1 | Corollary: Arbitrary $N$ bound & density $\ge \frac{4}{9}(1-o(1))$ | `Corollaries.lean` (standalone packaging extension) |
-| §2 | Global ordered-triple identity $2|\mathrm{FDF}| - n^2(5n-3) = H - D$ | `GlobalLocal.globalLocal_eq`, `GlobalAlgebra.globalSum3_eq`, `GlobalCount.globalCount_eq`, `GlobalFrozen.frozen_from_ineq` |
+| §1 | Main Theorem: $2\lvert\mathrm{FDF}(\Gamma)\rvert \le n^2(5n-3)$ on $3n$ vertices | `TargetFonDerFlaassConjecture` |
+| §1 | Corollary: Arbitrary $N$ bound and density $\ge \frac{4}{9}(1-o(1))$ | `Corollaries.lean` (standalone packaging extension) |
+| §2 | Global ordered-triple identity $2\lvert\mathrm{FDF}\rvert - n^2(5n-3) = H - D$ | `GlobalLocal.globalLocal_eq`, `GlobalAlgebra.globalSum3_eq`, `GlobalCount.globalCount_eq`, `GlobalFrozen.frozen_from_ineq` |
 | §3 | Maximizing core $(A,B)$, degree caps $D_A, D_B$, and $e \le D_i(r-D_i)$ | `CoordMax.coord_opt`, `CoordMax.coord_bounds`, `CoordDelete.coord_delta`, `CoreBestCaps.coreBestCaps` |
 | §3 | General degree–triangle bound $\Phi(R) \le Kf + f^2/K$ & side split | `CorePhi.core_phi2_le`, `CoreSplit.coreJ_phi2_split`, `CoreZ.corePhi_total`, `CoreZ.corePhi_sides`, `CoreZ.coreZ_sides` |
 | §3 | Core repair parity identity and sharp lower bound on $H(G') - H(G)$ | `CoreParity.coreOdd6_eq`, `CoreRepair.coreOdd_core_change`, `CoreRepair.coreRepair_sharp` |
