@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-16T15:05:54.403952+00:00",
+  "utc": "2026-12-16T15:09:04.090810+00:00",
   "lean": "4.36.0",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
@@ -62,7 +62,7 @@
         "sha256": "76e055fcdf2ae4d52f73d5ed4d5402d827ec6ef205b23cbc5056775999f9f41d"
       },
       "Corollaries.lean": {
-        "sha256": "e36939a8ab6be5981c98683a2b7a3cf547baf3de26cdf38869f9e93ed04462a6"
+        "sha256": "7b87a4c04f7caab68f5b83dcee9eefaa645b1691630c6f3c793c22b355671ee7"
       },
       "lakefile.toml": {
         "sha256": "5b92cc824cffcd69f00e15852d07d2ebe49f17173d75789964c7705dfed7945e"

@@ -73,7 +73,7 @@ theorem target_fon_der_flaass_any_N (N : ℕ) (Γ : Fin N → Fin N → Prop)
   have hNle : N ≤ 3 * n := by dsimp [n]; omega
   let emb : Fin N ↪ Fin (3 * n) :=
     ⟨fun i => ⟨i.val, Nat.lt_of_lt_of_le i.isLt hNle⟩,
-     fun i j h => Fin.ext (congrArg Fin.val h)⟩
+     fun i j h => Fin.ext (congrArg (fun x : Fin (3 * n) => x.val) h)⟩
   let Γ' : Fin (3 * n) → Fin (3 * n) → Prop :=
     fun u v => ∃ hu : u.val < N, ∃ hv : v.val < N, Γ ⟨u.val, hu⟩ ⟨v.val, hv⟩
   have hloop' : ∀ u, ¬ Γ' u u := by
