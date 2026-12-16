@@ -1,0 +1,107 @@
+{
+  "scope": "Pre-formalization experiments, separate from the all-order Lean proof.",
+  "maxima": [
+    {
+      "N": 1,
+      "FDF": 0,
+      "doubled": 0
+    },
+    {
+      "N": 2,
+      "FDF": 0,
+      "doubled": 0
+    },
+    {
+      "N": 3,
+      "FDF": 1,
+      "doubled": 2
+    },
+    {
+      "N": 4,
+      "FDF": 3,
+      "doubled": 6
+    },
+    {
+      "N": 5,
+      "FDF": 7,
+      "doubled": 14
+    },
+    {
+      "N": 6,
+      "FDF": 14,
+      "doubled": 28
+    },
+    {
+      "N": 7,
+      "FDF": 23,
+      "doubled": 46
+    },
+    {
+      "N": 8,
+      "FDF": 36,
+      "doubled": 72
+    }
+  ],
+  "enumeration": {
+    "orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "clean_isomorphism_classes": [
+      1,
+      2,
+      7,
+      41,
+      559,
+      19305
+    ],
+    "method": "Canonical vertex extensions, checked against an independent full labeled enumeration; entire cardinality histograms agree."
+  },
+  "search": {
+    "orders": [
+      7,
+      8
+    ],
+    "seeds": [
+      7321,
+      104729,
+      1618033,
+      20260708
+    ],
+    "restarts_per_seed": 250,
+    "proposals_per_restart": 3000,
+    "total_proposals_per_order": 3000000,
+    "restarts_at_maximum": {
+      "7": 1000,
+      "8": 997
+    }
+  },
+  "milp": {
+    "solver": "HiGHS via SciPy 1.17.0",
+    "relaxation": "Binary triple systems with at most three triples in every four-set",
+    "reported_objectives": {
+      "7": 23,
+      "8": 36
+    },
+    "reported_upper_bounds": {
+      "7": 23,
+      "8": 36
+    },
+    "reported_relative_gaps": {
+      "7": 0,
+      "8": 0
+    },
+    "role": "Numerical evidence; not an input to or replacement for a Lean proof."
+  },
+  "logs": {
+    "enumeration.txt": "d351cf879aca1b2bf620b06470b349df858fca053cfa95732bca4b8d59e5285b",
+    "independent-enumeration.txt": "8e7ad191bb7accdfc66ff7fc35df2737b242bd332e1183839bd15599d6d318a7",
+    "search-7-8.txt": "9f5f94041ec61f7e47fe51cf74ab88a239deb9dfd8a9601bc56fec2b9fe779bd",
+    "milp-7-8.txt": "dfc19d28a5a0e0cd1e0aef501525f6c50257b59069092e2dc0ebe96c8f3f27e5"
+  },
+  "temporary_programs": "Exploratory Python programs are excluded from the repository and removed before the local delivery commit."
+}

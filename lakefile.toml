@@ -1,5 +1,5 @@
 name = "conjectures"
-defaultTargets = ["Results", "Corollaries"]
+defaultTargets = ["Results", "Corollaries", "FonDerFlaassV2"]
 allowNonModules = true
 
 [[require]]
@@ -27,3 +27,14 @@ allowNonModules = true
 name = "Corollaries"
 roots = ["Corollaries"]
 allowNonModules = true
+
+[[lean_lib]]
+name = "FonDerFlaassV2"
+srcDir = "lean"
+globs = ["FonDerFlaassV2.+"]
+allowNonModules = true
+moreLeanArgs = ["--tstack=131072"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false

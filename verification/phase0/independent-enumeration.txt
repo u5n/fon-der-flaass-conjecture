@@ -1,0 +1,12 @@
+n=1 labeled_raw=1 extensions=1 labeled_clean=1 clean_classes=1
+full labeled histogram verified 1 [1]
+n=2 labeled_raw=3 extensions=3 labeled_clean=3 clean_classes=2
+full labeled histogram verified 2 [3]
+n=3 labeled_raw=27 extensions=18 labeled_clean=27 clean_classes=7
+full labeled histogram verified 3 [16, 11]
+n=4 labeled_raw=729 extensions=189 labeled_clean=723 clean_classes=41
+full labeled histogram verified 4 [125, 168, 294, 136, 0]
+n=5 labeled_raw=59049 extensions=3321 labeled_clean=56799 clean_classes=559
+full labeled histogram verified 5 [1296, 2570, 6480, 9700, 12730, 15018, 7445, 1560, 0, 0, 0]
+n=6 labeled_raw=14348907 extensions=135837 labeled_clean=12853407 clean_classes=19305
+full labeled histogram verified 6 [16807, 43880, 136380, 270840, 558585, 902820, 1336050, 1799880, 2255640, 2260760, 1840000, 1079700, 301395, 48780, 1890, 0, 0, 0, 0, 0, 0]

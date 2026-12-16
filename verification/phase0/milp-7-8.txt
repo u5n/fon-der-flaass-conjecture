@@ -1,0 +1,2 @@
+7 1.17.0 (35, 35) 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 23.0 23.0 0.0 29
+8 1.17.0 (70, 56) 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) 36.0 36.0 0.0 1876

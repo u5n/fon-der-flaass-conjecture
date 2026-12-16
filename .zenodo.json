@@ -1,7 +1,7 @@
 {
-  "title": "An Exact Proof of the Fon-Der-Flaass Conjecture for Turán's (3,4)-Problem",
+  "title": "Exact Fon-Der-Flaass Bounds at Every Order: Attainment, Stability, and Extremal Structure",
   "upload_type": "software",
-  "description": "<p>Standalone, byte-for-byte reproducible Lean 4 formalization (75 frozen modules, 7,187 lines) and companion 27-page <code>amsart</code> mathematical manuscript proving the 1988 Fon-Der-Flaass conjecture for Turán's (3,4)-problem in exact finite form for every integer <em>n</em> &ge; 0: for every C&#x20d7;<sub>4</sub>-free oriented graph &Gamma; on 3<em>n</em> vertices, 2|FDF(&Gamma;)| &le; <em>n</em><sup>2</sup>(5<em>n</em> &minus; 3), equivalently the complementary Turán (3,4)-graph has at least 2<em>n</em><sup>3</sup> &minus; 3<em>n</em><sup>2</sup> + <em>n</em> edges, with equality on the balanced blow-up of C&#x20d7;<sub>3</sub>. Padding with <em>r</em> &isin; {0, 1, 2} isolated vertices immediately yields 54|FDF(&Gamma;)| &le; (<em>N</em> + 2)<sup>2</sup>(5<em>N</em> + 1) and complementary edge density &ge; 4/9 &minus; <em>O</em>(<em>N</em><sup>&minus;1</sup>) for every vertex count <em>N</em>.</p><p>Shortly before the completion of this work, an independent unrefereed preprint by Bettens (2026) appeared on Zenodo announcing an asymptotic bound of 4/9 &minus; <em>o</em>(1) via flag-algebra SDP certificates and Lean 4 formalization. This work is entirely independent of that preprint, makes no use of flag algebras or SDP certificates, and establishes the stronger exact finite bound for every <em>n</em> &isin; &Nopf; through a purely combinatorial structural proof (<code>CoordCore</code> + <code>Clone</code> + <code>Ferrers</code>), verified in Lean 4.36.0 (Mathlib <code>fc4f59e5</code>, <code>--trust=0</code>) and <code>leck 0.3.7</code> using only the three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>",
+  "description": "<p>Standalone, byte-for-byte reproducible Lean 4 formalization (129 modules: 75 frozen v1.0.0 modules plus 54 new all-order modules) and companion 40-page <code>amsart</code> mathematical manuscript proving the 1988 Fon-Der-Flaass conjecture for Turán's (3,4)-problem in exact finite form for every integer <em>N</em> &ge; 0. For <em>N</em> = 3<em>n</em>, 3<em>n</em>+1, 3<em>n</em>+2, respectively, the exact maximum of 2|FDF(&Gamma;)| is <em>n</em><sup>2</sup>(5<em>n</em> &minus; 3), <em>n</em>(5<em>n</em><sup>2</sup> + 2<em>n</em> &minus; 1), and <em>n</em>(<em>n</em> + 1)(5<em>n</em> + 2), and the exact minimum number of edges of the complementary Turán (3,4)-graph is <em>n</em>(<em>n</em> &minus; 1)(2<em>n</em> &minus; 1), <em>n</em><sup>2</sup>(2<em>n</em> &minus; 1), and <em>n</em><sup>2</sup>(2<em>n</em> + 1), attained at every order by balanced cyclic tripartite orientations and yielding complementary density &ge; 4/9 &minus; 2/(3(<em>N</em> &minus; 2)) for all <em>N</em> &ge; 3.</p><p>In addition to the uniform shifted-threshold all-order proof, version 2.0.0 establishes all-order nonuniqueness of extremal oriented graphs (<em>N</em> &ge; 4) and extremal 3-uniform hypergraphs (every <em>N</em> &ge; 9, including <em>N</em> = 10), an exact dense-regime defect identity, Ferrers nesting equivalence on complete multipartite and balanced tripartite shadows, quadratic local shadow stability and rigidity around balanced tripartitions, and a complete if-and-only-if classification of all complete multipartite extremizers for <em>N</em> &ge; 7. Verified in Lean 4.36.0 (pinned Mathlib <code>fc4f59e5</code>, <code>--trust=0</code>) using strictly the three standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), with zero flag algebras, SDP certificates, or <code>native_decide</code> axioms.</p>",
   "creators": [
     {
       "name": "Huang, Haozun",
@@ -17,6 +17,8 @@
     "Fon-Der-Flaass conjecture",
     "extremal hypergraph theory",
     "oriented graphs",
+    "Ferrers nesting",
+    "stability and rigidity",
     "Lean 4",
     "formal verification"
   ],
@@ -47,5 +49,5 @@
       "relation": "isDerivedFrom"
     }
   ],
-  "notes": "Verified in Lean 4.36.0 (pinned Mathlib fc4f59e5) via GitHub Actions (lean --trust=0 Audit.lean) and independent kernel replay (leck 0.3.7), depending only on propext, Classical.choice, and Quot.sound. AI assistance disclosure: gpt-6.3-astra (via Codex) assisted with proof discovery and Lean 4 formalization; no AI system is listed as a co-author."
+  "notes": "Verified in Lean 4.36.0 (pinned Mathlib fc4f59e5) via local build and GitHub Actions (lean --trust=0 Audit.lean), depending strictly on propext, Classical.choice, and Quot.sound (0 native_decide). Frozen 75-module 3n foundation also verified by independent kernel replay (leck 0.3.7). AI assistance disclosure: AI systems (gpt-6.3-astra via Codex and Antigravity/Gemini) assisted with exploration, Lean 4 formalization, and exposition; no AI system is listed as a co-author."
 }

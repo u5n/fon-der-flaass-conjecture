@@ -1,10 +1,30 @@
-# Proof Blueprint: Exact Proof of the Fon-Der-Flaass Conjecture
+# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.0.0`)
 
-This blueprint maps all **75 Lean 4 source modules** (7,187 lines; zero external `Conjectures.*` dependencies; 15 elementary Mathlib imports) from upstream commit [`7016e4f6e87b24c65607ad431047f56bdaade7a1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7016e4f6e87b24c65607ad431047f56bdaade7a1) (`Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture`) to the mathematical exposition in [`main.tex`](main.tex).
+This blueprint documents all **129 Lean 4 modules** under `lean/`:
+* **75 frozen v1.0.0 modules** (7,187 lines) under `lean/Conjectures/TuranHypergraphs/` settling orders divisible by three (preserved byte-for-byte from upstream commit [`7016e4f6e87b24c65607ad431047f56bdaade7a1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7016e4f6e87b24c65607ad431047f56bdaade7a1));
+* **54 new v2.0.0 modules** under `lean/FonDerFlaassV2/` proving the exact bound at every order $N \ge 0$, balanced cyclic attainment and blow-up optimality, quantitative density, all-order nonuniqueness ($N \ge 4$ orientations and every $N \ge 9$ $3$-graphs), Ferrers nesting equivalence, local quadratic shadow rigidity, dense equality structure, and complete multipartite classification for $N \ge 7$.
+
+See [`docs/modules.md`](../docs/modules.md) for the narrative guide to the 54 v2 modules.
+
+## 0. All-Order Extension (`lean/FonDerFlaassV2/`, 54 Modules)
+
+| Paper Section | Mathematical Statement | Lean Module(s) and Declaration(s) |
+|---|---|---|
+| §1 | Exact all-order bound $2\lvert\mathrm{FDF}(\Gamma)\rvert \le B_N$ and $\lvert\mathcal{H}(\Gamma)\rvert \ge \binom{N}{3} - B_N/2$ | `Main.fdf_exact_all_N`, `Main.turan34_exact_all_N`, `AllOrders`, `Cover` |
+| §1 | Balanced cyclic attainment ($\forall N \ge 0$) and cyclic blow-up optimality | `Construction.fdf_exact_sharp_all_N`, `ConstructionOptimal.cyclic_upper_bound` |
+| §1 | Quantitative density $\ge \frac{4}{9} - \frac{2}{3(N-2)}$ and threshold $2 + \lceil 2/(3\varepsilon) \rceil$ | `Asymptotic`, `Main.turan34_asymptotic_all_N` |
+| §9 | Shifted global identity ($N = 3t + 2s$, $s \in \lbrace 1, 2 \rbrace$) and exact core repair | `ShiftedCore`, `ShiftedRepair`, `CorePieces` |
+| §10 | Shifted exterior flow, distance compression, and strict equality condition | `ShiftedOrdinary`, `ShiftedDistance`, `ShiftedSame`, `ShiftedPair`, `ShiftedPay`, `ShiftedShort*`, `ShiftedTiny` |
+| §11 | First rational boundary crossing and uniform zero-score elimination ($s = 2$) | `ShiftedNoCore`, `NoCoreBoundary`, `FlatBoundary`, `ShiftedMotion`, `MinBoundary`, `Moving*`, `Copy*`, `ShiftedZero`, `ZeroRepair`, `ZeroComplete`, `ShiftedTerminal` |
+| §12 | Shifted positive cores: large range ($r \ge 41$) and kernel-checked range ($2 \le r \le 40$) | `ShiftedHasCore`, `ShiftedBest`, `ShiftedPositive`, `ShiftedDeficit`, `ShiftedShortSide`, `ShiftedLarge`, `ShiftedScalar`, `ShiftedMiddle`, `ShiftedPhi`, `ShiftedDeletion`, `ShiftedCheck`, `ShiftedNumbers`, `ShiftedFinite` |
+| §13.1 | All-order nonuniqueness: oriented graphs ($N \ge 4$) and $3$-graphs (every $N \ge 9$) | `Nonuniqueness.fdf_arc_nonuniqueness_all_N`, `Nonuniqueness.fdf_triple_nonuniqueness_all_N` |
+| §13.2 | Exact dense defect identity and equality structure ($M \ge \lfloor N^2/3 \rfloor$) | `Dense.fdf_exact_difference`, `Equality.fdf_dense_equality_structure` |
+| §13.3 | Ferrers nesting equivalence and local quadratic shadow rigidity | `Nesting.clean_iff_nested`, `Nesting.balanced_structure_iff`, `Perturbation.perturbation`, `Perturbation.local_rigidity` |
+| §13.4 | Complete if-and-only-if classification of multipartite extremizers ($N \ge 7$) | `MultipartiteClassification.multipartite_rigidity`, `MultipartiteClassification.multipartite_equality_iff` |
 
 ---
 
-## 1. High-Level Proof Architecture
+## 1. Frozen v1.0.0 Proof Architecture (75 Modules, $N = 3n$)
 
 The proof establishes that for every integer $n \ge 0$ and every $\vec{C}_4$-free oriented graph $\Gamma$ on $3n$ vertices,
 

@@ -1,85 +1,197 @@
 {
-  "utc": "2026-12-16T15:46:17.827836+00:00",
-  "lean": "4.36.0",
+  "version": "2.0.0",
+  "utc": "2026-12-16T18:16:00.600235+00:00",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
-  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-  "modules": 75,
-  "total_lines": 7187,
-  "total_bytes": 302255,
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "modules": 129,
+  "frozen_modules": 75,
+  "v2_modules": 54,
+  "total_lean_files": 132,
+  "total_lines": 16436,
+  "total_bytes": 717478,
   "external_conjecture_imports": 0,
-  "mathlib_imports": [
-    "Mathlib.Algebra.BigOperators.Fin",
-    "Mathlib.Algebra.BigOperators.Ring.Finset",
-    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
-    "Mathlib.Data.Finset.Powerset",
-    "Mathlib.Data.Finset.Prod",
-    "Mathlib.Data.Fintype.Card",
-    "Mathlib.Data.Int.Interval",
-    "Mathlib.Data.List.NodupEquivFin",
-    "Mathlib.Data.List.Sort",
-    "Mathlib.Order.Interval.Finset.Nat",
-    "Mathlib.Tactic.IntervalCases",
-    "Mathlib.Tactic.Linarith",
-    "Mathlib.Tactic.NormNum",
-    "Mathlib.Tactic.Ring",
-    "Mathlib.Tactic.Zify"
-  ],
   "forbidden_tokens": {
     "sorry": 0,
     "admit": 0,
     "axiom": 0,
-    "native_decide": 0,
+    "opaque": 0,
     "unsafe": 0,
-    "partial": 0
+    "partial": 0,
+    "native_decide": 0,
+    "bv_decide": 0,
+    "ofReduceBool": 0,
+    "implemented_by": 0
   },
-  "upstream_verification": {
-    "repo": "CGandGameEngineLearner/goldbach-proofs",
-    "merge_commit": "7016e4f6e87b24c65607ad431047f56bdaade7a1",
-    "proof_commit": "03b5065f0f34d84d8b969410a6500db1286b9d9d",
-    "pr": 11745,
-    "actions_run": "1797418017966127",
-    "ci_job": "job_ce4344678d032ee8e96ba7f7",
-    "submission_id": "32dce9bb705c21c0b8ceb41bf352b99df113136a",
-    "merged_utc": "2026-12-16T10:48:19Z",
-    "merged_beijing": "2026-12-16T18:48:19+08:00",
-    "kernel_verifier": "leck 0.3.7",
-    "outcome": "verified",
-    "matches_goal": true,
-    "replayed_modules": 75,
-    "elapsed_s": 46.587,
-    "canonical_source_sha256": "a3a99d72fd16fb7d04385fd6dcda2fb1144ffe90dc7feb1b101367f340d54767",
-    "statement_sha256": "989a7db32e375537884d4aa015d6b4ecc69e4ab21e015690a76dc25b3493a51d",
-    "byte_for_byte_match_all_75_files": true
-  },
-  "local_packaging_checks": {
-    "elan_installed_locally": false,
-    "note": "Local elan/Lean is not installed on this Windows packaging host. All 75 frozen Lean modules, lean-toolchain, and lake-manifest.json were verified byte-for-byte against upstream commit 7016e4f6e87b24c65607ad431047f56bdaade7a1. Standalone lake build and lake env lean --trust=0 Audit.lean verification is automated in .github/workflows/verify.yml.",
-    "files": {
-      "Results.lean": {
-        "sha256": "5669c0471527e9c86ac1c1dff30b5692bf50179b2c6265faeec8a111b407ed0c"
-      },
-      "Audit.lean": {
-        "sha256": "76e055fcdf2ae4d52f73d5ed4d5402d827ec6ef205b23cbc5056775999f9f41d"
-      },
-      "Corollaries.lean": {
-        "sha256": "7b87a4c04f7caab68f5b83dcee9eefaa645b1691630c6f3c793c22b355671ee7"
-      },
-      "lakefile.toml": {
-        "sha256": "5b92cc824cffcd69f00e15852d07d2ebe49f17173d75789964c7705dfed7945e"
-      },
-      "lake-manifest.json": {
-        "sha256": "417bd1396920d57f7b887c0716a110ab4cab2e66302f5f5537136009168628d0"
-      },
-      "lean-toolchain": {
-        "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
-      },
-      "paper/fon-der-flaass-conjecture.pdf": {
-        "sha256": "d88095cf7efba25cbf5a47f60e19651a114c183feb575fbc67e65437be045591"
-      }
+  "historical_v1": {
+    "tag": "v1.0.0",
+    "commit": "689b7acef43a8f0c70736664a923ab9720a9a1ac",
+    "zenodo_version_doi": "10.5281/zenodo.25297851",
+    "zenodo_concept_doi": "10.5281/zenodo.25297850",
+    "manifest": "provenance/v1.0.0/SHA256SUMS",
+    "verification_record": "provenance/v1.0.0/verification.json",
+    "upstream_verification": {
+      "repo": "CGandGameEngineLearner/goldbach-proofs",
+      "merge_commit": "7016e4f6e87b24c65607ad431047f56bdaade7a1",
+      "proof_commit": "03b5065f0f34d84d8b969410a6500db1286b9d9d",
+      "pr": 11745,
+      "actions_run": "1797418017966127",
+      "ci_job": "job_ce4344678d032ee8e96ba7f7",
+      "submission_id": "32dce9bb705c21c0b8ceb41bf352b99df113136a",
+      "merged_utc": "2026-12-16T10:48:19Z",
+      "merged_beijing": "2026-12-16T18:48:19+08:00",
+      "kernel_verifier": "leck 0.3.7",
+      "outcome": "verified",
+      "matches_goal": true,
+      "replayed_modules": 75,
+      "elapsed_s": 46.587,
+      "canonical_source_sha256": "a3a99d72fd16fb7d04385fd6dcda2fb1144ffe90dc7feb1b101367f340d54767",
+      "statement_sha256": "989a7db32e375537884d4aa015d6b4ecc69e4ab21e015690a76dc25b3493a51d",
+      "byte_for_byte_match_all_75_files": true
     }
+  },
+  "local_verification": {
+    "lean_sources_sha256": "d03189609e624038c6350fce74917b6192f6cc819a261a57e2a876cfb9ecf1ab",
+    "source_hashes": {
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lake-manifest.json": "417bd1396920d57f7b887c0716a110ab4cab2e66302f5f5537136009168628d0",
+      "lakefile.toml": "db991c5baf7c17cbf9aa5f52d7221fabbb8f48a5cc89ad709f87a438e579b81f",
+      "Results.lean": "942ce13fc796502227b4b466ef1f7a023fc65b069fd6f0559771d33970137258",
+      "Audit.lean": "5cda69e3fe9827b731a566595db2ecf3a8a0f63eedb429a5dcd00fe21721d45c",
+      "Corollaries.lean": "7b87a4c04f7caab68f5b83dcee9eefaa645b1691630c6f3c793c22b355671ee7"
+    },
+    "commands": [
+      {
+        "command": "lake build",
+        "exit_code": 0,
+        "log": "verification/lake-build.txt",
+        "log_sha256": "bc508ff50e9bbbe50166b1b891c95d8a02200b50376978c3485abb138eb5ca19"
+      },
+      {
+        "command": "lake env lean --trust=0 Audit.lean",
+        "exit_code": 0,
+        "log": "verification/audit-trust0.txt",
+        "log_sha256": "10f128ef824d030ec5bdcaaaee79df7aef1a5a4f37bb874bc76ce7fddde74f7f"
+      },
+      {
+        "command": "lake env lean --trust=0 --stdin (Corollaries)",
+        "exit_code": 0,
+        "log": "verification/corollaries-trust0.txt",
+        "log_sha256": "bc3320a9029359a7b0554f557849a50f8ed91c03deff72f6d58a9824b16b0bc6"
+      }
+    ]
   },
   "axioms": {
     "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_target_fon_der_flaass_conjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_fdf_exact_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.fdf_exact_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.fdf_exact_all_N_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.fdf_exact_sharp_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.cyclic_upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.turan34_exact_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.turan34_exact_sharp_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.turan34_asymptotic_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.fdf_arc_nonuniqueness_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.fdf_triple_nonuniqueness_all_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.fdf_dense_equality_structure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.clean_iff_nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.balanced_structure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.fdf_exact_near_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.local_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.multipartite_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.multipartite_equality_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassCorollaries.target_fon_der_flaass_any_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassCorollaries.target_fon_der_flaass_poly_any_N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassCorollaries.target_fon_der_flaass_complement_density": [
       "propext",
       "Classical.choice",
       "Quot.sound"

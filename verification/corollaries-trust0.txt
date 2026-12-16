@@ -1,0 +1,5 @@
+'FonDerFlaassCorollaries.target_fon_der_flaass_any_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassCorollaries.target_fon_der_flaass_poly_any_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassCorollaries.target_fon_der_flaass_complement_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

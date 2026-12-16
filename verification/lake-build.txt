@@ -1,0 +1,500 @@
+⚠ [2079/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterExpand
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:88:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:88:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:126:60: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:126:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:204:24: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sum_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:204:38: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:204:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2083/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterCompress
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterCompress.lean:132:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterCompress.lean:146:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2087/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterPay
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterPay.lean:114:32: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [2089/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterWeights
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:37:41: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:126:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:106:18: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:76:37: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:77:40: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:90:53: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:76:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:77:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:90:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2091/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterFlow
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterFlow.lean:100:36: This simp argument is unused:
+  hPn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, p, q, N, outerLamb, outerExtra, outerSameBill, outerCrossFree, outerBias, bit, hSu, hSv, hPn', hPy,
+    hE]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterFlow.lean:103:30: This simp argument is unused:
+  hPn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, p, q, N, outerLamb, outerExtra, outerSameBill, outerCrossFree, outerBias, bit, hSu, hPn', hPy, hE]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterFlow.lean:106:24: This simp argument is unused:
+  hPn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, p, q, N, outerLamb, outerExtra, outerSameBill, outerCrossFree, outerBias, bit, hPn', hPy, hE]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterFlow.lean:116:39: This simp argument is unused:
+  hp'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, p, q, N, outerLamb, outerExtra, outerSameBill, outerCrossFree, outerBias, bit, hSu, hSv, hp, hE]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterFlow.lean:126:39: This simp argument is unused:
+  hp'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, p, q, N, outerLamb, outerExtra, outerSameBill, outerCrossFree, outerBias, bit, hSu, hSv, hp, hE]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2093/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterGuard
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:102:10: `push Not` made no progress at `h✝`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:141:29: `push Not` made no progress at `h✝`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:227:21: This simp argument is unused:
+  ← Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum] at hCompSum
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:181:54: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:181:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2141/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneScalar
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CloneScalar.lean:24:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CloneScalar.lean:33:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2145/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.ClonePhi
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/ClonePhi.lean:50:56: This simp argument is unused:
+  ← sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sum_add_distrib, sum_sub_distrib, ← mul_sum]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2149/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Clone
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/Clone.lean:164:28: This simp argument is unused:
+  hxa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [clonePatch, hx, hxb, mem_erase, ha, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/Clone.lean:266:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/Clone.lean:266:27: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2155/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBasic
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBasic.lean:28:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBasic.lean:30:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2157/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersSlots
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersSlots.lean:28:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersSlots.lean:147:44: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersSlots.lean:147:55: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2163/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBudget
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBudget.lean:10:39: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBudget.lean:10:50: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBudget.lean:13:55: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBudget.lean:14:5: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2169/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersAssemble
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersAssemble.lean:84:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersAssemble.lean:86:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2223/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalBubble
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalBubble.lean:80:38: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tail, Fin.val_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2225/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalTransport
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalTransport.lean:59:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2227/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalSort
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalSort.lean:14:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalSort.lean:15:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2231/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalLocal
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalLocal.lean:48:69: This simp argument is unused:
+  Ne.symm huv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [globalGoodOrd, adj, bit, ho.1, huv, hu, ho.2 _ _ hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalLocal.lean:50:62: This simp argument is unused:
+  Ne.symm huv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [globalGoodOrd, adj, bit, ho.1, huv, hu, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2233/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalAlgebra
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalAlgebra.lean:49:13: This simp argument is unused:
+  ← mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bit, ite_mul, one_mul, zero_mul, eq_comm (a := u)]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2235/2265] Replayed Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalCount
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalCount.lean:95:48: This simp argument is unused:
+  or_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [or_comm, or_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalCount.lean:110:75: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [globalSum3, globalOrd, bit, card_eq_sum_ones, Nat.cast_sum, sum_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2365/2462] Built FonDerFlaassV2.ShiftedDefs (8.3s)
+✔ [2367/2462] Built FonDerFlaassV2.ShiftedCheck (8.1s)
+✔ [2369/2462] Built FonDerFlaassV2.MinBoundary (8.4s)
+✔ [2371/2462] Built FonDerFlaassV2.Dense (8.3s)
+✔ [2373/2462] Built FonDerFlaassV2.Complement (8.7s)
+✔ [2375/2462] Built FonDerFlaassV2.ShiftedPay (8.0s)
+✔ [2377/2462] Built FonDerFlaassV2.ShiftedSame (8.0s)
+✔ [2379/2462] Built FonDerFlaassV2.ShiftedCore (9.4s)
+✔ [2381/2462] Built FonDerFlaassV2.ShiftedScalar (9.2s)
+✔ [2383/2462] Built FonDerFlaassV2.Equality (7.5s)
+✔ [2385/2462] Built FonDerFlaassV2.MovingScore (8.2s)
+✔ [2387/2462] Built FonDerFlaassV2.FlatBoundary (8.3s)
+✔ [2389/2462] Built FonDerFlaassV2.Asymptotic (8.7s)
+✔ [2391/2462] Built FonDerFlaassV2.ShiftedRepair (8.4s)
+✔ [2393/2462] Built FonDerFlaassV2.ShiftedPair (8.8s)
+✔ [2395/2462] Built FonDerFlaassV2.ShiftedMotion (8.5s)
+✔ [2397/2462] Built FonDerFlaassV2.MovingRound (5.5s)
+✔ [2399/2462] Built FonDerFlaassV2.ShiftedDistance (6.2s)
+✔ [2401/2462] Built FonDerFlaassV2.ShiftedBest (6.6s)
+✔ [2403/2462] Built FonDerFlaassV2.MovingBoundary (6.0s)
+✔ [2405/2462] Built FonDerFlaassV2.ShiftedZero (6.5s)
+✔ [2407/2462] Built FonDerFlaassV2.ShiftedOrdinary (7.4s)
+✔ [2409/2462] Built FonDerFlaassV2.ShiftedTiny (7.5s)
+✔ [2411/2462] Built FonDerFlaassV2.ShiftedShortPair (7.5s)
+✔ [2413/2462] Built FonDerFlaassV2.CopySize (6.1s)
+✔ [2415/2462] Built FonDerFlaassV2.CorePieces (5.8s)
+✔ [2417/2462] Built FonDerFlaassV2.ZeroRepair (6.5s)
+✔ [2419/2462] Built FonDerFlaassV2.ShiftedPositive (6.5s)
+⚠ [2421/2462] Built FonDerFlaassV2.Cover (29s)
+warning: lean/FonDerFlaassV2/Cover.lean:29:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/FonDerFlaassV2/Cover.lean:30:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/FonDerFlaassV2/Cover.lean:31:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/FonDerFlaassV2/Cover.lean:32:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/FonDerFlaassV2/Cover.lean:77:33: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:77:43: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:78:33: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:78:43: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:79:33: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:79:43: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:80:33: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:80:43: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/FonDerFlaassV2/Cover.lean:77:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/FonDerFlaassV2/Cover.lean:77:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/FonDerFlaassV2/Cover.lean:78:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/FonDerFlaassV2/Cover.lean:78:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/FonDerFlaassV2/Cover.lean:79:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/FonDerFlaassV2/Cover.lean:79:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/FonDerFlaassV2/Cover.lean:80:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/FonDerFlaassV2/Cover.lean:80:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2423/2462] Built FonDerFlaassV2.ShiftedShortFlow (7.4s)
+✔ [2425/2462] Built FonDerFlaassV2.CopyBoundary (6.0s)
+✔ [2427/2462] Built FonDerFlaassV2.AllOrders (5.8s)
+✔ [2429/2462] Built FonDerFlaassV2.ShiftedDeficit (6.0s)
+✔ [2431/2462] Built FonDerFlaassV2.NoCoreBoundary (5.7s)
+✔ [2433/2462] Built FonDerFlaassV2.ShiftedShort (8.3s)
+✔ [2435/2462] Built FonDerFlaassV2.ZeroComplete (7.2s)
+✔ [2437/2462] Built FonDerFlaassV2.ShiftedShortSide (7.2s)
+✔ [2439/2462] Built FonDerFlaassV2.ShiftedLarge (7.2s)
+✔ [2441/2462] Built FonDerFlaassV2.ShiftedTerminal (7.3s)
+⚠ [2443/2462] Built FonDerFlaassV2.ShiftedNoCore (6.3s)
+warning: lean/FonDerFlaassV2/ShiftedNoCore.lean:77:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [2445/2462] Built FonDerFlaassV2.ShiftedPhi (136s)
+✔ [2447/2462] Built FonDerFlaassV2.ShiftedNumbers (136s)
+✔ [2449/2462] Built FonDerFlaassV2.ShiftedDeletion (6.4s)
+✔ [2451/2462] Built FonDerFlaassV2.ShiftedFinite (6.5s)
+✔ [2453/2462] Built FonDerFlaassV2.ShiftedMiddle (5.6s)
+✔ [2455/2462] Built FonDerFlaassV2.ShiftedHasCore (5.8s)
+✔ [2457/2462] Built FonDerFlaassV2.Main (4.9s)
+ℹ [2460/2462] Built Results (5.2s)
+info: Results.lean:14:0: Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture (n : ℕ) (Γ : Fin (3 * n) → Fin (3 * n) → Prop) :
+  (∀ (u : Fin (3 * n)), ¬Γ u u) →
+    (∀ (u v : Fin (3 * n)), Γ u v → ¬Γ v u) →
+      (¬∃ a b c d,
+            a ≠ b ∧
+              a ≠ c ∧
+                a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ Γ a b ∧ Γ b c ∧ Γ c d ∧ Γ d a ∧ ¬Γ a c ∧ ¬Γ c a ∧ ¬Γ b d ∧ ¬Γ d b) →
+        have FDF :=
+          {e ∈ Finset.powersetCard 3 Finset.univ |
+            (∀ u ∈ e, ∃ v ∈ e, Γ u v ∨ Γ v u) ∧ ∀ u ∈ e, ∀ v ∈ e, ∀ w ∈ e, Γ u v → Γ u w → v = w};
+        2 * FDF.card ≤ n ^ 2 * (5 * n - 3)
+info: Results.lean:15:0: FonDerFlaassV2.fdf_exact_all_N (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
+  2 * (FonDerFlaassV2.FDF N G).card ≤ FonDerFlaassV2.fdfExactBound2 N
+info: Results.lean:16:0: FonDerFlaassV2.fdf_exact_all_N_card (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
+  (FonDerFlaassV2.FDF N G).card ≤ FonDerFlaassV2.fdfExactBound N
+info: Results.lean:17:0: FonDerFlaassV2.fdf_exact_sharp_all_N (N : ℕ) :
+  ∃ Γ, Fdf.oriented Γ ∧ Fdf.clean Γ ∧ 2 * (FonDerFlaassV2.FDF N Γ).card = FonDerFlaassV2.fdfExactBound2 N
+info: Results.lean:18:0: FonDerFlaassV2.cyclic_upper_bound {N a b c : ℕ} (e : Fin N ≃ Fin a ⊕ Fin b ⊕ Fin c) :
+  2 * (FonDerFlaassV2.FDF N (FonDerFlaassV2.cyclic e)).card ≤ FonDerFlaassV2.fdfExactBound2 N
+info: Results.lean:19:0: FonDerFlaassV2.turan34_exact_all_N (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
+  FonDerFlaassV2.turan34ExactLowerBound N ≤ (FonDerFlaassV2.complement N G).card
+info: Results.lean:20:0: FonDerFlaassV2.turan34_exact_sharp_all_N (N : ℕ) :
+  ∃ G, Fdf.oriented G ∧ Fdf.clean G ∧ (FonDerFlaassV2.complement N G).card = FonDerFlaassV2.turan34ExactLowerBound N
+info: Results.lean:21:0: FonDerFlaassV2.turan34_asymptotic_all_N (ε : ℝ) (hε : 0 < ε) (N : ℕ) (G : Fin N → Fin N → Prop)
+  (hN : FonDerFlaassV2.asymptoticThreshold ε ≤ N) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
+  4 / 9 - ε ≤ ↑(FonDerFlaassV2.complement N G).card / ↑(N.choose 3)
+info: Results.lean:22:0: FonDerFlaassV2.fdf_arc_nonuniqueness_all_N (N : ℕ) (hN : 4 ≤ N) :
+  ∃ G H,
+    Fdf.oriented G ∧
+      Fdf.clean G ∧
+        Fdf.oriented H ∧
+          Fdf.clean H ∧
+            2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ∧
+              2 * (FonDerFlaassV2.FDF N H).card = FonDerFlaassV2.fdfExactBound2 N ∧ ¬FonDerFlaassV2.ArcIsomorphic G H
+info: Results.lean:23:0: FonDerFlaassV2.fdf_triple_nonuniqueness_all_N (N : ℕ) (hN : 9 ≤ N) :
+  ∃ G H,
+    Fdf.oriented G ∧
+      Fdf.clean G ∧
+        Fdf.oriented H ∧
+          Fdf.clean H ∧
+            2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ∧
+              2 * (FonDerFlaassV2.FDF N H).card = FonDerFlaassV2.fdfExactBound2 N ∧
+                ¬FonDerFlaassV2.ArcIsomorphic G H ∧
+                  ¬FonDerFlaassV2.TripleIsomorphic (FonDerFlaassV2.FDF N G) (FonDerFlaassV2.FDF N H)
+info: Results.lean:24:0: FonDerFlaassV2.fdf_dense_equality_structure (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G)
+  (hdense : ↑(N ^ 2 / 3) ≤ Fdf.arcs G Finset.univ)
+  (heq : 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N) :
+  have n := ↑(N / 3);
+  Fdf.arcs G Finset.univ = ↑(N ^ 2 / 3) ∧
+    Fdf.deficit G Finset.univ (n + 1) = 0 ∧
+      Fdf.deficit (Fdf.adj G) Finset.univ (↑N - n) = 0 ∧
+        FonDerFlaassV2.singleEdgeTwice G Finset.univ = 0 ∧
+          (∀ (u : Fin N), Fdf.deg G Finset.univ u = n ∨ Fdf.deg G Finset.univ u = n + 1) ∧
+            (∀ (u : Fin N),
+                Fdf.deg (Fdf.adj G) Finset.univ u = ↑N - n - 1 ∨ Fdf.deg (Fdf.adj G) Finset.univ u = ↑N - n) ∧
+              (∀ (u v w : Fin N), Fdf.adj G u v → Fdf.adj G u w ∨ Fdf.adj G v w) ∧
+                (Equivalence fun u v => ¬Fdf.adj G u v) ∧
+                  ∀ (u : Fin N), ↑{v | ¬Fdf.adj G u v}.card = n ∨ ↑{v | ¬Fdf.adj G u v}.card = n + 1
+info: Results.lean:25:0: FonDerFlaassV2.clean_iff_nested {V I : Type} {G : V → V → Prop} {p : V → I} (ho : Fdf.oriented G)
+  (hp : ∀ (a b : V), Fdf.adj G a b ↔ p a ≠ p b) : Fdf.clean G ↔ FonDerFlaassV2.Nested G p
+info: Results.lean:26:0: FonDerFlaassV2.balanced_structure_iff {N : ℕ} {p : Fin N → Fin 3} {G : Fin N → Fin N → Prop} (ho : Fdf.oriented G)
+  (hp : FonDerFlaassV2.Balanced p) (ht : FonDerFlaassV2.Tripartite G p) :
+  Fdf.clean G ∧ 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ↔
+    FonDerFlaassV2.Nested G p ∧
+      ∀ (v : Fin N),
+        Fdf.deg G Finset.univ v = FonDerFlaassV2.high N ∨ Fdf.deg G Finset.univ v = FonDerFlaassV2.high N - 1
+info: Results.lean:27:0: FonDerFlaassV2.perturbation {N : ℕ} {G : Fin N → Fin N → Prop} {p : Fin N → Fin 3} (ho : Fdf.oriented G)
+  (hp : FonDerFlaassV2.Balanced p) :
+  3 *
+        (2 * ↑(FonDerFlaassV2.FDF N G).card + Fdf.deficit G Finset.univ (FonDerFlaassV2.high N) +
+          FonDerFlaassV2.center N * Fdf.arcs (FonDerFlaassV2.edits G p) Finset.univ) +
+      2 * Fdf.tri6 (FonDerFlaassV2.edits G p) Finset.univ ≤
+    3 * (↑(FonDerFlaassV2.fdfExactBound2 N) + Fdf.squares (FonDerFlaassV2.edits G p) Finset.univ)
+info: Results.lean:28:0: FonDerFlaassV2.local_rigidity {N : ℕ} {G : Fin N → Fin N → Prop} {p : Fin N → Fin 3} (ho : Fdf.oriented G)
+  (hp : FonDerFlaassV2.Balanced p)
+  (hd : ∀ (v : Fin N), Fdf.deg (FonDerFlaassV2.edits G p) Finset.univ v < FonDerFlaassV2.center N)
+  (he : 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N) : FonDerFlaassV2.Tripartite G p
+info: Results.lean:29:0: FonDerFlaassV2.multipartite_equality_iff {N : ℕ} (hN : 7 ≤ N) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G)
+  (hc : Fdf.clean G) :
+  Fdf.coordFlat G Finset.univ ∧ 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ↔
+    FonDerFlaassV2.extremalParts G
+Build completed successfully (2462 jobs).
