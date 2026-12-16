@@ -1,6 +1,7 @@
 # Fon-Der-Flaass Conjecture (Exact All-$n$ Proof) · 1988 年 Fon-Der-Flaass 猜想任意 $n$ 精确证明
 
 [![Verify Lean 4 Proof](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25297850.svg)](https://doi.org/10.5281/zenodo.25297850)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(27%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
 
@@ -102,6 +103,9 @@ lake env lean --trust=0 Audit.lean
 
 ## Citation · 引用
 
+* **Concept DOI (all versions):** [`10.5281/zenodo.25297850`](https://doi.org/10.5281/zenodo.25297850)
+* **Version `v1.0.0` DOI:** [`10.5281/zenodo.25297851`](https://doi.org/10.5281/zenodo.25297851)
+
 See [`CITATION.cff`](CITATION.cff) or use the following BibTeX entry:
 
 ```bibtex
@@ -110,7 +114,10 @@ See [`CITATION.cff`](CITATION.cff) or use the following BibTeX entry:
   title        = {An Exact Proof of the {F}on-{D}er-{F}laass Conjecture for {T}ur{\'a}n's $(3,4)$-Problem},
   year         = {2026},
   month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25297850},
+  url          = {https://doi.org/10.5281/zenodo.25297850},
   howpublished = {Standalone Lean 4 formalization and preprint, \url{https://github.com/u5n/fon-der-flaass-conjecture}},
-  note         = {Verified in Lean 4.36.0 (Mathlib fc4f59e5) and leck 0.3.7; upstream commit 7016e4f6e87b24c65607ad431047f56bdaade7a1}
+  note         = {Version v1.0.0 (DOI: 10.5281/zenodo.25297851). Verified in Lean 4.36.0 (Mathlib fc4f59e5) and leck 0.3.7; upstream commit 7016e4f6e87b24c65607ad431047f56bdaade7a1}
 }
 ```

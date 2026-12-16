@@ -10,6 +10,15 @@ authors:
     orcid: "https://orcid.org/0009-0001-3656-0400"
     alias: "u5n"
 date-released: "2026-12-16"
+version: "v1.0.0"
+doi: "10.5281/zenodo.25297850"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25297850"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25297851"
+    description: "Zenodo Version DOI for release v1.0.0"
 license: Apache-2.0
 repository-code: "https://github.com/u5n/fon-der-flaass-conjecture"
 keywords:
