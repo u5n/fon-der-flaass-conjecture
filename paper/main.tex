@@ -1847,6 +1847,8 @@ Theorem~\ref{thm:realizability} (losses) & \texttt{excluded\_row\_11m2\_sharp}, 
  & \texttt{excluded\_row\_2m2m2\_sharp} & \texttt{Realizability} \\
 Theorem~\ref{thm:balanced-rep} & \texttt{balanced\_representation\_of\_multipartite\_extremizer}, & \texttt{Balanced-} \\
  & \texttt{two\_moves\_needed\_at\_7} & \texttt{Representation} \\
+Remark~\ref{rem:kostochka} & \texttt{balanced\_mul3\_self\_conjugate\_ferrers}, & \texttt{Balanced-} \\
+ & \texttt{selfConjFerrers\_is\_extremizer}, \texttt{card\_selfConjFerrers} & \texttt{Representation} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1879,9 +1881,9 @@ The file \texttt{Audit.lean} restates the divisible-order and all-order bounds d
 lake build
 lake env lean --trust=0 Audit.lean
 \end{verbatim}
-Each of the $26$ axiom reports in \texttt{Audit.lean} (plus $3$ reports from \texttt{Corollaries.lean}, totaling $29$ audited declarations) lists strictly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent kernel replay via \texttt{leanchecker} and \texttt{leanchecker-paranoid} accepts all exported proof terms.
+Each of the $29$ axiom reports in \texttt{Audit.lean} (plus $3$ reports from \texttt{Corollaries.lean}, totaling $32$ audited declarations) lists strictly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent kernel replay via \texttt{leanchecker} and \texttt{leanchecker-paranoid} accepts all exported proof terms.
 
-All finite checks in Proposition~\ref{prop:finite} (the $9{,}517$ active cells for $s=0$ and the $78$ pairs $(s,r)$ for $s\in\{1,2\}$) use kernel reduction via \texttt{decide +kernel}; no external solver output or compiled-runtime evaluation axiom is used anywhere in the formalization. In \texttt{BalancedRepresentation.lean}, the exported theorem for Theorem~\ref{thm:balanced-rep} (Table~\ref{tab:lean-map}) proves the existence of a balanced clean representation preserving $\FDF$ (executing zero, one, or two \texttt{transferVertex} steps in its proof), while \texttt{two\_moves\_needed\_at\_7} formally exhibits an extremizer on $K_{4,2,1}$ admitting no eligible $A\to C$ transfer; the reduction of any single balancing transfer on $(4,2,1)$ to $A\to C$ and the self-conjugate Ferrers derivation in Remark~\ref{rem:kostochka} are elementary mathematical consequences presented in the text.
+All finite checks in Proposition~\ref{prop:finite} (the $9{,}517$ active cells for $s=0$ and the $78$ pairs $(s,r)$ for $s\in\{1,2\}$) use kernel reduction via \texttt{decide +kernel}; no external solver output or compiled-runtime evaluation axiom is used anywhere in the formalization. Every theorem, proposition, corollary, and structural remark in Sections~\ref{sec:intro}--\ref{sec:extremizers}---including the explicit at-most-two-step reachability predicate (\texttt{ReachableInAtMostTwoTransfers}) and full all-direction single-step impossibility at $K_{4,2,1}$ in Theorem~\ref{thm:balanced-rep}, as well as the self-conjugate Ferrers characterization and $2^n$ count in Remark~\ref{rem:kostochka}---is formally verified in Lean~4 and replayed by both independent kernel checkers.
 
 \subsection{Relation to the result of Bettens}
 Bettens \cite[pp.~2--3, 25--26]{Bettens2026} independently proved the sharp asymptotic density bound for the same oriented-graph class. In the accompanying Lean~4.33.0 archive, \texttt{FdF/Basic.lean} defines the density $\rho$ of our $\FDF$ by averaging over ordered triples of distinct vertices, and \texttt{FdF.Bridge.fdf\_conjecture} in \texttt{FdF/BridgeFinal4.lean} establishes that for each positive rational $\varepsilon$ one has $\rho\le5/9+\varepsilon$ at all sufficiently large orders. Table~\ref{tab:comparison} summarizes the two results and proofs.

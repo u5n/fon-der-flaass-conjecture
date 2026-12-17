@@ -1,14 +1,14 @@
 {
   "version": "2.1.0",
-  "utc": "2026-12-17T10:31:16+00:00",
+  "utc": "2026-12-17T19:17:57+00:00",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "modules": 131,
   "frozen_modules": 75,
   "v2_modules": 56,
   "total_lean_files": 134,
-  "total_lines": 18857,
-  "total_bytes": 848779,
+  "total_lines": 19730,
+  "total_bytes": 894073,
   "external_conjecture_imports": 0,
   "forbidden_tokens": {
     "sorry": 0,
@@ -49,37 +49,37 @@
     }
   },
   "local_verification": {
-    "lean_sources_sha256": "484c113af30420819e23815b7eb0756d21bb0ffa528064b41f192352ed8c3ed8",
+    "lean_sources_sha256": "d0cd97db7042965167073678eaad52e51502249224cf9cee1f42505b41df2331",
     "source_hashes": {
       "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
       "lake-manifest.json": "417bd1396920d57f7b887c0716a110ab4cab2e66302f5f5537136009168628d0",
       "lakefile.toml": "db991c5baf7c17cbf9aa5f52d7221fabbb8f48a5cc89ad709f87a438e579b81f",
-      "Results.lean": "7b84a8f286478eacf3d85214f823acd720803dca420671f461d8c739f6f83ef1",
-      "Audit.lean": "9c3f49c8c654970b52b3e77344e06416716bbe0821c37982e1b3be4cb2a0eba4",
+      "Results.lean": "bf0846b2bcbd2edbcbf31d58a955e3c915e5c2356ccbf7af241400990d552774",
+      "Audit.lean": "bd03690cd216be1b800089a87767c01ab16e726923daa06787fc625857112668",
       "Corollaries.lean": "7b87a4c04f7caab68f5b83dcee9eefaa645b1691630c6f3c793c22b355671ee7"
     },
     "commands": [
       {
         "command": "lake build",
         "exit_code": 0,
-        "started_utc": "2026-12-17T09:56:11+00:00",
-        "elapsed_seconds": 198.18,
+        "started_utc": "2026-12-17T19:04:41+00:00",
+        "elapsed_seconds": 264.22,
         "log": "verification/lake-build.txt",
-        "log_sha256": "3c4ea5ac469c9478215bb1fe708d4c709acc3eda64d9654e963f31a299d6ca40"
+        "log_sha256": "390dfd96cd781c528d79b137088f4583509695a71a60762f7c7bc833077eca35"
       },
       {
         "command": "lake env lean --trust=0 Audit.lean",
         "exit_code": 0,
-        "started_utc": "2026-12-17T09:59:30+00:00",
-        "elapsed_seconds": 6.72,
+        "started_utc": "2026-12-17T19:09:05+00:00",
+        "elapsed_seconds": 6.99,
         "log": "verification/audit-trust0.txt",
-        "log_sha256": "5b07f6f4a6045ca5541e4468be06564162d4cb5de2793dabedd61996178b2666"
+        "log_sha256": "73bf653d0005c5756283857801c43cca676ffd39bae4f1ab0c5b771b23155b99"
       },
       {
         "command": "lake env lean --trust=0 --stdin (Corollaries)",
         "exit_code": 0,
-        "started_utc": "2026-12-17T09:59:36+00:00",
-        "elapsed_seconds": 6.65,
+        "started_utc": "2026-12-17T19:09:12+00:00",
+        "elapsed_seconds": 6.57,
         "log": "verification/corollaries-trust0.txt",
         "log_sha256": "bc3320a9029359a7b0554f557849a50f8ed91c03deff72f6d58a9824b16b0bc6"
       }
@@ -96,31 +96,31 @@
     "guard_negative_cases_rejected": 16,
     "kernel_replay": {
       "record": "verification/kernel-replay.txt",
-      "record_sha256": "9e36bbbd78f3c3c5f3c1b50a5203fe8b719010f95b080d46603a3e83cd218376",
+      "record_sha256": "bdaa123cefa39957cf08c43951dfb6c51c0bc13492734d9eed5149ae63974031",
       "format": "3.1.0",
-      "export_bytes": 167741178,
-      "export_sha256": "80cd6737f065dc1d7b303b3c7d065450dff70a6f32415384db0df1000af4b05a",
+      "export_bytes": 173914275,
+      "export_sha256": "0fa149ed034ce5239d2b616ac1cbb10b083292a9ca676f51255d524b7cdfb9a5",
       "export_exit_code": 0,
-      "theorem_records": 10492,
-      "audited_declarations": 29,
+      "theorem_records": 10721,
+      "audited_declarations": 32,
       "additional_declarations": 11,
       "axioms": [
         "propext",
-        "Classical.choice",
-        "Quot.sound"
+        "Quot.sound",
+        "Classical.choice"
       ],
       "runs": [
         {
           "command": "leanchecker --from-export .lake/proof.ndjson",
-          "started_utc": "2026-12-17T10:01:10+00:00",
-          "elapsed_seconds": 190.21,
+          "started_utc": "2026-12-17T19:10:41+00:00",
+          "elapsed_seconds": 201.27,
           "exit_code": 0,
           "output": "Lean default kernel accepts the solution"
         },
         {
           "command": "leanchecker-paranoid --from-export .lake/proof.ndjson",
-          "started_utc": "2026-12-17T10:04:20+00:00",
-          "elapsed_seconds": 221.34,
+          "started_utc": "2026-12-17T19:14:02+00:00",
+          "elapsed_seconds": 233.81,
           "exit_code": 0,
           "output": "Lean default kernel accepts the solution"
         }
@@ -254,6 +254,21 @@
       "Quot.sound"
     ],
     "FonDerFlaassV2.two_moves_needed_at_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.balanced_mul3_self_conjugate_ferrers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.selfConjFerrers_is_extremizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FonDerFlaassV2.card_selfConjFerrers": [
       "propext",
       "Classical.choice",
       "Quot.sound"

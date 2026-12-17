@@ -22,7 +22,7 @@ See [`docs/modules.md`](../docs/modules.md) for the narrative guide to the 56 v2
 | §9.3 | Ferrers nesting equivalence and local quadratic shadow rigidity | `Nesting.clean_iff_nested`, `Nesting.balanced_structure_iff`, `Perturbation.perturbation`, `Perturbation.local_rigidity` |
 | §9.4 | Complete ten-row algebraic classification of multipartite extremizers ($N \ge 7$) | `MultipartiteClassification.multipartite_rigidity`, `MultipartiteClassification.multipartite_equality_iff` |
 | §9.4 | Sharp eight-row realizability and exact losses on $(1,1,-2)$ and $(2,-2,-2)$ | `MultipartiteRealizability.multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`, `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` |
-| §9.4 | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) | `BalancedRepresentation.transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` |
+| §9.4 | Labelled-triple-preserving balancing via `ReachableInAtMostTwoTransfers` ($\le 2$ steps; all-direction single-step sharpness at $K_{4,2,1}$, $N = 7$) and self-conjugate Ferrers characterization ($2^n$ diagrams on $K_{n,n,n}$) | `BalancedRepresentation.transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7`, `balanced_mul3_self_conjugate_ferrers`, `selfConjFerrers_is_extremizer`, `card_selfConjFerrers` |
 
 ---
 

@@ -32,9 +32,12 @@ This top-level module gathers the all-order v2 theorems:
   `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`,
   `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp`), and
   labelled-triple-preserving balanced representation in at most two transfer
-  moves with sharpness at `N = 7`
+  moves with full all-direction sharpness at `N = 7`
   (`balanced_representation_of_multipartite_extremizer`,
-  `two_moves_needed_at_7`).
+  `two_moves_needed_at_7`), and the self-conjugate Ferrers characterization and
+  `2^n` count for balanced `K_{n,n,n}` extremizers
+  (`balanced_mul3_self_conjugate_ferrers`, `selfConjFerrers_is_extremizer`,
+  `card_selfConjFerrers`).
 -/
 
 open Finset Fdf

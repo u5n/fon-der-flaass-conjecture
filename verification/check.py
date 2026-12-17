@@ -43,6 +43,9 @@ MAIN = (
     "FonDerFlaassV2.excluded_row_2m2m2_sharp",
     "FonDerFlaassV2.balanced_representation_of_multipartite_extremizer",
     "FonDerFlaassV2.two_moves_needed_at_7",
+    "FonDerFlaassV2.balanced_mul3_self_conjugate_ferrers",
+    "FonDerFlaassV2.selfConjFerrers_is_extremizer",
+    "FonDerFlaassV2.card_selfConjFerrers",
 )
 COROLLARIES = (
     "FonDerFlaassCorollaries.target_fon_der_flaass_any_N",

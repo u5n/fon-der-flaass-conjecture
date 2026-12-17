@@ -35,3 +35,6 @@ extremizers, and labelled-triple-preserving balanced representation for `N ≥ 7
 #check FonDerFlaassV2.transferVertex_FDF_eq
 #check FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
 #check FonDerFlaassV2.two_moves_needed_at_7
+#check FonDerFlaassV2.balanced_mul3_self_conjugate_ferrers
+#check FonDerFlaassV2.selfConjFerrers_is_extremizer
+#check FonDerFlaassV2.card_selfConjFerrers

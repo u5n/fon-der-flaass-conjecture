@@ -79,3 +79,6 @@ theorem audit_fdf_exact_all_N :
 #print axioms FonDerFlaassV2.excluded_row_2m2m2_sharp
 #print axioms FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
 #print axioms FonDerFlaassV2.two_moves_needed_at_7
+#print axioms FonDerFlaassV2.balanced_mul3_self_conjugate_ferrers
+#print axioms FonDerFlaassV2.selfConjFerrers_is_extremizer
+#print axioms FonDerFlaassV2.card_selfConjFerrers

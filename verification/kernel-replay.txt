@@ -2,11 +2,11 @@ Lean kernel replay for the all-order Fon-Der-Flaass proof
 
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Project Lean sources SHA-256  484c113af30420819e23815b7eb0756d21bb0ffa528064b41f192352ed8c3ed8
+Project Lean sources SHA-256  d0cd97db7042965167073678eaad52e51502249224cf9cee1f42505b41df2331
 
 Run these commands in the project root with the pinned dependencies.
 The export uses byte-preserving stdout redirection in a POSIX shell.
-The first 29 declarations match the two audit reports. The last 11
+The first 32 declarations match the two audit reports. The last 11
 also cover the four-set property, density, the construction, exact counts, and vertex transfers.
 
 lake build
@@ -38,6 +38,9 @@ lake env leanexport Audit Corollaries -- \
   FonDerFlaassV2.excluded_row_2m2m2_sharp \
   FonDerFlaassV2.balanced_representation_of_multipartite_extremizer \
   FonDerFlaassV2.two_moves_needed_at_7 \
+  FonDerFlaassV2.balanced_mul3_self_conjugate_ferrers \
+  FonDerFlaassV2.selfConjFerrers_is_extremizer \
+  FonDerFlaassV2.card_selfConjFerrers \
   FonDerFlaassCorollaries.target_fon_der_flaass_any_N \
   FonDerFlaassCorollaries.target_fon_der_flaass_poly_any_N \
   FonDerFlaassCorollaries.target_fon_der_flaass_complement_density \
@@ -53,17 +56,17 @@ lake env leanexport Audit Corollaries -- \
   FonDerFlaassV2.turan34ExactLowerBound_mul3_add2 \
   FonDerFlaassV2.transferVertex_FDF_eq > .lake/proof.ndjson
 
-Started 2026-12-17T10:00:55+00:00    Elapsed 9.2 s    Exit 0
+Started 2026-12-17T19:09:26+00:00    Elapsed 10.81 s    Exit 0
 Export format 3.1.0
-Export bytes  167741178
-Export SHA-256  80cd6737f065dc1d7b303b3c7d065450dff70a6f32415384db0df1000af4b05a
-All 40 targets appear among 10492 theorem records.
-The complete list of axiom records is propext, Classical.choice, Quot.sound.
+Export bytes  173914275
+Export SHA-256  0fa149ed034ce5239d2b616ac1cbb10b083292a9ca676f51255d524b7cdfb9a5
+All 43 targets appear among 10721 theorem records.
+The complete list of axiom records is propext, Quot.sound, Classical.choice.
 
 leanchecker --from-export .lake/proof.ndjson
-Started 2026-12-17T10:01:10+00:00    Elapsed 190.21 s    Exit 0
+Started 2026-12-17T19:10:41+00:00    Elapsed 201.27 s    Exit 0
 Lean default kernel accepts the solution
 
 leanchecker-paranoid --from-export .lake/proof.ndjson
-Started 2026-12-17T10:04:20+00:00    Elapsed 221.34 s    Exit 0
+Started 2026-12-17T19:14:02+00:00    Elapsed 233.81 s    Exit 0
 Lean default kernel accepts the solution

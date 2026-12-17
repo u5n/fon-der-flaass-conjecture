@@ -51,3 +51,6 @@ audit_fdf_exact_all_N : ∀ (N : ℕ) (Γ : Fin N → Fin N → Prop),
  Classical.choice,
  Quot.sound]
 'FonDerFlaassV2.two_moves_needed_at_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.balanced_mul3_self_conjugate_ferrers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.selfConjFerrers_is_extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.card_selfConjFerrers' depends on axioms: [propext, Classical.choice, Quot.sound]

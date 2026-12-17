@@ -7,13 +7,17 @@ For every clean oriented graph `G` of order `N ≥ 7` with a complete
 multipartite undirected shadow attaining `2 |FDF(G)| = fdfExactBound2 N`,
 `MultipartiteRealizability.multipartite_equality_realizable_iff` restricts the
 ordered part sizes to eight exact rows. This module proves that at most two
-single-vertex part transfers convert any such orientation into a clean
-orientation `H` on a *balanced* complete tripartite shadow on the same vertex
-set while preserving the *entire labelled triple set* `FDF N H = FDF N G`
-(`balanced_representation_of_multipartite_extremizer`).
+single-vertex part transfers (`ReachableInAtMostTwoTransfers`) convert any such
+orientation into a clean orientation `H` on a *balanced* complete tripartite
+shadow on the same vertex set while preserving the *entire labelled triple set*
+`FDF N H = FDF N G` (`balanced_representation_of_multipartite_extremizer`).
 
 We also construct the explicit `K_{4,2,1}` extremizer at `N = 7` proving that
-two transfer moves are strictly necessary (`two_moves_needed_at_7`).
+it is neither balanced nor balanced after any single `TransferStep` in any
+direction (`two_moves_needed_at_7`), and characterize all clean balanced
+`K_{n,n,n}` extremizers as the `2^n` self-conjugate Ferrers diagrams inside an
+`n × n` square (`balanced_mul3_self_conjugate_ferrers`,
+`selfConjFerrers_is_extremizer`, `card_selfConjFerrers`).
 -/
 
 open Finset Fdf
@@ -40,6 +44,17 @@ def transferVertex (G : Fin N → Fin N → Prop) (X : Finset (Fin N)) (x : Fin 
   if u = x then v ∈ X ∧ v ≠ x
   else if v = x then G u x
   else G u v
+
+/-- One single-vertex uniform transfer step from `G` to `H`: there exist a complete
+tripartite shadow partition `(X, Y, Z)` of `G` and an eligible vertex `x ∈ X` such
+that `H = transferVertex G X x`. -/
+def TransferStep (G H : Fin N → Fin N → Prop) : Prop :=
+  ∃ (X Y Z : Finset (Fin N)) (x : Fin N),
+    TransferEligible G X Y Z x ∧ H = transferVertex G X x
+
+/-- `H` is obtained from `G` by at most two single-vertex uniform transfer steps. -/
+def ReachableInAtMostTwoTransfers (G H : Fin N → Fin N → Prop) : Prop :=
+  H = G ∨ TransferStep G H ∨ ∃ G₁, TransferStep G G₁ ∧ TransferStep G₁ H
 
 theorem transferVertex_oriented {G : Fin N → Fin N → Prop} {X Y Z : Finset (Fin N)} {x : Fin N}
     (ho : oriented G) (he : TransferEligible G X Y Z x) :
@@ -763,13 +778,14 @@ theorem balanced_representation_of_multipartite_extremizer (hN : 7 ≤ N)
     (G : Fin N → Fin N → Prop) (ho : oriented G) (hc : clean G)
     (hf : coordFlat G univ) (he : 2 * (FDF N G).card = fdfExactBound2 N) :
     ∃ (H : Fin N → Fin N → Prop) (p : Fin N → Fin 3),
+      ReachableInAtMostTwoTransfers G H ∧
       oriented H ∧ clean H ∧ Balanced p ∧ Tripartite H p ∧
       FDF N H = FDF N G := by
   obtain ⟨A, B, C, ht, hC1, hCB, hBA, hpat, hD⟩ :=
     (multipartite_equality_realizable_iff hN G ho hc).mp ⟨hf, he⟩
   by_cases hbal : A.card ≤ C.card + 1
   · obtain ⟨p, hp, htp⟩ := balanced_of_classes ht hCB hBA hbal
-    exact ⟨G, p, ho, hc, hp, htp, rfl⟩
+    exact ⟨G, p, Or.inl rfl, ho, hc, hp, htp, rfl⟩
   -- Five unbalanced realizable rows
   have hh3 : 3 ≤ high N := by unfold high; omega
   have hunbal :
@@ -842,7 +858,8 @@ theorem balanced_representation_of_multipartite_extremizer (hN : 7 ≤ N)
       card_insert_of_notMem (disjoint_left.mp ht.2.2.1 (mem_union_left B hxA))
     obtain ⟨p, hp, htp⟩ := balanced_of_classes_any_order hcl1
       (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-    exact ⟨transferVertex G A x, p, ho1, hc1, hp, htp, hF1⟩
+    exact ⟨transferVertex G A x, p, Or.inr (Or.inl ⟨A, C, B, x, helig, rfl⟩),
+      ho1, hc1, hp, htp, hF1⟩
   · -- `x ∈ B`
     rcases hunbal.2 with ⟨hAe, hBe⟩ | ⟨hAe, hBe⟩
     · -- Case 2: `A.card = B.card = h` — one move from `B` to `C` balances
@@ -857,7 +874,8 @@ theorem balanced_representation_of_multipartite_extremizer (hN : 7 ≤ N)
         card_insert_of_notMem (disjoint_left.mp ht.2.2.1 (mem_union_right A hxB))
       obtain ⟨p, hp, htp⟩ := balanced_of_classes_any_order hcl1
         (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-      exact ⟨transferVertex G B x, p, ho1, hc1, hp, htp, hF1⟩
+      exact ⟨transferVertex G B x, p, Or.inr (Or.inl ⟨B, C, A, x, helig, rfl⟩),
+        ho1, hc1, hp, htp, hF1⟩
     · -- Case 3: `A.card = h + 1`, `B.card ∈ {h - 1, h}`: find `y ∈ A` beating all `B` and losing to all `C`
       obtain ⟨y, hyA, hyB, hCy⟩ : ∃ y ∈ A, (∀ b ∈ B, G y b) ∧ (∀ c ∈ C, G c y) := by
         rcases hBe with hBh1 | hBh
@@ -925,7 +943,7 @@ theorem balanced_representation_of_multipartite_extremizer (hN : 7 ≤ N)
       · -- Row `(1, -1, -1)`: Move 1 already yields balanced sizes `(h, h, h - 1)`
         obtain ⟨p, hp, htp⟩ := balanced_of_classes_any_order hcl1
           (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-        exact ⟨G₁, p, ho1, hc1, hp, htp, hF1⟩
+        exact ⟨G₁, p, Or.inr (Or.inl ⟨A, B, C, y, helig1, rfl⟩), ho1, hc1, hp, htp, hF1⟩
       · -- Move 2: transfer `x ∈ insert y B` to `C`
         have hxy : x ≠ y := fun h => disjoint_left.mp ht.2.1 (h ▸ hyA) hxB
         have helig2 : TransferEligible G₁ (insert y B) C (A.erase y) x := by
@@ -950,20 +968,114 @@ theorem balanced_representation_of_multipartite_extremizer (hN : 7 ≤ N)
           card_insert_of_notMem (disjoint_left.mp ht.2.2.1 (mem_union_right A hxB))
         obtain ⟨p, hp, htp⟩ := balanced_of_classes_any_order hcl2
           (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-        exact ⟨G₂, p, ho2, hc2, hp, htp, hF2⟩
+        exact ⟨G₂, p, Or.inr (Or.inr ⟨G₁, ⟨A, B, C, y, helig1, rfl⟩,
+          ⟨insert y B, C, A.erase y, x, helig2, rfl⟩⟩), ho2, hc2, hp, htp, hF2⟩
 
 /-! ### Sharpness: two transfer moves are strictly necessary at `N = 7` -/
 
+private theorem tripartiteClasses_of_tripartite {G : Fin N → Fin N → Prop} {p : Fin N → Fin 3}
+    (ht : Tripartite G p) :
+    TripartiteClasses G (univ.filter fun v => p v = 0)
+      (univ.filter fun v => p v = 1) (univ.filter fun v => p v = 2) := by
+  have hcoord : ∀ (i : Fin 3) (u : Fin N), u ∈ univ.filter (fun v => p v = i) →
+      coordClass G univ u = univ.filter (fun v => p v = i) := by
+    intro i u hu
+    have hpu : p u = i := (mem_filter.mp hu).2
+    ext v
+    simp [coordClass, ht u v, hpu, eq_comm]
+  refine ⟨?_, ?_, ?_, hcoord 0, hcoord 1, hcoord 2⟩
+  · ext v
+    simp only [mem_univ, mem_union, mem_filter, true_and, true_iff]
+    omega
+  · rw [disjoint_left]
+    intro v h0 h1
+    have hp0 := (mem_filter.mp h0).2
+    have hp1 := (mem_filter.mp h1).2
+    omega
+  · rw [disjoint_left]
+    intro v h01 h2
+    have hp2 := (mem_filter.mp h2).2
+    rcases mem_union.mp h01 with h0 | h1
+    · have hp0 := (mem_filter.mp h0).2; omega
+    · have hp1 := (mem_filter.mp h1).2; omega
+
+/-- If `G` admits a complete tripartite partition `(A, B, C)` into three nonempty
+classes, then every complete tripartite partition `(X, Y, Z)` of `G` is a permutation
+of `(A, B, C)`. -/
+theorem tripartiteClasses_perm_of_nonempty {G : Fin N → Fin N → Prop}
+    {A B C X Y Z : Finset (Fin N)}
+    (h1 : TripartiteClasses G A B C) (h2 : TripartiteClasses G X Y Z)
+    (hA : A.Nonempty) (hB : B.Nonempty) (hC : C.Nonempty) :
+    (X = A ∧ Y = B ∧ Z = C) ∨ (X = A ∧ Y = C ∧ Z = B) ∨
+    (X = B ∧ Y = A ∧ Z = C) ∨ (X = B ∧ Y = C ∧ Z = A) ∨
+    (X = C ∧ Y = A ∧ Z = B) ∨ (X = C ∧ Y = B ∧ Z = A) := by
+  have hmem : ∀ v : Fin N, v ∈ X ∨ v ∈ Y ∨ v ∈ Z := by
+    intro v
+    have hv : v ∈ X ∪ Y ∪ Z := by rw [← h2.1]; exact mem_univ v
+    rcases mem_union.mp hv with hXY | hZ
+    · rcases mem_union.mp hXY with hX | hY
+      · exact Or.inl hX
+      · exact Or.inr (Or.inl hY)
+    · exact Or.inr (Or.inr hZ)
+  obtain ⟨a, ha⟩ := hA
+  obtain ⟨b, hb⟩ := hB
+  obtain ⟨c, hc⟩ := hC
+  have hAB : A ≠ B := fun h => disjoint_left.mp h1.2.1 ha (h ▸ ha)
+  have hAC : A ≠ C := fun h => disjoint_left.mp h1.2.2.1 (mem_union_left B ha) (h ▸ ha)
+  have hBC : B ≠ C := fun h => disjoint_left.mp h1.2.2.1 (mem_union_right A hb) (h ▸ hb)
+  have eqX : ∀ {S : Finset (Fin N)} {v : Fin N}, coordClass G univ v = S → v ∈ X → X = S :=
+    fun hS hv => (h2.2.2.2.1 _ hv).symm.trans hS
+  have eqY : ∀ {S : Finset (Fin N)} {v : Fin N}, coordClass G univ v = S → v ∈ Y → Y = S :=
+    fun hS hv => (h2.2.2.2.2.1 _ hv).symm.trans hS
+  have eqZ : ∀ {S : Finset (Fin N)} {v : Fin N}, coordClass G univ v = S → v ∈ Z → Z = S :=
+    fun hS hv => (h2.2.2.2.2.2 _ hv).symm.trans hS
+  have hcA := h1.2.2.2.1 a ha
+  have hcB := h1.2.2.2.2.1 b hb
+  have hcC := h1.2.2.2.2.2 c hc
+  rcases hmem a with haX | haY | haZ <;>
+    rcases hmem b with hbX | hbY | hbZ <;>
+    rcases hmem c with hcX | hcY | hcZ
+  all_goals
+    first
+    | exact False.elim (hAB ((eqX hcA haX).symm.trans (eqX hcB hbX)))
+    | exact False.elim (hAB ((eqY hcA haY).symm.trans (eqY hcB hbY)))
+    | exact False.elim (hAB ((eqZ hcA haZ).symm.trans (eqZ hcB hbZ)))
+    | exact False.elim (hAC ((eqX hcA haX).symm.trans (eqX hcC hcX)))
+    | exact False.elim (hAC ((eqY hcA haY).symm.trans (eqY hcC hcY)))
+    | exact False.elim (hAC ((eqZ hcA haZ).symm.trans (eqZ hcC hcZ)))
+    | exact False.elim (hBC ((eqX hcB hbX).symm.trans (eqX hcC hcX)))
+    | exact False.elim (hBC ((eqY hcB hbY).symm.trans (eqY hcC hcY)))
+    | exact False.elim (hBC ((eqZ hcB hbZ).symm.trans (eqZ hcC hcZ)))
+    | exact Or.inl ⟨eqX hcA haX, eqY hcB hbY, eqZ hcC hcZ⟩
+    | exact Or.inr (Or.inl ⟨eqX hcA haX, eqY hcC hcY, eqZ hcB hbZ⟩)
+    | exact Or.inr (Or.inr (Or.inl ⟨eqX hcB hbX, eqY hcA haY, eqZ hcC hcZ⟩))
+    | exact Or.inr (Or.inr (Or.inr (Or.inl ⟨eqX hcB hbX, eqY hcC hcY, eqZ hcA haZ⟩)))
+    | exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨eqX hcC hcX, eqY hcA haY, eqZ hcB hbZ⟩))))
+    | exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨eqX hcC hcX, eqY hcB hbY, eqZ hcA haZ⟩))))
+
+private theorem tripartiteClasses_cards_of_balanced_7 {H : Fin 7 → Fin 7 → Prop}
+    {X Y Z : Finset (Fin 7)} (hX : TripartiteClasses H X Y Z)
+    {p : Fin 7 → Fin 3} (hp : Balanced p) (ht : Tripartite H p) :
+    2 ≤ X.card ∧ X.card ≤ 3 ∧ 2 ≤ Y.card ∧ Y.card ≤ 3 ∧ 2 ≤ Z.card ∧ Z.card ≤ 3 := by
+  have hp0 : (univ.filter fun v => p v = 0).card = 3 := by rw [hp 0]; unfold partSize; omega
+  have hp1 : (univ.filter fun v => p v = 1).card = 2 := by rw [hp 1]; unfold partSize; omega
+  have hp2 : (univ.filter fun v => p v = 2).card = 2 := by rw [hp 2]; unfold partSize; omega
+  have hperm := tripartiteClasses_perm_of_nonempty (tripartiteClasses_of_tripartite ht) hX
+    (card_pos.mp (by omega)) (card_pos.mp (by omega)) (card_pos.mp (by omega))
+  rcases hperm with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
+    ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> omega
+
 /-- Sharpness witness on `K_{4,2,1}` (`N = 7`): an explicit clean extremizer
-attaining `2 |FDF(G)| = 46 = B_7` for which no vertex of `A` is eligible for a
-direct transfer from `A` to `C` (the only single move that could reduce `(4, 2, 1)`
-to balanced sizes `(3, 2, 2)`). -/
+attaining `2 |FDF(G)| = 46 = B_7` that is neither balanced nor balanced after
+any single uniform transfer step `TransferStep G H` in any direction. -/
 theorem two_moves_needed_at_7 :
     ∃ (G : Fin 7 → Fin 7 → Prop) (A B C : Finset (Fin 7)),
       oriented G ∧ clean G ∧ TripartiteClasses G A B C ∧
       A.card = 4 ∧ B.card = 2 ∧ C.card = 1 ∧
       2 * (FDF 7 G).card = fdfExactBound2 7 ∧
-      (∀ x ∈ A, ¬TransferEligible G A C B x) := by
+      (¬∃ p : Fin 7 → Fin 3, Balanced p ∧ Tripartite G p) ∧
+      (∀ H : Fin 7 → Fin 7 → Prop, TransferStep G H →
+        ¬∃ p : Fin 7 → Fin 3, Balanced p ∧ Tripartite H p) := by
   have hsum : 4 + 2 + 1 = 7 := rfl
   let r : Fin 4 → ℕ := fun i => if i.val < 3 then 1 else 0
   let s : Fin 2 → ℕ := fun j => if j.val = 0 then 1 else 0
@@ -1013,19 +1125,771 @@ theorem two_moves_needed_at_7 :
     · unfold realizableSizePatterns shift high
       rw [hA4, hB2, hC1]; norm_num
     · rw [hD2, hC1]; unfold high; norm_num
-  refine ⟨G, A, B, C, ho, hcl, htri, hA4, hB2, hC1, hF, ?_⟩
-  intro x hxA hElig
-  have hxe : ∃ i : Fin 4, e x = .inl i := by
-    have h0 := (mem_filter.mp hxA).2
-    cases hx : e x with
-    | inl i => exact ⟨i, rfl⟩
-    | inr y => rw [hx] at h0; cases y <;> simp [triTag] at h0
-  obtain ⟨i, hi⟩ := hxe
-  let b1 : Fin 7 := e.symm (.inr (.inl 1))
-  have hb1B : b1 ∈ B := mem_filter.mpr ⟨mem_univ _, by simp [b1, triTag]⟩
-  have hxb1 : G x b1 := by
-    dsimp [G, ferrersOnFin, b1]; rw [hi, Equiv.apply_symm_apply]
-    simp only [ferrersTri, r]; split_ifs <;> omega
-  exact ho.2 x b1 hxb1 (hElig.2.2.2 b1 hb1B)
+  have hnoAC : ∀ x ∈ A, ¬TransferEligible G A C B x := by
+    intro x hxA hElig
+    have hxe : ∃ i : Fin 4, e x = .inl i := by
+      have h0 := (mem_filter.mp hxA).2
+      cases hx : e x with
+      | inl i => exact ⟨i, rfl⟩
+      | inr y => rw [hx] at h0; cases y <;> simp [triTag] at h0
+    obtain ⟨i, hi⟩ := hxe
+    let b1 : Fin 7 := e.symm (.inr (.inl 1))
+    have hb1B : b1 ∈ B := mem_filter.mpr ⟨mem_univ _, by simp [b1, triTag]⟩
+    have hxb1 : G x b1 := by
+      dsimp [G, ferrersOnFin, b1]; rw [hi, Equiv.apply_symm_apply]
+      simp only [ferrersTri, r]; split_ifs <;> omega
+    exact ho.2 x b1 hxb1 (hElig.2.2.2 b1 hb1B)
+  change TripartiteClasses G A B C at htri
+  refine ⟨G, A, B, C, ho, hcl, htri, hA4, hB2, hC1, hF, ?_, ?_⟩
+  · rintro ⟨p, hp, htp⟩
+    have := tripartiteClasses_cards_of_balanced_7 htri hp htp
+    omega
+  · rintro H ⟨X, Y, Z, x, helig, rfl⟩ ⟨p, hp, htp⟩
+    have hcl' := transferVertex_classes ho helig
+    have hcards := tripartiteClasses_cards_of_balanced_7 hcl' hp htp
+    have hXcard : (X.erase x).card = X.card - 1 := card_erase_of_mem helig.2.1
+    have hYcard : (insert x Y).card = Y.card + 1 :=
+      card_insert_of_notMem (disjoint_left.mp helig.1.2.1 helig.2.1)
+    have hperm := tripartiteClasses_perm_of_nonempty htri helig.1
+      (card_pos.mp (by omega)) (card_pos.mp (by omega)) (card_pos.mp (by omega))
+    rcases hperm with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
+      ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+    · omega
+    · exact hnoAC x helig.2.1 helig
+    · omega
+    · omega
+    · omega
+    · omega
+
+/-! ### Self-conjugate Ferrers characterization of balanced `K_{n,n,n}` extremizers -/
+
+/-- Conjugate Ferrers profile on `Fin n`: `ferrersConj lam j` counts indices `i`
+with `j.val < lam i`. -/
+def ferrersConj {n : ℕ} (lam : Fin n → ℕ) (j : Fin n) : ℕ :=
+  ((univ : Finset (Fin n)).filter fun i => j.val < lam i).card
+
+/-- A self-conjugate Ferrers diagram inside an `n × n` square, represented by its
+weakly decreasing row-length sequence `lam : Fin n → ℕ`. -/
+def IsSelfConjFerrers (n : ℕ) (lam : Fin n → ℕ) : Prop :=
+  Antitone lam ∧ (∀ i : Fin n, lam i ≤ n) ∧ ∀ i : Fin n, ferrersConj lam i = lam i
+
+private theorem card_fin_filter_lt {n m : ℕ} (hm : m ≤ n) :
+    ((univ : Finset (Fin n)).filter fun k => k.val < m).card = m := by
+  have heq : (univ.filter fun k : Fin n => k.val < m) =
+      (univ : Finset (Fin m)).map
+        ⟨fun k => ⟨k.val, lt_of_lt_of_le k.isLt hm⟩, fun _ _ h => Fin.ext (by simpa using h)⟩ := by
+    ext k
+    simp only [mem_filter, mem_univ, true_and, mem_map]
+    constructor
+    · intro hk; exact ⟨⟨k.val, hk⟩, Fin.ext rfl⟩
+    · rintro ⟨j, rfl⟩; exact j.isLt
+  rw [heq, card_map, card_univ, Fintype.card_fin]
+
+private theorem card_fin_filter_le {n : ℕ} (i : Fin n) :
+    ((univ : Finset (Fin n)).filter fun k => k.val ≤ i.val).card = i.val + 1 := by
+  have heq : (univ.filter fun k : Fin n => k.val ≤ i.val) =
+      (univ.filter fun k : Fin n => k.val < i.val + 1) := by
+    ext k; simp only [mem_filter, mem_univ, true_and]; omega
+  rw [heq, card_fin_filter_lt (by omega)]
+
+private theorem fin_downward_closed_iff_lt_card {n : ℕ} {S : Finset (Fin n)}
+    (hdown : ∀ i j : Fin n, i ≤ j → j ∈ S → i ∈ S) (i : Fin n) :
+    i ∈ S ↔ i.val < S.card := by
+  constructor
+  · intro hi
+    have hsub : (univ.filter fun k : Fin n => k.val ≤ i.val) ⊆ S := by
+      intro k hk
+      exact hdown k i (Fin.le_def.mpr (mem_filter.mp hk).2) hi
+    have hcard := card_le_card hsub
+    rw [card_fin_filter_le i] at hcard
+    omega
+  · intro hlt
+    by_contra hi
+    have hsub : S ⊆ (univ.filter fun k : Fin n => k.val < i.val) := by
+      intro k hk
+      refine mem_filter.mpr ⟨mem_univ k, ?_⟩
+      by_contra hge
+      exact hi (hdown i k (Fin.le_def.mpr (by omega)) hk)
+    have hcard := card_le_card hsub
+    rw [card_fin_filter_lt (le_of_lt i.isLt)] at hcard
+    omega
+
+private theorem ferrersConj_lt_iff {n : ℕ} {f : Fin n → ℕ} (hf : Antitone f) (j k : Fin n) :
+    k.val < ferrersConj f j ↔ j.val < f k := by
+  have hdown : ∀ a b : Fin n, a ≤ b →
+      b ∈ (univ.filter fun i : Fin n => j.val < f i) →
+      a ∈ (univ.filter fun i : Fin n => j.val < f i) := by
+    intro a b hab hb
+    refine mem_filter.mpr ⟨mem_univ a, ?_⟩
+    have hfb := (mem_filter.mp hb).2
+    have hle := hf hab
+    omega
+  simpa [ferrersConj] using (fin_downward_closed_iff_lt_card hdown k).symm
+
+private theorem ferrersConj_involutive {n : ℕ} {f : Fin n → ℕ}
+    (hf : Antitone f) (hle : ∀ i : Fin n, f i ≤ n) (k : Fin n) :
+    ferrersConj (ferrersConj f) k = f k := by
+  have heq : (univ.filter fun j : Fin n => k.val < ferrersConj f j) =
+      (univ.filter fun j : Fin n => j.val < f k) := by
+    ext j
+    simp only [mem_filter, mem_univ, true_and]
+    exact ferrersConj_lt_iff hf j k
+  change (univ.filter fun j : Fin n => k.val < ferrersConj f j).card = f k
+  rw [heq, card_fin_filter_lt (hle k)]
+
+private theorem exists_antitone_equiv {α : Type} [DecidableEq α] :
+    ∀ {n : ℕ} (S : Finset α) (_ : S.card = n) (f : α → ℕ),
+      ∃ φ : Fin n ≃ { x // x ∈ S }, Antitone (fun i => f (φ i).1)
+  | 0, S, hcard, _ => by
+    have hS : S = ∅ := card_eq_zero.mp hcard
+    have hempty : IsEmpty { x // x ∈ S } := ⟨fun x => by rw [hS] at x; exact notMem_empty x.1 x.2⟩
+    exact ⟨Equiv.equivOfIsEmpty (Fin 0) { x // x ∈ S }, fun i => i.elim0⟩
+  | n + 1, S, hcard, f => by
+    have hne : S.Nonempty := card_pos.mp (by omega)
+    obtain ⟨m, hmS, hmax⟩ := exists_max_image S f hne
+    have hcard' : (S.erase m).card = n := by rw [card_erase_of_mem hmS]; omega
+    obtain ⟨φ', hanti'⟩ := exists_antitone_equiv (S.erase m) hcard' f
+    let toFun : Fin (n + 1) → { x // x ∈ S } :=
+      Fin.cases ⟨m, hmS⟩ (fun i => ⟨(φ' i).1, mem_of_mem_erase (φ' i).2⟩)
+    let invFun : { x // x ∈ S } → Fin (n + 1) := fun x =>
+      if hx : x.1 = m then 0 else (φ'.symm ⟨x.1, mem_erase.mpr ⟨hx, x.2⟩⟩).succ
+    have hleft : Function.LeftInverse invFun toFun := by
+      intro i
+      refine Fin.cases ?_ ?_ i
+      · simp [toFun, invFun]
+      · intro j
+        have hne' : (φ' j).1 ≠ m := (mem_erase.mp (φ' j).2).1
+        simp [toFun, invFun, hne']
+    have hright : Function.RightInverse invFun toFun := by
+      intro x
+      dsimp [invFun]
+      split_ifs with hx
+      · exact Subtype.ext hx.symm
+      · simp [toFun]
+    refine ⟨⟨toFun, invFun, hleft, hright⟩, ?_⟩
+    intro i j hij
+    rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩ <;>
+      rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j', rfl⟩
+    · exact le_rfl
+    · exact hmax (φ' j').1 (mem_of_mem_erase (φ' j').2)
+    · exfalso; exact Fin.not_le.mpr (Fin.succ_pos i') hij
+    · exact hanti' (Fin.succ_le_succ_iff.mp hij)
+
+/-- Every clean extremizer on a balanced complete tripartite shadow `K_{n,n,n}`
+is `n`-out-regular and arc-isomorphic to `ferrersTri lam lam lam` for a single
+self-conjugate Ferrers diagram `lam` inside an `n × n` square. -/
+theorem balanced_mul3_self_conjugate_ferrers {n : ℕ}
+    (G : Fin (3 * n) → Fin (3 * n) → Prop) (p : Fin (3 * n) → Fin 3)
+    (ho : oriented G) (hc : clean G) (hp : Balanced p) (ht : Tripartite G p)
+    (he : 2 * (FDF (3 * n) G).card = fdfExactBound2 (3 * n)) :
+    (∀ v : Fin (3 * n), deg G univ v = n) ∧
+    ∃ (lam : Fin n → ℕ) (e : Fin (3 * n) ≃ Fin n ⊕ (Fin n ⊕ Fin n)),
+      IsSelfConjFerrers n lam ∧
+      ∀ u v : Fin (3 * n), G u v ↔ ferrersTri lam lam lam (e u) (e v) := by
+  have hh : high (3 * n) = n := by unfold high; omega
+  obtain ⟨hnest, hdeg_range⟩ := (balanced_structure_iff ho hp ht).mp ⟨hc, he⟩
+  rw [hh] at hdeg_range
+  -- Exact `n`-out-regularity from the handshaking identity `2 ∑ o_v = 6 n^2`
+  have hreg : ∀ v : Fin (3 * n), deg G univ v = n := by
+    have hl := links_diag ho (univ : Finset (Fin (3 * n)))
+    change arcs (adj G) univ = 2 * arcs G univ at hl
+    have hsum_adj : arcs (adj G) univ = 6 * (n : ℤ) ^ 2 := by
+      unfold arcs
+      simp_rw [tripartite_shadow_degree hp ht]
+      rw [part_sum hp (fun i => ((3 * n : ℕ) : ℤ) - partSize (3 * n) i)]
+      have h0 : partSize (3 * n) 0 = n := by unfold partSize; omega
+      have h1 : partSize (3 * n) 1 = n := by unfold partSize; omega
+      have h2 : partSize (3 * n) 2 = n := by unfold partSize; omega
+      rw [h0, h1, h2]; push_cast; ring
+    have hsum_deg : ∑ v : Fin (3 * n), deg G univ v = 3 * (n : ℤ) ^ 2 := by
+      change arcs G univ = _
+      linarith only [hl, hsum_adj]
+    have hzero : ∑ v : Fin (3 * n), ((n : ℤ) - deg G univ v) = 0 := by
+      rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, hsum_deg]
+      push_cast; ring
+    have hnn : ∀ v ∈ (univ : Finset (Fin (3 * n))), 0 ≤ (n : ℤ) - deg G univ v := by
+      intro v _
+      rcases hdeg_range v with h | h <;> omega
+    intro v
+    have hv := (sum_eq_zero_iff_of_nonneg hnn).mp hzero v (mem_univ v)
+    omega
+  refine ⟨hreg, ?_⟩
+  let A : Finset (Fin (3 * n)) := univ.filter fun v => p v = 0
+  let B : Finset (Fin (3 * n)) := univ.filter fun v => p v = 1
+  let C : Finset (Fin (3 * n)) := univ.filter fun v => p v = 2
+  have hAc : A.card = n := by rw [hp 0]; unfold partSize; omega
+  have hBc : B.card = n := by rw [hp 1]; unfold partSize; omega
+  have hCc : C.card = n := by rw [hp 2]; unfold partSize; omega
+  have htcl : TripartiteClasses G A B C := tripartiteClasses_of_tripartite ht
+  let rA : Fin (3 * n) → ℕ := fun a => (C.filter fun c => G a c).card
+  let rB : Fin (3 * n) → ℕ := fun b => (A.filter fun a => G b a).card
+  let rC : Fin (3 * n) → ℕ := fun c => (B.filter fun b => G c b).card
+  obtain ⟨φA, hantiA⟩ := exists_antitone_equiv A hAc rA
+  obtain ⟨φB, hantiB⟩ := exists_antitone_equiv B hBc rB
+  obtain ⟨φC, hantiC⟩ := exists_antitone_equiv C hCc rC
+  let r : Fin n → ℕ := fun i => rA (φA i).1
+  let s : Fin n → ℕ := fun j => rB (φB j).1
+  let u : Fin n → ℕ := fun l => rC (φC l).1
+  -- Reusable helper: on any ordered pair of distinct parts `(X, Y)` (with `X` sorted
+  -- in weakly decreasing out-degree into `Y`), `G (φX i) y ↔ i.val < #{x ∈ X | G x y}`.
+  have hboard : ∀ (ix iy : Fin 3) (_ : ix ≠ iy)
+      (X Y : Finset (Fin (3 * n)))
+      (_ : X = univ.filter fun v => p v = ix)
+      (_ : Y = univ.filter fun v => p v = iy)
+      (φX : Fin n ≃ { x // x ∈ X })
+      (_ : Antitone fun i => (Y.filter fun y => G (φX i).1 y).card)
+      (i : Fin n) (y : Fin (3 * n)) (_ : y ∈ Y),
+      G (φX i).1 y ↔ i.val < (X.filter fun x => G x y).card := by
+    intro ix iy _ X Y hX hY φX hantiX i y _
+    have hdown : ∀ a b : Fin n, a ≤ b →
+        b ∈ (univ.filter fun k : Fin n => G (φX k).1 y) →
+        a ∈ (univ.filter fun k : Fin n => G (φX k).1 y) := by
+      intro a b hab hb
+      have hgb : G (φX b).1 y := (mem_filter.mp hb).2
+      refine mem_filter.mpr ⟨mem_univ a, ?_⟩
+      have hpa : p (φX a).1 = ix := by
+        have hmem : (φX a).1 ∈ univ.filter fun v => p v = ix := by rw [← hX]; exact (φX a).2
+        exact (mem_filter.mp hmem).2
+      have hpb : p (φX b).1 = ix := by
+        have hmem : (φX b).1 ∈ univ.filter fun v => p v = ix := by rw [← hX]; exact (φX b).2
+        exact (mem_filter.mp hmem).2
+      have hpy : p y = iy := by
+        have hmem := ‹y ∈ Y›; rw [hY] at hmem; exact (mem_filter.mp hmem).2
+      rcases hnest (φX a).1 (φX b).1 (hpa.trans hpb.symm) iy with hsub | hsub
+      · have hfilt : (Y.filter fun z => G (φX a).1 z) ⊆ (Y.filter fun z => G (φX b).1 z) := by
+          intro z hz
+          obtain ⟨hzY, hza⟩ := mem_filter.mp hz
+          have hpz : p z = iy := by
+            have hmem := hzY; rw [hY] at hmem; exact (mem_filter.mp hmem).2
+          exact mem_filter.mpr ⟨hzY, hsub z hpz hza⟩
+        have heq := eq_of_subset_of_card_le hfilt (hantiX hab)
+        have : y ∈ Y.filter fun z => G (φX a).1 z := by
+          rw [heq]; exact mem_filter.mpr ⟨‹y ∈ Y›, hgb⟩
+        exact (mem_filter.mp this).2
+      · exact hsub y hpy hgb
+    have hcard_eq : (univ.filter fun k : Fin n => G (φX k).1 y).card =
+        (X.filter fun x => G x y).card := by
+      refine Finset.card_bij (fun k _ => (φX k).1) ?_ ?_ ?_
+      · intro k hk
+        exact mem_filter.mpr ⟨(φX k).2, (mem_filter.mp hk).2⟩
+      · intro k₁ _ k₂ _ h
+        exact φX.injective (Subtype.ext h)
+      · intro x hx
+        obtain ⟨hxX, hxy⟩ := mem_filter.mp hx
+        refine ⟨φX.symm ⟨x, hxX⟩, mem_filter.mpr ⟨mem_univ _, ?_⟩, ?_⟩
+        · simpa using hxy
+        · simp
+    simpa [hcard_eq] using fin_downward_closed_iff_lt_card hdown i
+  -- Out-degree = `n` equates in-degree from previous part with out-degree into next part
+  have hdeg_card : ∀ (S : Finset (Fin (3 * n))) (v : Fin (3 * n)),
+      deg G S v = ((S.filter fun w => G v w).card : ℤ) := by
+    intro S v
+    unfold deg bit
+    rw [sum_boole]
+  have hpair_sum : ∀ (S : Finset (Fin (3 * n))) (v : Fin (3 * n)),
+      (∀ w ∈ S, adj G v w) →
+      (S.filter fun w => G v w).card + (S.filter fun w => G w v).card = S.card := by
+    intro S v hadj
+    have hdisj : Disjoint (S.filter fun w => G v w) (S.filter fun w => G w v) := by
+      rw [disjoint_left]
+      intro w h1 h2
+      exact ho.2 v w (mem_filter.mp h1).2 (mem_filter.mp h2).2
+    have hunion : (S.filter fun w => G v w) ∪ (S.filter fun w => G w v) = S := by
+      ext w
+      simp only [mem_union, mem_filter]
+      constructor
+      · rintro (⟨hw, _⟩ | ⟨hw, _⟩) <;> exact hw
+      · intro hw; rcases hadj w hw with h | h <;> [exact Or.inl ⟨hw, h⟩; exact Or.inr ⟨hw, h⟩]
+    rw [← card_union_of_disjoint hdisj, hunion]
+  have hBA_deg : ∀ a ∈ A, (B.filter fun b => G b a).card = rA a := by
+    intro a ha
+    have hsp := htcl.deg_split a
+    rw [hreg a, deg_eq_zero_of_none (fun x hx hg => htcl.indepA ha hx (.inl hg)),
+      hdeg_card B a, hdeg_card C a] at hsp
+    have hps := hpair_sum B a (fun b hb => htcl.adjAB ha hb)
+    rw [hBc] at hps
+    dsimp [rA]; omega
+  have hCB_deg : ∀ b ∈ B, (C.filter fun c => G c b).card = rB b := by
+    intro b hb
+    have hsp := htcl.deg_split b
+    rw [hreg b, deg_eq_zero_of_none (fun x hx hg => htcl.indepB hb hx (.inl hg)),
+      hdeg_card A b, hdeg_card C b] at hsp
+    have hps := hpair_sum C b (fun c hc => htcl.adjBC hb hc)
+    rw [hCc] at hps
+    dsimp [rB]; omega
+  have hAC_deg : ∀ c ∈ C, (A.filter fun a => G a c).card = rC c := by
+    intro c hc
+    have hsp := htcl.deg_split c
+    rw [hreg c, deg_eq_zero_of_none (fun x hx hg => htcl.indepC hc hx (.inl hg)),
+      hdeg_card A c, hdeg_card B c] at hsp
+    have hps := hpair_sum A c (fun a ha => Or.symm (htcl.adjAC ha hc))
+    rw [hAc] at hps
+    dsimp [rC]; omega
+  -- Exact Ferrers form on all three cross boards
+  have hBA : ∀ (i j : Fin n), G (φB j).1 (φA i).1 ↔ j.val < r i := by
+    intro i j
+    rw [hboard 1 0 (by decide) B A rfl rfl φB hantiB j (φA i).1 (φA i).2]
+    rw [hBA_deg (φA i).1 (φA i).2]
+  have hCB : ∀ (j l : Fin n), G (φC l).1 (φB j).1 ↔ l.val < s j := by
+    intro j l
+    rw [hboard 2 1 (by decide) C B rfl rfl φC hantiC l (φB j).1 (φB j).2]
+    rw [hCB_deg (φB j).1 (φB j).2]
+  have hAC : ∀ (l i : Fin n), G (φA i).1 (φC l).1 ↔ i.val < u l := by
+    intro l i
+    rw [hboard 0 2 (by decide) A C rfl rfl φA hantiA i (φC l).1 (φC l).2]
+    rw [hAC_deg (φC l).1 (φC l).2]
+  -- Three-cycle of conjugates forces `r = s = u = ferrersConj r`
+  have hs_eq : ∀ j : Fin n, s j = ferrersConj r j := by
+    intro j
+    dsimp [s, rB, ferrersConj]
+    refine Finset.card_bij (fun a ha => φA.symm ⟨a, (mem_filter.mp ha).1⟩) ?_ ?_ ?_
+    · intro a ha
+      obtain ⟨haA, hba⟩ := mem_filter.mp ha
+      refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+      rw [← hBA]
+      simpa using hba
+    · intro a₁ ha₁ a₂ ha₂ h
+      have := congrArg (fun k => (φA k).1) h
+      simpa using this
+    · intro i hi
+      refine ⟨(φA i).1, mem_filter.mpr ⟨(φA i).2, (hBA i j).mpr (mem_filter.mp hi).2⟩, ?_⟩
+      simp
+  have hu_eq : ∀ l : Fin n, u l = ferrersConj s l := by
+    intro l
+    dsimp [u, rC, ferrersConj]
+    refine Finset.card_bij (fun b hb => φB.symm ⟨b, (mem_filter.mp hb).1⟩) ?_ ?_ ?_
+    · intro b hb
+      obtain ⟨hbB, hcb⟩ := mem_filter.mp hb
+      refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+      rw [← hCB]
+      simpa using hcb
+    · intro b₁ hb₁ b₂ hb₂ h
+      have := congrArg (fun k => (φB k).1) h
+      simpa using this
+    · intro j hj
+      refine ⟨(φB j).1, mem_filter.mpr ⟨(φB j).2, (hCB j l).mpr (mem_filter.mp hj).2⟩, ?_⟩
+      simp
+  have hr_eq : ∀ i : Fin n, r i = ferrersConj u i := by
+    intro i
+    dsimp [r, rA, ferrersConj]
+    refine Finset.card_bij (fun c hc => φC.symm ⟨c, (mem_filter.mp hc).1⟩) ?_ ?_ ?_
+    · intro c hc
+      obtain ⟨hcC, hac⟩ := mem_filter.mp hc
+      refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+      rw [← hAC]
+      simpa using hac
+    · intro c₁ hc₁ c₂ hc₂ h
+      have := congrArg (fun k => (φC k).1) h
+      simpa using this
+    · intro l hl
+      refine ⟨(φC l).1, mem_filter.mpr ⟨(φC l).2, (hAC l i).mpr (mem_filter.mp hl).2⟩, ?_⟩
+      simp
+  have hr_le : ∀ i : Fin n, r i ≤ n := fun i =>
+    (card_filter_le C _).trans (le_of_eq hCc)
+  have hu_eq_r : u = r := by
+    funext l
+    rw [hu_eq l]
+    have hs_fun : s = ferrersConj r := funext hs_eq
+    rw [hs_fun, ferrersConj_involutive hantiA hr_le]
+  have hr_self : ∀ i : Fin n, ferrersConj r i = r i := by
+    intro i
+    have := hr_eq i
+    rw [hu_eq_r] at this
+    exact this.symm
+  have hs_eq_r : s = r := funext fun j => (hs_eq j).trans (hr_self j)
+  -- Assemble the vertex equivalence `e : Fin (3 * n) ≃ Fin n ⊕ (Fin n ⊕ Fin n)`
+  let toSum : Fin (3 * n) → Fin n ⊕ (Fin n ⊕ Fin n) := fun v =>
+    if h0 : v ∈ A then .inl (φA.symm ⟨v, h0⟩)
+    else if h1 : v ∈ B then .inr (.inl (φB.symm ⟨v, h1⟩))
+    else .inr (.inr (φC.symm ⟨v, by
+      have hv : v ∈ A ∪ B ∪ C := by rw [← htcl.1]; exact mem_univ v
+      rcases mem_union.mp hv with hAB | hC
+      · rcases mem_union.mp hAB with h | h
+        · exact False.elim (h0 h)
+        · exact False.elim (h1 h)
+      · exact hC⟩))
+  let ofSum : Fin n ⊕ (Fin n ⊕ Fin n) → Fin (3 * n)
+    | .inl i => (φA i).1
+    | .inr (.inl j) => (φB j).1
+    | .inr (.inr l) => (φC l).1
+  have hleft : Function.LeftInverse ofSum toSum := by
+    intro v
+    dsimp [toSum]
+    split_ifs <;> simp [ofSum]
+  have hright : Function.RightInverse ofSum toSum := by
+    rintro (i | j | l)
+    · simp [ofSum, toSum, (φA i).2]
+    · have hnotA : (φB j).1 ∉ A := disjoint_right.mp htcl.2.1 (φB j).2
+      simp [ofSum, toSum, hnotA, (φB j).2]
+    · have hnotA : (φC l).1 ∉ A := fun h => disjoint_left.mp htcl.2.2.1 (mem_union_left B h) (φC l).2
+      have hnotB : (φC l).1 ∉ B := fun h => disjoint_left.mp htcl.2.2.1 (mem_union_right A h) (φC l).2
+      simp [ofSum, toSum, hnotA, hnotB]
+  let e : Fin (3 * n) ≃ Fin n ⊕ (Fin n ⊕ Fin n) := ⟨toSum, ofSum, hleft, hright⟩
+  refine ⟨r, e, ⟨hantiA, hr_le, hr_self⟩, ?_⟩
+  intro x y
+  have hx : x = ofSum (e x) := (hleft x).symm
+  have hy : y = ofSum (e y) := (hleft y).symm
+  conv_lhs => rw [hx, hy]
+  -- Now case-split on `e x` and `e y`
+  have hAB_fwd : ∀ i j : Fin n, G (φA i).1 (φB j).1 ↔ r i ≤ j.val := by
+    intro i j
+    constructor
+    · intro h
+      by_contra hlt
+      exact ho.2 (φA i).1 (φB j).1 h ((hBA i j).mpr (by omega))
+    · intro hle
+      exact (htcl.adjAB (φA i).2 (φB j).2).resolve_right (fun h => by
+        have := (hBA i j).mp h; omega)
+  have hBC_fwd : ∀ j l : Fin n, G (φB j).1 (φC l).1 ↔ r j ≤ l.val := by
+    intro j l
+    have hcb' : G (φC l).1 (φB j).1 ↔ l.val < r j := by rw [← hs_eq_r]; exact hCB j l
+    constructor
+    · intro h
+      by_contra hlt
+      exact ho.2 (φB j).1 (φC l).1 h (hcb'.mpr (by omega))
+    · intro hle
+      exact (htcl.adjBC (φB j).2 (φC l).2).resolve_right (fun h => by
+        have := hcb'.mp h; omega)
+  have hCA_fwd : ∀ l i : Fin n, G (φC l).1 (φA i).1 ↔ r l ≤ i.val := by
+    intro l i
+    have hac' : G (φA i).1 (φC l).1 ↔ i.val < r l := by rw [← hu_eq_r]; exact hAC l i
+    constructor
+    · intro h
+      by_contra hlt
+      exact ho.2 (φC l).1 (φA i).1 h (hac'.mpr (by omega))
+    · intro hle
+      exact (Or.symm (htcl.adjAC (φA i).2 (φC l).2)).resolve_right (fun h => by
+        have := hac'.mp h; omega)
+  rcases e x with i | j | l <;> rcases e y with i' | j' | l' <;>
+    simp only [ofSum, ferrersTri]
+  · exact iff_of_false (fun h => htcl.indepA (φA i).2 (φA i').2 (.inl h)) id
+  · exact hAB_fwd i j'
+  · rw [← hu_eq_r]; exact hAC l' i
+  · exact hBA i' j
+  · exact iff_of_false (fun h => htcl.indepB (φB j).2 (φB j').2 (.inl h)) id
+  · exact hBC_fwd j l'
+  · exact hCA_fwd l i'
+  · rw [← hs_eq_r]; exact hCB j' l
+  · exact iff_of_false (fun h => htcl.indepC (φC l).2 (φC l').2 (.inl h)) id
+
+/-- Conversely, every self-conjugate Ferrers diagram `lam` inside an `n × n` square
+generates a clean, `n`-out-regular balanced `K_{n,n,n}` extremizer attaining
+`2 |FDF(G)| = fdfExactBound2 (3 * n)`. -/
+theorem selfConjFerrers_is_extremizer {n : ℕ} {lam : Fin n → ℕ}
+    (hlam : IsSelfConjFerrers n lam) :
+    let G := ferrersOnFin (by omega : n + n + n = 3 * n) lam lam lam
+    oriented G ∧ clean G ∧
+    (∃ p : Fin (3 * n) → Fin 3, Balanced p ∧ Tripartite G p) ∧
+    (∀ v : Fin (3 * n), deg G univ v = n) ∧
+    2 * (FDF (3 * n) G).card = fdfExactBound2 (3 * n) := by
+  have hsum : n + n + n = 3 * n := by omega
+  obtain ⟨ho, hc, htri, hA, hB, hC, hdef⟩ :=
+    ferrersOnFin_props hsum hlam.1 hlam.1 hlam.1
+  let G := ferrersOnFin hsum lam lam lam
+  have hdeg_tri : ∀ z : Fin n ⊕ (Fin n ⊕ Fin n), deg (ferrersTri lam lam lam) univ z = n := by
+    have hge_card : ∀ m : ℕ, m ≤ n →
+        ((univ : Finset (Fin n)).filter fun k => m ≤ k.val).card = n - m := by
+      intro m hm
+      have hdisj : Disjoint (univ.filter fun k : Fin n => k.val < m)
+          (univ.filter fun k : Fin n => m ≤ k.val) := by
+        rw [disjoint_left]; intro k h1 h2
+        have := (mem_filter.mp h1).2; have := (mem_filter.mp h2).2; omega
+      have hunion : (univ.filter fun k : Fin n => k.val < m) ∪
+          (univ.filter fun k : Fin n => m ≤ k.val) = univ := by
+        ext k; simp only [mem_union, mem_filter, mem_univ, true_and, iff_true]; omega
+      have htot := congrArg Finset.card hunion
+      rw [card_union_of_disjoint hdisj, card_fin_filter_lt hm, card_univ, Fintype.card_fin] at htot
+      omega
+    have hsplit : ∀ z : Fin n ⊕ (Fin n ⊕ Fin n),
+        deg (ferrersTri lam lam lam) univ z =
+          ((univ.filter fun i : Fin n => ferrersTri lam lam lam z (.inl i)).card : ℤ) +
+          ((univ.filter fun j : Fin n => ferrersTri lam lam lam z (.inr (.inl j))).card : ℤ) +
+          ((univ.filter fun l : Fin n => ferrersTri lam lam lam z (.inr (.inr l))).card : ℤ) := by
+      intro z
+      unfold deg
+      rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+      unfold bit
+      simp only [sum_boole]
+      omega
+    rintro (i | j | l)
+    · rw [hsplit (.inl i)]
+      have h0 : (univ.filter fun i' : Fin n => ferrersTri lam lam lam (.inl i) (.inl i')).card = 0 := by
+        rw [card_eq_zero, filter_eq_empty_iff]; intro _ _; simp [ferrersTri]
+      have h1 : (univ.filter fun j : Fin n => ferrersTri lam lam lam (.inl i) (.inr (.inl j))).card = n - lam i :=
+        (congrArg Finset.card (by ext k; rw [mem_filter, mem_filter]; simp [ferrersTri])).trans (hge_card (lam i) (hlam.2.1 i))
+      have h2 : (univ.filter fun l : Fin n => ferrersTri lam lam lam (.inl i) (.inr (.inr l))).card = lam i :=
+        (congrArg Finset.card (by ext k; rw [mem_filter, mem_filter]; simp [ferrersTri])).trans (hlam.2.2 i)
+      rw [h0, h1, h2]
+      have := hlam.2.1 i; omega
+    · rw [hsplit (.inr (.inl j))]
+      have h0 : (univ.filter fun j' : Fin n => ferrersTri lam lam lam (.inr (.inl j)) (.inr (.inl j'))).card = 0 := by
+        rw [card_eq_zero, filter_eq_empty_iff]; intro _ _; simp [ferrersTri]
+      have h1 : (univ.filter fun i : Fin n => ferrersTri lam lam lam (.inr (.inl j)) (.inl i)).card = lam j :=
+        (congrArg Finset.card (by ext k; rw [mem_filter, mem_filter]; simp [ferrersTri])).trans (hlam.2.2 j)
+      have h2 : (univ.filter fun l : Fin n => ferrersTri lam lam lam (.inr (.inl j)) (.inr (.inr l))).card = n - lam j :=
+        (congrArg Finset.card (by ext k; rw [mem_filter, mem_filter]; simp [ferrersTri])).trans (hge_card (lam j) (hlam.2.1 j))
+      rw [h0, h1, h2]
+      have := hlam.2.1 j; omega
+    · rw [hsplit (.inr (.inr l))]
+      have h0 : (univ.filter fun l' : Fin n => ferrersTri lam lam lam (.inr (.inr l)) (.inr (.inr l'))).card = 0 := by
+        rw [card_eq_zero, filter_eq_empty_iff]; intro _ _; simp [ferrersTri]
+      have h1 : (univ.filter fun i : Fin n => ferrersTri lam lam lam (.inr (.inr l)) (.inl i)).card = n - lam l :=
+        (congrArg Finset.card (by ext k; rw [mem_filter, mem_filter]; simp [ferrersTri])).trans (hge_card (lam l) (hlam.2.1 l))
+      have h2 : (univ.filter fun j : Fin n => ferrersTri lam lam lam (.inr (.inr l)) (.inr (.inl j))).card = lam l :=
+        (congrArg Finset.card (by ext k; rw [mem_filter, mem_filter]; simp [ferrersTri])).trans (hlam.2.2 l)
+      rw [h0, h1, h2]
+      have := hlam.2.1 l; omega
+  have hreg : ∀ v : Fin (3 * n), deg G univ v = n := by
+    intro v
+    have hdeg_eq : deg G univ v = deg (ferrersTri lam lam lam) univ (equivSum3 hsum v) := by
+      unfold deg G ferrersOnFin
+      exact Fintype.sum_equiv (equivSum3 hsum) _ _ (fun _ => rfl)
+    rw [hdeg_eq, hdeg_tri]
+  obtain ⟨p, hp, htp⟩ := balanced_of_classes htri (by omega) (by omega) (by omega)
+  have hF : 2 * (FDF (3 * n) G).card = fdfExactBound2 (3 * n) := by
+    rw [balanced_equality_iff ho hp htp]
+    intro v
+    left
+    have hh : high (3 * n) = n := by unfold high; omega
+    rw [hh, hreg v]
+  exact ⟨ho, hc, ⟨p, hp, htp⟩, hreg, hF⟩
+
+/-- Exact count of self-conjugate Ferrers diagrams inside an `n × n` square:
+there are precisely `2^n` such diagrams. -/
+theorem card_selfConjFerrers :
+    ∀ n : ℕ,
+      Fintype.card { lam : Fin n → Fin (n + 1) // IsSelfConjFerrers n (fun i => (lam i).val) } = 2 ^ n
+  | 0 => by
+    have : Unique { lam : Fin 0 → Fin 1 // IsSelfConjFerrers 0 (fun i => (lam i).val) } :=
+      { default := ⟨fun i => i.elim0, ⟨fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩⟩
+        uniq := fun ⟨f, _⟩ => Subtype.ext (funext fun i => i.elim0) }
+    rw [pow_zero]
+    exact Fintype.card_unique
+  | n + 1 => by
+    let T (k : ℕ) := { lam : Fin k → Fin (k + 1) // IsSelfConjFerrers k (fun i => (lam i).val) }
+    have hlast_zero : ∀ x : T (n + 1), (x.1 0).val ≤ n → (x.1 (Fin.last n)).val = 0 := by
+      intro x h0
+      have hconj : ferrersConj (fun i => (x.1 i).val) (Fin.last n) = (x.1 (Fin.last n)).val :=
+        x.2.2.2 (Fin.last n)
+      rw [← hconj]
+      unfold ferrersConj
+      rw [card_eq_zero, filter_eq_empty_iff]
+      intro i _
+      have hi : (x.1 i).val ≤ (x.1 0).val := x.2.1 (Fin.zero_le i)
+      simp only [Fin.val_last]; omega
+    have hpos_of_full : ∀ x : T (n + 1), (x.1 0).val = n + 1 → ∀ i : Fin (n + 1), 1 ≤ (x.1 i).val := by
+      intro x h0 i
+      have hconj : ferrersConj (fun j => (x.1 j).val) i = (x.1 i).val := x.2.2.2 i
+      rw [← hconj]
+      unfold ferrersConj
+      have h0mem : (0 : Fin (n + 1)) ∈ univ.filter (fun j : Fin (n + 1) => i.val < (x.1 j).val) := by
+        refine mem_filter.mpr ⟨mem_univ 0, ?_⟩
+        rw [h0]; exact i.isLt
+      exact card_pos.mpr ⟨0, h0mem⟩
+    let toPair : T (n + 1) → Bool × T n := fun x =>
+      if hfull : (x.1 0).val = n + 1 then
+        (true, ⟨fun i => ⟨(x.1 i.succ).val - 1, by have := (x.1 i.succ).isLt; omega⟩, by
+          refine ⟨?_, fun i => by dsimp only; have := (x.1 i.succ).isLt; omega, ?_⟩
+          · intro i j hij
+            have hle : (x.1 j.succ).val ≤ (x.1 i.succ).val := x.2.1 (Fin.succ_le_succ_iff.mpr hij)
+            dsimp only; omega
+          · intro i
+            dsimp only
+            have hpos := hpos_of_full x hfull i.succ
+            have hconj : ferrersConj (fun j => (x.1 j).val) i.succ = (x.1 i.succ).val :=
+              x.2.2.2 i.succ
+            unfold ferrersConj at hconj ⊢
+            have hcard : (univ.filter fun j : Fin n => i.val < (x.1 j.succ).val - 1).card + 1 =
+                (univ.filter fun j : Fin (n + 1) => i.succ.val < (x.1 j).val).card := by
+              have h0m : (0 : Fin (n + 1)) ∈
+                  univ.filter (fun j : Fin (n + 1) => i.succ.val < (x.1 j).val) := by
+                refine mem_filter.mpr ⟨mem_univ 0, ?_⟩
+                rw [hfull]; exact i.succ.isLt
+              rw [← card_erase_add_one h0m]
+              congr 1
+              refine Finset.card_bij (fun j _ => j.succ) ?_ ?_ ?_
+              · intro j hj
+                have hlt := (mem_filter.mp hj).2
+                refine mem_erase.mpr ⟨Fin.succ_ne_zero j, mem_filter.mpr ⟨mem_univ _, ?_⟩⟩
+                simp only [Fin.val_succ]; omega
+              · intro _ _ _ _ h; exact Fin.succ_injective _ h
+              · intro k hk
+                obtain ⟨hk0, hkf⟩ := mem_erase.mp hk
+                obtain ⟨j, rfl⟩ := Fin.exists_succ_eq.mpr hk0
+                refine ⟨j, mem_filter.mpr ⟨mem_univ _, ?_⟩, rfl⟩
+                have hlt := (mem_filter.mp hkf).2
+                simp only [Fin.val_succ] at hlt; omega
+            dsimp only at hconj ⊢
+            omega⟩)
+      else
+        (false, ⟨fun i => ⟨(x.1 i.castSucc).val, by
+            have hi : (x.1 i.castSucc).val ≤ (x.1 0).val := x.2.1 (Fin.zero_le _)
+            have hlt := (x.1 0).isLt; omega⟩, by
+          refine ⟨?_, fun i => by
+            dsimp only
+            have hi : (x.1 i.castSucc).val ≤ (x.1 0).val := x.2.1 (Fin.zero_le _)
+            have hlt := (x.1 0).isLt; omega, ?_⟩
+          · intro i j hij
+            exact x.2.1 (Fin.castSucc_le_castSucc_iff.mpr hij)
+          · intro i
+            dsimp only
+            have hconj : ferrersConj (fun j => (x.1 j).val) i.castSucc = (x.1 i.castSucc).val :=
+              x.2.2.2 i.castSucc
+            have h0le : (x.1 0).val ≤ n := by have := (x.1 0).isLt; omega
+            have hl0 := hlast_zero x h0le
+            rw [← hconj]
+            unfold ferrersConj
+            refine Finset.card_bij (fun j _ => j.castSucc) ?_ ?_ ?_
+            · intro j hj
+              exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hj).2⟩
+            · intro _ _ _ _ h; exact Fin.castSucc_injective _ h
+            · intro k hk
+              have hlt := (mem_filter.mp hk).2
+              have hkne : k ≠ Fin.last n := by
+                intro heq; subst heq; dsimp only at hlt; rw [hl0] at hlt; omega
+              obtain ⟨j, rfl⟩ := Fin.exists_castSucc_eq.mpr hkne
+              exact ⟨j, mem_filter.mpr ⟨mem_univ _, hlt⟩, rfl⟩⟩)
+    have hlast_or : ∀ i : Fin (n + 1), i = Fin.last n ∨ ∃ j : Fin n, i = j.castSucc := fun i =>
+      if h : i = Fin.last n then Or.inl h
+      else Or.inr (let ⟨j, hj⟩ := Fin.exists_castSucc_eq.mpr h; ⟨j, hj.symm⟩)
+    let ofTrue (y : T n) : Fin (n + 1) → Fin (n + 2) :=
+      Fin.cases ⟨n + 1, by omega⟩ (fun i => ⟨(y.1 i).val + 1, by have := (y.1 i).isLt; omega⟩)
+    let ofFalse (y : T n) : Fin (n + 1) → Fin (n + 2) :=
+      Fin.lastCases ⟨0, by omega⟩ (fun i => ⟨(y.1 i).val, by have := (y.1 i).isLt; omega⟩)
+    let ofPair : Bool × T n → T (n + 1) := fun p =>
+      match p with
+      | (true, y) =>
+        ⟨ofTrue y, by
+          refine ⟨?_, fun i => by
+            rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨j, rfl⟩
+            · simp [ofTrue]
+            · simp only [ofTrue, Fin.cases_succ]; have := (y.1 j).isLt; omega, ?_⟩
+          · intro i j hij
+            rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩ <;>
+              rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j', rfl⟩
+            · exact le_rfl
+            · simp only [ofTrue, Fin.cases_zero, Fin.cases_succ]; have := (y.1 j').isLt; omega
+            · exfalso; exact Fin.not_le.mpr (Fin.succ_pos i') hij
+            · simp only [ofTrue, Fin.cases_succ]
+              have hle : (y.1 j').val ≤ (y.1 i').val := y.2.1 (Fin.succ_le_succ_iff.mp hij)
+              omega
+          · intro i
+            rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩
+            · dsimp only [ferrersConj]
+              have hall : (univ.filter fun j : Fin (n + 1) => (0 : ℕ) < (ofTrue y j).val) = univ := by
+                ext j
+                simp only [mem_filter, mem_univ, true_and, iff_true]
+                rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨k, rfl⟩
+                · simp [ofTrue]
+                · simp [ofTrue]
+              rw [Fin.val_zero, hall, card_univ, Fintype.card_fin]
+              simp [ofTrue]
+            · dsimp only [ferrersConj]
+              have h0m : (0 : Fin (n + 1)) ∈
+                  univ.filter (fun j : Fin (n + 1) => i'.succ.val < (ofTrue y j).val) := by
+                refine mem_filter.mpr ⟨mem_univ 0, ?_⟩
+                simp only [ofTrue, Fin.cases_zero]; exact i'.succ.isLt
+              rw [← card_erase_add_one h0m]
+              have hyconj : ferrersConj (fun k => (y.1 k).val) i' = (y.1 i').val := y.2.2.2 i'
+              conv_rhs => simp only [ofTrue, Fin.cases_succ]
+              rw [← hyconj]
+              unfold ferrersConj
+              congr 1
+              symm
+              refine Finset.card_bij (fun j _ => j.succ) ?_ ?_ ?_
+              · intro j hj
+                refine mem_erase.mpr ⟨Fin.succ_ne_zero j, mem_filter.mpr ⟨mem_univ _, ?_⟩⟩
+                have hlt := (mem_filter.mp hj).2
+                dsimp only at hlt
+                simp only [ofTrue, Fin.cases_succ, Fin.val_succ]; omega
+              · intro _ _ _ _ h; exact Fin.succ_injective _ h
+              · intro k hk
+                obtain ⟨hk0, hkf⟩ := mem_erase.mp hk
+                obtain ⟨j, rfl⟩ := Fin.exists_succ_eq.mpr hk0
+                refine ⟨j, mem_filter.mpr ⟨mem_univ _, ?_⟩, rfl⟩
+                have hlt := (mem_filter.mp hkf).2
+                dsimp only
+                simp only [ofTrue, Fin.cases_succ, Fin.val_succ] at hlt; omega⟩
+      | (false, y) =>
+        ⟨ofFalse y, by
+          refine ⟨?_, fun i => by
+            rcases hlast_or i with rfl | ⟨j, rfl⟩
+            · simp [ofFalse]
+            · simp only [ofFalse, Fin.lastCases_castSucc]; have := (y.1 j).isLt; omega, ?_⟩
+          · intro i j hij
+            rcases hlast_or i with rfl | ⟨i', rfl⟩ <;>
+              rcases hlast_or j with rfl | ⟨j', rfl⟩
+            · exact le_rfl
+            · exfalso; exact Fin.not_le.mpr (Fin.castSucc_lt_last j') hij
+            · simp only [ofFalse, Fin.lastCases_last, Fin.lastCases_castSucc]; omega
+            · simp only [ofFalse, Fin.lastCases_castSucc]
+              exact y.2.1 (Fin.castSucc_le_castSucc_iff.mp hij)
+          · intro i
+            rcases hlast_or i with rfl | ⟨i', rfl⟩
+            · dsimp only [ferrersConj]
+              conv_rhs => simp only [ofFalse, Fin.lastCases_last]
+              rw [card_eq_zero, filter_eq_empty_iff]
+              intro j _
+              rcases hlast_or j with rfl | ⟨j', rfl⟩
+              · simp [ofFalse]
+              · simp only [ofFalse, Fin.lastCases_castSucc, Fin.val_last]
+                have := (y.1 j').isLt; omega
+            · dsimp only [ferrersConj]
+              have hyconj : ferrersConj (fun k => (y.1 k).val) i' = (y.1 i').val := y.2.2.2 i'
+              conv_rhs => simp only [ofFalse, Fin.lastCases_castSucc]
+              rw [← hyconj]
+              unfold ferrersConj
+              symm
+              refine Finset.card_bij (fun j _ => j.castSucc) ?_ ?_ ?_
+              · intro j hj
+                refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+                simpa only [ofFalse, Fin.lastCases_castSucc, Fin.val_castSucc] using (mem_filter.mp hj).2
+              · intro _ _ _ _ h; exact Fin.castSucc_injective _ h
+              · intro k hk
+                have hlt := (mem_filter.mp hk).2
+                have hne : k ≠ Fin.last n := by
+                  intro hlast; rw [hlast] at hlt
+                  simp only [ofFalse, Fin.lastCases_last] at hlt; omega
+                obtain ⟨j, rfl⟩ := Fin.exists_castSucc_eq.mpr hne
+                refine ⟨j, mem_filter.mpr ⟨mem_univ _, ?_⟩, rfl⟩
+                simpa only [ofFalse, Fin.lastCases_castSucc, Fin.val_castSucc] using hlt⟩
+    have hleft : Function.LeftInverse ofPair toPair := by
+      intro x
+      dsimp only [toPair]
+      split_ifs with hfull
+      · apply Subtype.ext; funext i
+        rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨i', rfl⟩
+        · exact Fin.ext (by simp [ofPair, ofTrue, hfull])
+        · have hpos := hpos_of_full x hfull i'.succ
+          exact Fin.ext (by simp only [ofPair, ofTrue, Fin.cases_succ]; omega)
+      · apply Subtype.ext; funext i
+        rcases hlast_or i with rfl | ⟨i', rfl⟩
+        · have h0le : (x.1 0).val ≤ n := by have := (x.1 0).isLt; omega
+          exact Fin.ext (by simp only [ofPair, ofFalse, Fin.lastCases_last]; exact (hlast_zero x h0le).symm)
+        · exact Fin.ext (by simp only [ofPair, ofFalse, Fin.lastCases_castSucc])
+    have hright : Function.RightInverse ofPair toPair := by
+      rintro ⟨b, y⟩
+      cases b
+      · have hnotfull : ¬((ofPair (false, y)).1 0).val = n + 1 := by
+          dsimp only [ofPair, ofFalse]
+          cases n with
+          | zero =>
+            have h0 : (0 : Fin 1) = Fin.last 0 := rfl
+            rw [h0, Fin.lastCases_last]; decide
+          | succ m =>
+            have h0 : (0 : Fin (m + 2)) = (0 : Fin (m + 1)).castSucc := rfl
+            rw [h0]; simp only [Fin.lastCases_castSucc]
+            have := (y.1 0).isLt; omega
+        simp only [toPair, hnotfull, dite_false, Prod.mk.injEq, true_and]
+        apply Subtype.ext; funext i
+        exact Fin.ext (by simp only [ofPair, ofFalse, Fin.lastCases_castSucc])
+      · have hfull : ((ofPair (true, y)).1 0).val = n + 1 := by simp [ofPair, ofTrue]
+        simp only [toPair, hfull, dite_true, Prod.mk.injEq, true_and]
+        apply Subtype.ext; funext i
+        exact Fin.ext (by simp only [ofPair, ofTrue, Fin.cases_succ]; omega)
+    have heq : Fintype.card (T (n + 1)) = Fintype.card (Bool × T n) :=
+      Fintype.card_congr ⟨toPair, ofPair, hleft, hright⟩
+    rw [heq, Fintype.card_prod, Fintype.card_bool, card_selfConjFerrers n]
+    ring
 
 end FonDerFlaassV2

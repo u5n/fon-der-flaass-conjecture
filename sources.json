@@ -10,8 +10,8 @@
   },
   "v2_extension": {
     "modules": 56,
-    "lines": 11305,
-    "bytes": 529541
+    "lines": 12172,
+    "bytes": 574506
   },
   "total_modules": 131,
   "mathlib_imports": [
@@ -873,9 +873,9 @@
     {
       "path": "lean/FonDerFlaassV2/BalancedRepresentation.lean",
       "group": "v2_extension",
-      "lines": 1031,
-      "bytes": 54039,
-      "sha256": "0824cc33350b82d3ce68a9f8bb64cd45f101498c4b6f727596e34076f56ee220",
+      "lines": 1895,
+      "bytes": 98779,
+      "sha256": "9bbba736665917202c0589c88f7a155b342c18a6bfe9d713ae848763b11f89ee",
       "imports": [
         "FonDerFlaassV2.MultipartiteRealizability"
       ]
@@ -999,9 +999,9 @@
     {
       "path": "lean/FonDerFlaassV2/Main.lean",
       "group": "v2_extension",
-      "lines": 88,
-      "bytes": 4198,
-      "sha256": "62da44074a2c6898ce4b33c05aa1b0bdae96b52eb45510633afea9c01d6754f8",
+      "lines": 91,
+      "bytes": 4423,
+      "sha256": "94c1cca6a468760847dfa6b5f75d0561802ec68ec4637f2efb78d43401713794",
       "imports": [
         "FonDerFlaassV2.ShiftedNoCore",
         "FonDerFlaassV2.ShiftedHasCore",
