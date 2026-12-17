@@ -10,7 +10,7 @@
 
 This paper and its Lean 4 formalization determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every order $N\ge 0$. Balanced cyclic tripartite orientations attain the minimum. The structural results include nonuniqueness, local stability, a sharp eight-row realizability classification of complete multipartite extremizers for $N\ge 7$, and labelled-triple-preserving balanced representation in at most two vertex transfers.
 
-[Paper](paper/fon-der-flaass-conjecture.pdf) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [AI summary (`llms.txt`)](llms.txt) · [Citation](CITATION.cff)
+[Paper](paper/fon-der-flaass-conjecture.pdf) · [Hexagon](https://hexagonmath.org/2612.03388) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [AI summary (`llms.txt`)](llms.txt) · [Citation](CITATION.cff)
 
 The combinatorial proof uses no flag algebras or SDP certificates. The 131 Lean modules use kernel reduction for the finite comparisons. All 29 audited declarations depend on exactly `propext`, `Classical.choice` and `Quot.sound`.
 

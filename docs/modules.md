@@ -1,10 +1,10 @@
-# Reading the All-Order Proof (`v2.1.0`)
+# Reading the All-Order Proof (`v2.1.1`)
 
 The **56 modules** in [`lean/FonDerFlaassV2/`](../lean/FonDerFlaassV2/) extend the frozen 75-module proof in [`lean/Conjectures/`](../lean/Conjectures/). The original [entry point](../lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean) handles orders divisible by three. [`Main.lean`](../lean/FonDerFlaassV2/Main.lean) collects the all-order results. [`Results.lean`](../Results.lean) prints their types, and [`Audit.lean`](../Audit.lean) reports dependencies for 26 selected declarations.
 
 ## From counts to a shifted inequality
 
-[`Bounds.lean`](../lean/FonDerFlaassV2/Bounds.lean) defines `FDF`, `fdfExactBound2`, `fdfExactBound`, and `turan34ExactLowerBound`. Write $B(N)$ for the doubled target and $F$ for the number of triples. For $N = 3t + 2s$ with $s \in \lbrace 1, 2 \rbrace$, [`ShiftedCore.lean`](../lean/FonDerFlaassV2/ShiftedCore.lean) proves `shiftedH3_exact`. With $H_3$ denoting `shiftedH3`, $o_v$ the out-degree, and $L = t + s$,
+[`Bounds.lean`](../lean/FonDerFlaassV2/Bounds.lean) defines `FDF`, `fdfExactBound2`, `fdfExactBound`, and `turan34ExactLowerBound`. Write $B(N)$ for the doubled target and $F$ for the number of triples. For $N = 3t + 2s$ with $s \in \lbrace 1, 2 \rbrace$, [`ShiftedCore.lean`](../lean/FonDerFlaassV2/ShiftedCore.lean) proves `shiftedH3_exact`. With $H_3$ denoting `shiftedH3`, $o_v$ the out-degree, and $L = t + s$ (denoted $h = \lceil N/3 \rceil$ in the paper),
 
 ```math
 6F - 3B(N) = H_3 + 3s(s - 1) - 3D, \qquad

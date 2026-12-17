@@ -13,9 +13,9 @@ This repository preserves all **75 original Lean 4 source modules** (7,187 lines
 * **Goldbach CI v4 job:** `job_ce4344678d032ee8e96ba7f7` · Actions Run `1797418017966127`
 * **Independent kernel verifier (v1):** `leck 0.3.7` (`matches_goal: true`, 75/75 modules replayed in 46.587 s; historical verification records archived in [`provenance/v1.0.0/`](provenance/v1.0.0/))
 
-## Version 2.0.0–2.1.0 all-order extension
+## Version 2.0.0–2.1.1 all-order extension
 
-The **56 modules** under `lean/FonDerFlaassV2/` give the exact bound and attainment at every order. The quantitative density estimate applies from $N=3$, nonuniqueness from $N=4$ for orientations and $N=9$ for triple systems, and the sharp eight-row realizability classification and labelled-triple-preserving balanced representation of complete multipartite extremizers from $N=7$. The [local verification record](verification.json) covers the clean build, the 29 axiom reports and [kernel replay](verification/kernel-replay.txt).
+The **56 modules** under `lean/FonDerFlaassV2/` give the exact bound and attainment at every order. The quantitative density estimate applies from $N=3$, nonuniqueness from $N=4$ for orientations and $N=9$ for triple systems, and the sharp eight-row realizability classification and labelled-triple-preserving balanced representation of complete multipartite extremizers from $N=7$. Version `v2.1.1` unified the manuscript into a single 10-section exposition (43 pages) without modifying any Lean source file. The [local verification record](verification.json) covers the clean build, the 29 axiom reports and [kernel replay](verification/kernel-replay.txt).
 
 ## AI assistance disclosure
 
