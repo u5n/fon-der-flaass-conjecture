@@ -81,7 +81,7 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
 9. **Labelled-Triple-Preserving Balanced Representation (Paper Theorem 9.7 & Remark 9.8)**
    - Every clean complete multipartite extremizer Gamma of order N >= 7 admits a clean orientation Gamma' on a balanced complete tripartite shadow on the SAME labelled vertex set with FDF(Gamma') = FDF(Gamma), constructed via at most two single-vertex uniform transfer moves (`transferVertex`).
    - Sharp for these transfer moves on an explicit clean extremizer of K_{4,2,1} at N = 7 (`two_moves_needed_at_7`, admitting no eligible A -> C transfer).
-   - Consequence (Remark 9.8, via Fon-Der-Flaass 1988 Theorem 2): for N = 3n >= 9, the complementary (3,4)-graphs H(Gamma) of all complete multipartite extremizers are precisely the Kostochka systems up to isomorphism.
+   - Consequence (Remark 9.8): for N = 3n >= 9, every clean extremizer on K_{n,n,n} is n-out-regular and simultaneously parameterized by one of the 2^n self-conjugate Ferrers diagrams inside an n x n square (recovering the classical Kostochka family).
    - Lean: `FonDerFlaassV2.transferVertex_FDF_eq`, `FonDerFlaassV2.balanced_representation_of_multipartite_extremizer`, `FonDerFlaassV2.two_moves_needed_at_7` (`BalancedRepresentation.lean`)
 
 ## 3. Formal Verification Facts
