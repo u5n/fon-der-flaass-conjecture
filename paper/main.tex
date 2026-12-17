@@ -56,7 +56,7 @@ We determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every o
 \]
 Balanced cyclic tripartite orientations attain all three values and are optimal among all cyclic tripartite blow-ups. Consequently, the edge density is at least $4/9-2/(3(N-2))$ for all $N\ge3$ (with asymptotically sharp $1/N$ constant~$2/3$), and at least $4/9-\varepsilon$ once $N\ge 2+\lceil 2/(3\varepsilon)\rceil$.
 
-The proof uses a single global identity valid at every order to compare an undirected shadow functional against a sum of out-degree penalties. On the undirected side, we combine an optimizing bipartite core, exact odd-triple parity repair, and an exterior discharging flow, together with twin inflation and rational mass transfer to control graphs without a positive core. On the directed side, $\Cfour$-free Ferrers nesting handles an independent side and directed clone symmetrization extends the bound to general cores. We further establish all-order nonuniqueness of extremal oriented graphs ($N\ge4$) and extremal $3$-uniform hypergraphs (every $N\ge9$, including $N=10$), an exact dense-regime defect identity, Ferrers nesting equivalence on complete multipartite shadows, an explicit quadratic local stability and shadow rigidity theorem around balanced tripartitions, a sharp eight-row realizability classification of all complete multipartite extremizers for $N\ge7$ (with exact losses on the two excluded shadows), and labelled-triple-preserving balanced representation in at most two vertex transfers. All results are formalized in Lean~4 and verified with \texttt{{-}{-}trust=0} using only the three standard axioms.
+The proof uses a single global identity valid at every order to compare an undirected shadow functional against a sum of out-degree penalties. On the undirected side, we combine an optimizing bipartite core, exact odd-triple parity repair, and an exterior discharging flow, together with twin inflation and rational mass transfer to control graphs without a positive core. On the directed side, $\Cfour$-free Ferrers nesting handles an independent side and directed clone symmetrization extends the bound to general cores. We further establish all-order nonuniqueness of extremal oriented graphs ($N\ge4$) and extremal $3$-uniform hypergraphs (every $N\ge9$, including $N=10$), an exact dense-regime defect identity, Ferrers nesting equivalence on complete multipartite shadows, an explicit quadratic local stability and shadow rigidity theorem around balanced tripartitions, a sharp eight-row realizability classification of all complete multipartite extremizers for $N\ge7$ (with exact losses on the two excluded shadows), and labelled-triple-preserving balanced representation in at most two vertex transfers. The exact bounds, attainment, and main structural results are formalized in Lean~4 and verified with \texttt{{-}{-}trust=0} using only the three standard axioms.
 \end{abstract}
 \maketitle
 
@@ -1349,7 +1349,7 @@ Before comparing $(U_1),(U_2)$ against $(D_0),(D_1)$, we dispose of the three de
 \begin{itemize}[leftmargin=1.6em]
   \item \emph{$r=0$:} Since $R\ge2$ and $s\le2$, this forces $s=2$, $R=2$, $\alpha=\beta=1$, and $e=0$ (as $p=\alpha\beta-e>0$). Then $c=t+2$ ($q=t+1$), so Proposition~\ref{prop:exterior}(b)(iii) gives $\mathcal{E}\ge0$, and Proposition~\ref{prop:core-repair} yields $H_0=(2-4)\cdot 1-\mathcal{E}\le-2$, whence $H=H_0+2\le0\le D_h(\Gamma)$.
   \item \emph{$r=1$:} Here $R=1+s\ge 2s-1$, so Corollary~\ref{cor:shadow-upper} \eqref{eq:U1} applies and gives $H\le H^*\le (1-s)\alpha\beta+s(s-1)-(1-s)e=(1-s)p+s(s-1)$. For $s=1$ this is $0\le D_h(\Gamma)$; for $s=2$, since $p\ge1$, this is $-p+2\le1<D_h(\Gamma)+2$.
-  \item \emph{Undersized side ($r\ge2$ with $\min(|A|,|B|)<r$):} Since $|A|=t+\alpha=(r-s+c)+\alpha$, the inequality $|A|<r$ requires $\alpha+c<s$. Because $\alpha\ge1$ and $c\ge0$, this occurs only when $s=2$, $\alpha=1$, and $c=0$. Then $t=r-2\ge1$ forces $r\ge3$, $\beta=r+1$, $N=3r-2$, and \eqref{eq:delta-lb} gives $\delta=(r+1)(3r-2)-(r-1)(2r-1)-e+2m=r^2+r-1-e+2m$. Applying \eqref{eq:deficit-chain} at $l=1$ gives $D_h\ge 2\delta-2N=2r^2-4r+2-2e+4m$. Meanwhile \eqref{eq:U1} gives $H\le (r-2)(r+1)+2-(r-2)e-2(r-2)m$. Subtracting yields
+  \item \emph{Undersized side ($r\ge2$ with $\min(|A|,|B|)<r$):} Since $|A|=t+\alpha=(r-s+c)+\alpha$, the inequality $|A|<r$ requires $\alpha+c<s$. Because $\alpha\ge1$ and $c\ge0$, this occurs only when $s=2$, $\alpha=1$, and $c=0$. Then $t=r-2\ge1$ forces $r\ge3$, $\beta=r+1$, $N=3r-2$, and \eqref{eq:delta-lb} gives $\delta=r(3r-2)-(r-1)(2r-1)-e+2m=r^2+r-1-e+2m$. Applying \eqref{eq:deficit-chain} at $l=1$ gives $D_h\ge 2\delta-2N=2r^2-4r+2-2e+4m$. Meanwhile \eqref{eq:U1} gives $H\le (r-2)(r+1)+2-(r-2)e-2(r-2)m$. Subtracting yields
   \[
     D_h(\Gamma)-H(\Gamma) \ge (r-1)(r-2) + (r-4)e + 2rm.
   \]
@@ -1517,8 +1517,8 @@ For each $(s,r,\alpha,e)$, compute $D_A,D_B$ from \eqref{eq:DA-DB} and set
 
   For the remaining values of~$c$ (omitting the undersized-side case already resolved), enumerate $k_0\le k\le\lfloor e/2\rfloor$, $0\le m\le e-2k$, and the two assignments of $\{k,e-m-k\}$ to $(a,b)$. Compare the minimum upper bound from \eqref{eq:U1} and \eqref{eq:U2} (using Lemma~\ref{lem:phi} \eqref{eq:Z-total}--\eqref{eq:Z-sides}) against the maximum lower bound from \eqref{eq:sd0}, \eqref{eq:sd1}, and the integer tangent \eqref{eq:deficit-chain} (at $l=\max(0,\lfloor\delta/N\rfloor)$) plus $2ck$. Across all $2\cdot39=78$ pairs $(s,r)$, the upper bound is strictly less than the lower bound plus~$2$ except for two patterns with $s=2$ and $m=0$, which we resolve directly by vertex deletion:
   \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
-    \item $r=5$, $\alpha=3$, $\beta=4$, $a=5$, $b=1$, $c\in\{0,1,2\}$. Here $D^*\ge8$ (the integer tangent gives $8,8,6$ for $c=0,1,2$, while \eqref{eq:sd1} gives $8$ at $c=2$). If $\Delta(G[A])\le4$, then $\Phi(A)\le\phi(4,5)=26$ and $\Phi(B)\le\phi(1,1)=2$ give $H^*\le -22+28=6<8+2$. Otherwise $A$ contains a vertex of internal degree~$5$; deleting it removes all $5$ edges inside~$A$, leaving an independent side, $e'=1$ error, and directed threshold $r'=4$. Theorem~\ref{thm:ferrers} gives $D_h\ge Q_0(4)-6\cdot 1=22$, whereas \eqref{eq:U1} gives $H^*\le 10$, contradiction.
-    \item $r=8$, $\alpha=\beta=5$, $a=b=6$, $c=0$. Here \eqref{eq:U1} gives $H\le 44$ while $D_h\ge 42$. If either side has internal maximum degree at most~$5$, then $\phi(5,6)=37$ and $\phi(6,6)=42$ give $H\le -40+37+42=39<42+2$. Otherwise both $A$ and $B$ contain a vertex of internal degree~$6$; deleting one such vertex from each side eliminates all $12$ errors and leaves directed threshold $r'=6$, so Theorem~\ref{thm:ferrers} gives $D_h\ge Q_0(6)=110>44$, contradiction.
+    \item $r=5$, $\alpha=3$, $\beta=4$, $a=5$, $b=1$, $c\in\{0,1,2\}$. Here $D^*\ge8$ (the integer tangent gives $8,8,6$ for $c=0,1,2$, while \eqref{eq:sd1} gives $8$ at $c=2$). If $\Delta(G[A])\le4$, then $\Phi(A)\le\phi(4,5)=26$ and $\Phi(B)\le\phi(1,1)=2$ give $H^*\le -22+28=6<8+2$. Otherwise $A$ contains a vertex of internal degree~$5$; deleting it removes all $5$ edges inside~$A$, leaving an independent side, $e'=1$ error, and directed threshold $r'=4$. Theorem~\ref{thm:ferrers} gives $D_h\ge Q_0(4)-6\cdot 1=22$, whereas \eqref{eq:U2} and \eqref{eq:Z-sides} on the original core give $H^*\le -22+\phi(5,5)+\phi(4,1)=-22+30+2=10$, a contradiction.
+    \item $r=8$, $\alpha=\beta=5$, $a=b=6$, $c=0$. Here \eqref{eq:U2} and \eqref{eq:Z-sides} give $H\le -40+2\phi(6,6)=44$, while the integer tangent in \eqref{eq:deficit-chain} with $\delta=43$, $N=22$, and $l=1$ gives $D_h\ge 42$. If either side has internal maximum degree at most~$5$, then $\phi(5,6)=37$ and $\phi(6,6)=42$ give $H\le -40+37+42=39<42+2$. Otherwise both $A$ and $B$ contain a vertex of internal degree~$6$; deleting one such vertex from each side eliminates all $12$ errors and leaves directed threshold $r'=6$, so Theorem~\ref{thm:ferrers} gives $D_h\ge Q_0(6)=110>44$, contradiction.
   \end{enumerate}
 \end{itemize}
 All $78$ pairs $(s,r)$ are verified by kernel reduction in Lean, completing the proof.
@@ -1812,7 +1812,7 @@ Table~\ref{tab:lean-map} maps the principal theorems, corollaries, and propositi
 
 \begin{table}[ht]
 \centering\footnotesize
-\caption{Correspondence between the main results of this paper and their public Lean~4 declarations (declarations in \texttt{FonDerFlaassV2} unless noted).}\label{tab:lean-map}
+\caption{Main results and their public Lean~4 declarations. The table omits the namespace prefix \texttt{FonDerFlaassV2} and, for the divisible-order target, the prefix \texttt{Conjectures.TuranHypergraphs}.}\label{tab:lean-map}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
 \toprule
@@ -1822,15 +1822,15 @@ Theorem~\ref{thm:exact} ($N=3n$) & \texttt{TargetFonDerFlaassConjecture} & \text
 Theorem~\ref{thm:exact} (attainment) & \texttt{fdf\_exact\_sharp\_all\_N}, \texttt{cyclic\_upper\_bound} & \texttt{Construction}, \\
  & & \texttt{ConstructionOptimal} \\
 Corollary~\ref{cor:any-N} & \texttt{turan34\_asymptotic\_all\_N} & \texttt{Main}, \texttt{Asymptotic} \\
-Theorem~\ref{thm:existence} & \texttt{coord\_positive} & \texttt{CoordExistence} \\
+Theorem~\ref{thm:existence} & \texttt{Fdf.coord\_positive} & \texttt{CoordExistence} \\
 Proposition~\ref{prop:crossing} & \texttt{shifted\_noCore\_reduction} & \texttt{ShiftedNoCore} \\
 Proposition~\ref{prop:zero-elim} & \texttt{zeroCore\_complete}, \texttt{zeroCore\_terminal} & \texttt{ZeroComplete}, \\
  & & \texttt{ShiftedTerminal} \\
-Theorem~\ref{thm:ferrers} & \texttt{qsum\_ferrers} & \texttt{Ferrers} \\
-Theorem~\ref{thm:clone} & \texttt{qsum\_clone\_bounds} & \texttt{Clone} \\
-Proposition~\ref{prop:large} & \texttt{large\_scalar}, \texttt{shifted\_large\_scalar} & \texttt{LargeScalar}, \\
+Theorem~\ref{thm:ferrers} & \texttt{Fdf.qsum\_ferrers} & \texttt{Ferrers} \\
+Theorem~\ref{thm:clone} & \texttt{Fdf.qsum\_clone\_bounds} & \texttt{Clone} \\
+Proposition~\ref{prop:large} & \texttt{Fdf.large\_scalar}, \texttt{shifted\_large\_scalar} & \texttt{LargeScalar}, \\
  & & \texttt{ShiftedScalar} \\
-Proposition~\ref{prop:finite} & \texttt{smallScalar}, \texttt{shiftedBest\_finite} & \texttt{SmallScalar}, \\
+Proposition~\ref{prop:finite} & \texttt{Fdf.smallScalar}, \texttt{shiftedBest\_finite} & \texttt{SmallScalar}, \\
  & & \texttt{ShiftedMiddle} \\
 Proposition~\ref{prop:nonunique} & \texttt{fdf\_arc\_nonuniqueness\_all\_N}, & \texttt{Nonuniqueness} \\
  & \texttt{fdf\_triple\_nonuniqueness\_all\_N} & \\
