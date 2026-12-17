@@ -19,4 +19,4 @@ The **56 modules** under `lean/FonDerFlaassV2/` give the exact bound and attainm
 
 ## AI assistance disclosure
 
-AI systems (`gpt-6.3-astra` via Codex and Antigravity/Gemini) assisted with mathematical exploration, Lean 4 formalization, synthesis of structural extensions, and manuscript/repository preparation. No AI system is listed as a co-author; every theorem is machine-verified by the Lean 4.36.0 kernel under `--trust=0`, and full responsibility for the mathematical exposition and verification lies with the human author, Haozun Huang (`0009-0001-3656-0400`).
+AI systems (`gpt-6.3-astra` via Codex and Gemini via Antigravity) assisted with mathematical exploration, Lean 4 formalization, synthesis of structural extensions, and manuscript/repository preparation. No AI system is listed as a co-author; every theorem is machine-verified by the Lean 4.36.0 kernel under `--trust=0`, and full responsibility for the mathematical exposition and verification lies with the human author, Haozun Huang (`0009-0001-3656-0400`).

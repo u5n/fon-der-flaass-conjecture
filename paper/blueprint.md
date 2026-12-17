@@ -1,4 +1,4 @@
-# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.1.0`)
+# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.1.1`)
 
 This blueprint documents all **131 Lean 4 modules** under `lean/`:
 * **75 frozen v1.0.0 modules** (7,187 lines) under `lean/Conjectures/TuranHypergraphs/` settling orders divisible by three (preserved byte-for-byte from upstream commit [`7016e4f6e87b24c65607ad431047f56bdaade7a1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7016e4f6e87b24c65607ad431047f56bdaade7a1));
@@ -13,16 +13,16 @@ See [`docs/modules.md`](../docs/modules.md) for the narrative guide to the 56 v2
 | §1 | Exact all-order bound $2\lvert\mathrm{FDF}(\Gamma)\rvert \le B_N$ and $\lvert\mathcal{H}(\Gamma)\rvert \ge \binom{N}{3} - B_N/2$ | `Main.fdf_exact_all_N`, `Main.turan34_exact_all_N`, `AllOrders`, `Cover` |
 | §1 | Balanced cyclic attainment ($\forall N \ge 0$) and cyclic blow-up optimality | `Construction.fdf_exact_sharp_all_N`, `ConstructionOptimal.cyclic_upper_bound` |
 | §1 | Quantitative density $\ge \frac{4}{9} - \frac{2}{3(N-2)}$ and threshold $2 + \lceil 2/(3\varepsilon) \rceil$ | `Asymptotic`, `Main.turan34_asymptotic_all_N` |
-| §9 | Shifted global identity ($N = 3t + 2s$, $s \in \lbrace 1, 2 \rbrace$) and exact core repair | `ShiftedCore`, `ShiftedRepair`, `CorePieces` |
-| §10 | Shifted exterior flow, distance compression, and strict equality condition | `ShiftedOrdinary`, `ShiftedDistance`, `ShiftedSame`, `ShiftedPair`, `ShiftedPay`, `ShiftedShort*`, `ShiftedTiny` |
-| §11 | First rational boundary crossing and uniform zero-score elimination ($s = 2$) | `ShiftedNoCore`, `NoCoreBoundary`, `FlatBoundary`, `ShiftedMotion`, `MinBoundary`, `Moving*`, `Copy*`, `ShiftedZero`, `ZeroRepair`, `ZeroComplete`, `ShiftedTerminal` |
-| §12 | Shifted positive cores: large range ($r \ge 41$) and kernel-checked range ($2 \le r \le 40$) | `ShiftedHasCore`, `ShiftedBest`, `ShiftedPositive`, `ShiftedDeficit`, `ShiftedShortSide`, `ShiftedLarge`, `ShiftedScalar`, `ShiftedMiddle`, `ShiftedPhi`, `ShiftedDeletion`, `ShiftedCheck`, `ShiftedNumbers`, `ShiftedFinite` |
-| §13.1 | All-order nonuniqueness: oriented graphs ($N \ge 4$) and $3$-graphs (every $N \ge 9$) | `Nonuniqueness.fdf_arc_nonuniqueness_all_N`, `Nonuniqueness.fdf_triple_nonuniqueness_all_N` |
-| §13.2 | Exact dense defect identity and equality structure ($M \ge \lfloor N^2/3 \rfloor$) | `Dense.fdf_exact_difference`, `Equality.fdf_dense_equality_structure` |
-| §13.3 | Ferrers nesting equivalence and local quadratic shadow rigidity | `Nesting.clean_iff_nested`, `Nesting.balanced_structure_iff`, `Perturbation.perturbation`, `Perturbation.local_rigidity` |
-| §13.4 | Complete ten-row algebraic classification of multipartite extremizers ($N \ge 7$) | `MultipartiteClassification.multipartite_rigidity`, `MultipartiteClassification.multipartite_equality_iff` |
-| §13.4 | Sharp eight-row realizability and exact losses on $(1,1,-2)$ and $(2,-2,-2)$ | `MultipartiteRealizability.multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`, `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` |
-| §13.4 | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) | `BalancedRepresentation.transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` |
+| §2–§3 | Unified global identity ($N = 3t + 2s$, $s \in \lbrace 0, 1, 2 \rbrace$) and exact core repair | `ShiftedCore`, `ShiftedRepair`, `CorePieces` |
+| §4 | Unified exterior discharging flow, distance bounds, and strict equality condition | `ShiftedOrdinary`, `ShiftedDistance`, `ShiftedSame`, `ShiftedPair`, `ShiftedPay`, `ShiftedShort*`, `ShiftedTiny` |
+| §5.4 | First rational crossing and uniform zero-score elimination ($s = 2$) | `ShiftedNoCore`, `NoCoreBoundary`, `FlatBoundary`, `ShiftedMotion`, `MinBoundary`, `Moving*`, `Copy*`, `ShiftedZero`, `ZeroRepair`, `ZeroComplete`, `ShiftedTerminal` |
+| §6.5, §8 | Shifted positive cores: recursive deletion, large range ($r \ge 41$), and kernel-checked range ($2 \le r \le 40$) | `ShiftedHasCore`, `ShiftedBest`, `ShiftedPositive`, `ShiftedDeficit`, `ShiftedShortSide`, `ShiftedLarge`, `ShiftedScalar`, `ShiftedMiddle`, `ShiftedPhi`, `ShiftedDeletion`, `ShiftedCheck`, `ShiftedNumbers`, `ShiftedFinite` |
+| §9.1 | All-order nonuniqueness: oriented graphs ($N \ge 4$) and $3$-graphs (every $N \ge 9$) | `Nonuniqueness.fdf_arc_nonuniqueness_all_N`, `Nonuniqueness.fdf_triple_nonuniqueness_all_N` |
+| §9.2 | Exact dense defect identity and equality structure ($M \ge \lfloor N^2/3 \rfloor$) | `Dense.fdf_exact_difference`, `Equality.fdf_dense_equality_structure` |
+| §9.3 | Ferrers nesting equivalence and local quadratic shadow rigidity | `Nesting.clean_iff_nested`, `Nesting.balanced_structure_iff`, `Perturbation.perturbation`, `Perturbation.local_rigidity` |
+| §9.4 | Complete ten-row algebraic classification of multipartite extremizers ($N \ge 7$) | `MultipartiteClassification.multipartite_rigidity`, `MultipartiteClassification.multipartite_equality_iff` |
+| §9.4 | Sharp eight-row realizability and exact losses on $(1,1,-2)$ and $(2,-2,-2)$ | `MultipartiteRealizability.multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`, `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` |
+| §9.4 | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) | `BalancedRepresentation.transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` |
 
 ---
 

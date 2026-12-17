@@ -12,12 +12,12 @@ This note records factual primary-source checks of Flynn Bettens, *The Minimum A
 
 ## Proof methods and quantitative thresholds
 
-| Aspect | This repository (`v2.0.0`) | Bettens (2026, v1) |
+| Aspect | This repository (`v2.1.1`) | Bettens (2026, v1) |
 |---|---|---|
 | Main result | Exact minimum $\lvert\mathcal{H}(\Gamma)\rvert$ for every $N \ge 0$, with attainment | Sharp asymptotic density $4/9$ with finite error terms |
 | Density threshold for error $\varepsilon > 0$ | $N \ge 2 + \lceil 2 / (3\varepsilon) \rceil$ | Witnessed by `fdf_of_bridge`: $N_B(\varepsilon) = \lceil (\lvert K \rvert + 2{,}995{,}200 + 2)/\varepsilon \rceil + 12$ |
 | Proof method | Combinatorial inequalities, shifted core repair, rational transfer, clone symmetrization, Ferrers nesting, kernel-checked integer bounds | Goodman bound ($a \ge 2/3$), 6-vertex flag-algebra SDP certificate ($a \le 6626/10000$, 19,305 types), 4-vertex 3-colored stability certificates, and 207-piece rational bridge |
-| Structural results | All-order nonuniqueness ($N \ge 4$ orientations, $N \ge 9$ $3$-graphs), nesting equivalence, local quadratic rigidity, complete multipartite classification ($N \ge 7$) | Asymptotic bound only |
+| Structural results | All-order nonuniqueness ($N \ge 4$ orientations, $N \ge 9$ $3$-graphs), nesting equivalence, local quadratic rigidity, sharp eight-row multipartite realizability, and balanced representation ($N \ge 7$) | Asymptotic bound only |
 | Lean axioms (`--trust=0`) | Strictly `[propext, Classical.choice, Quot.sound]` (0 `native_decide`) | Same 3 standard axioms plus 22 compiled `native_decide` evaluation axioms (reported pp. 25–26) |
 
 In `lean/FdF/Assembly.lean` (lines 205–213 and 276–306), the explicit witness expression in `fdf_of_bridge` combines the low-density error coefficient $2{,}995{,}200$ (`Order6Sound.lean`) with the window witness $K = 17/2 + \lvert K_2 \rvert + \lvert K_3 \rvert + \frac{4}{9}(\lvert K_1 \rvert / g + 1)$ where $g = 107 / 2{,}500{,}000$; exact rational evaluation of the published witnesses yields $C = \lvert K \rvert + 2{,}995{,}200 + 2 \approx 2.68 \times 10^9$ (without claiming Bettens attempted to optimize his threshold constant).

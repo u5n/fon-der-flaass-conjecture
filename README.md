@@ -3,7 +3,8 @@
 [![Verify Lean 4 Proof](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25297850.svg)](https://doi.org/10.5281/zenodo.25297850)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(44%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(43%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.03388-4c1.svg)](https://hexagonmath.org/2612.03388)
 
 **Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
 
@@ -100,14 +101,14 @@ Import `FonDerFlaassV2.Main` (all declarations below live in namespace `FonDerFl
 | Thm. 1.1 | `fdf_exact_sharp_all_N`, `cyclic_upper_bound` | Balanced cyclic attainment and blow-up optimality |
 | Thm. 1.1 | `turan34_exact_all_N`, `turan34_exact_sharp_all_N` | Exact complementary $(3,4)$-graph lower bound and attainment |
 | Cor. 1.2 | `turan34_asymptotic_all_N` | Quantitative density $\ge \frac{4}{9} - \varepsilon$ for $N \ge 2 + \lceil 2/(3\varepsilon) \rceil$ |
-| Prop. 13.1 | `fdf_arc_nonuniqueness_all_N`, `fdf_triple_nonuniqueness_all_N` | Nonisomorphic extremal orientations ($N \ge 4$) and $3$-graphs ($N \ge 9$) |
-| Prop. 13.2 | `fdf_dense_equality_structure` | Exact equality structure for $M \ge \lfloor N^2/3 \rfloor$ |
-| Prop. 13.3 | `clean_iff_nested`, `balanced_structure_iff` | Ferrers nesting equivalence on complete multipartite / balanced shadows |
-| Prop. 13.4 | `perturbation`, `fdf_exact_near_balanced`, `local_rigidity` | Quadratic local stability and shadow rigidity around balanced tripartitions |
-| Thm. 13.5 | `multipartite_rigidity`, `multipartite_equality_iff` | Ten-row algebraic classification of complete multipartite extremizers ($N \ge 7$) |
-| Thm. 13.6 | `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized` | Exact eight-row realizable iff classification and explicit Constructions I--II |
-| Thm. 13.6 | `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` | Sharp minimum losses ($1$ and $2$ triples) on excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ |
-| Thm. 13.7 | `transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) |
+| Prop. 9.1 | `fdf_arc_nonuniqueness_all_N`, `fdf_triple_nonuniqueness_all_N` | Nonisomorphic extremal orientations ($N \ge 4$) and $3$-graphs ($N \ge 9$) |
+| Prop. 9.2 | `fdf_dense_equality_structure` | Exact equality structure for $M \ge \lfloor N^2/3 \rfloor$ |
+| Prop. 9.3 | `clean_iff_nested`, `balanced_structure_iff` | Ferrers nesting equivalence on complete multipartite / balanced shadows |
+| Prop. 9.4 | `perturbation`, `fdf_exact_near_balanced`, `local_rigidity` | Quadratic local stability and shadow rigidity around balanced tripartitions |
+| Thm. 9.5 | `multipartite_rigidity`, `multipartite_equality_iff` | Ten-row algebraic classification of complete multipartite extremizers ($N \ge 7$) |
+| Thm. 9.6 | `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized` | Exact eight-row realizable iff classification and explicit Constructions I--II |
+| Thm. 9.6 | `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` | Sharp minimum losses ($1$ and $2$ triples) on excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ |
+| Thm. 9.7 | `transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) |
 
 Toolchain: **Lean `4.36.0`** · pinned **Mathlib [`fc4f59e5`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)** (locked in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json); do **not** run `lake update`).
 
@@ -147,6 +148,6 @@ Use the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25297850) for the pa
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.1.0. Preprint and Lean 4 formalization}
+  note         = {Version 2.1.1. Preprint and Lean 4 formalization}
 }
 ```

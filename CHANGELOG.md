@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.1 · 2026-12-17
+
+### Manuscript unification and repository polish
+
+* **Unified 10-section manuscript architecture ([43-page paper](paper/fon-der-flaass-conjecture.pdf)):** Merged the previously separate divisible-order (§§2–8) and shifted-order (§§9–12) expositions into a single cohesive all-order framework built on one consistent global notation ($h = \lceil N/3 \rceil$, $s = 3h - N \in \lbrace 0, 1, 2 \rbrace$, $t = N - 2h = h - s$, $R = \alpha + \beta$, $r = h - c = R - s$, unordered $O(S)$, and $Q_0(r) = r(r-1)(2r-1)/3$) from Section 2 through Section 9, eliminating all mid-paper notation shifts and expanding the shifted-core arguments to match the full exposition style.
+* **Clean mathematical prose and centralized Lean cross-reference:** Removed all 168 inline parenthetical Lean identifier tags (including module-private helper references) from the mathematical text and consolidated the mapping of all major theorems, corollaries, and propositions to public Lean declarations into a single cross-reference table (Table 3, Section 10).
+* **Typography, standalone arXiv archive, and links:** Rebuilt [paper/fon-der-flaass-conjecture.pdf](paper/fon-der-flaass-conjecture.pdf) and [arxiv-submission-v2.tar.gz](arxiv-submission-v2.tar.gz) with zero LaTeX warnings and zero overfull/underfull boxes (verified by isolated compilation), synchronized section/theorem numbers across `README.md`, `llms.txt`, `paper/blueprint.md`, and `.zenodo.json`, and added the canonical Hexagon preprint link (`https://hexagonmath.org/2612.03388`). Zero Lean source files were modified (`verification.json` and all 131 modules remain unchanged).
+
 ## v2.1.0 · 2026-12-17
 
 ### Mathematical results
