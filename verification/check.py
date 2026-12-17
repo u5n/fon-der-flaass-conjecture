@@ -37,6 +37,12 @@ MAIN = (
     "FonDerFlaassV2.local_rigidity",
     "FonDerFlaassV2.multipartite_rigidity",
     "FonDerFlaassV2.multipartite_equality_iff",
+    "FonDerFlaassV2.multipartite_equality_realizable_iff",
+    "FonDerFlaassV2.realizableSizePatterns_realized",
+    "FonDerFlaassV2.excluded_row_11m2_sharp",
+    "FonDerFlaassV2.excluded_row_2m2m2_sharp",
+    "FonDerFlaassV2.balanced_representation_of_multipartite_extremizer",
+    "FonDerFlaassV2.two_moves_needed_at_7",
 )
 COROLLARIES = (
     "FonDerFlaassCorollaries.target_fon_der_flaass_any_N",

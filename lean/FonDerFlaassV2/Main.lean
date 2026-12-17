@@ -8,6 +8,8 @@ import FonDerFlaassV2.Equality
 import FonDerFlaassV2.Nesting
 import FonDerFlaassV2.Perturbation
 import FonDerFlaassV2.MultipartiteClassification
+import FonDerFlaassV2.MultipartiteRealizability
+import FonDerFlaassV2.BalancedRepresentation
 
 /-!
 # Exact Fon-Der-Flaass bounds, attainment, stability, and extremal structure
@@ -24,9 +26,15 @@ This top-level module gathers the all-order v2 theorems:
 * Exact dense-regime structure (`fdf_dense_equality_structure`), Ferrers
   nesting characterization (`clean_iff_nested`, `balanced_structure_iff`),
   quadratic local stability and shadow rigidity (`perturbation`,
-  `fdf_exact_near_balanced`, `local_rigidity`), and complete if-and-only-if
-  classification of complete multipartite extremizers for every `N ≥ 7`
-  (`multipartite_equality_iff`).
+  `fdf_exact_near_balanced`, `local_rigidity`), complete if-and-only-if
+  classification and realizability of complete multipartite extremizers for
+  every `N ≥ 7` (`multipartite_equality_iff`,
+  `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`,
+  `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp`), and
+  labelled-triple-preserving balanced representation in at most two transfer
+  moves with sharpness at `N = 7`
+  (`balanced_representation_of_multipartite_extremizer`,
+  `two_moves_needed_at_7`).
 -/
 
 open Finset Fdf

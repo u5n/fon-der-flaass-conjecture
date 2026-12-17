@@ -58,7 +58,7 @@ We determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every o
 \]
 Balanced cyclic tripartite orientations attain all three values (and are optimal among all cyclic blow-ups). The edge density is at least $4/9-2/(3(N-2))$ for all $N\ge3$, and at least $4/9-\varepsilon$ once $N\ge 2+\lceil 2/(3\varepsilon)\rceil$.
 
-The proof reduces the count to comparing a functional of the undirected shadow against a sum of out-degree penalties. The divisible case uses a maximizing bipartite core, parity repair, clone symmetrization, and Ferrers nesting. For the other two residue classes we shift the core threshold, interpolate rationally along a vertex-copying operation, and analyze the equality case at zero score. We further establish all-order nonuniqueness of extremal oriented graphs ($N\ge4$) and extremal $3$-graphs (every $N\ge9$, including $N=10$), characterize clean extremizers on balanced tripartite shadows via Ferrers nesting, prove an explicit quadratic local stability and shadow rigidity theorem around balanced tripartitions, give a dense-regime defect identity, and completely classify all complete multipartite extremizers for $N\ge7$. All results are formalized in Lean~4 and verified with \texttt{{-}{-}trust=0} using only the three standard axioms.
+The proof reduces the count to comparing a functional of the undirected shadow against a sum of out-degree penalties. The divisible case uses a maximizing bipartite core, parity repair, clone symmetrization, and Ferrers nesting. For the other two residue classes we shift the core threshold, interpolate rationally along a vertex-copying operation, and analyze the equality case at zero score. We further establish all-order nonuniqueness of extremal oriented graphs ($N\ge4$) and extremal $3$-graphs (every $N\ge9$, including $N=10$), characterize $\Cfour$-free extremizers on balanced tripartite shadows via Ferrers nesting, prove an explicit quadratic local stability and shadow rigidity theorem around balanced tripartitions, and give a dense-regime defect identity. For complete multipartite shadows ($N\ge7$), we prove that precisely eight of the ten algebraically admissible tripartite offset patterns are realizable while the remaining two incur exact minimum losses of one and two triples, and that every clean complete multipartite extremizer admits a balanced complete tripartite clean representation preserving the exact labelled triple set, constructed via at most two single-vertex transfer moves (sharp for these moves on a clean extremizer of $K_{4,2,1}$ at $N=7$). The exact bounds, structural theorems, realizability results, balanced-representation theorem, and order-seven obstruction witness are formalized in Lean~4 and verified with \texttt{{-}{-}trust=0} using only the three standard axioms.
 \end{abstract}
 \maketitle
 
@@ -66,7 +66,7 @@ The proof reduces the count to comparing a functional of the undirected shadow a
 
 Tur\'an's $(3,4)$-problem \cite{Turan1941,Turan1961} asks for the minimum number of edges of a $3$-uniform hypergraph on $N$ vertices in which every four vertices span an edge. Such a hypergraph is called a \emph{$(3,4)$-graph}. Taking complements gives the equivalent problem of maximizing the number of triples in a $K_4^{(3)}$-free $3$-graph. Tur\'an's conjectured minimum asymptotic density is $4/9$ \cite{Keevash2011}. The constructions of Kostochka \cite{Kostochka1982} and Brown \cite{Brown1983} illustrate the multiplicity of candidates for equality. Here we determine the finite optimum in the class introduced by Fon-Der-Flaass \cite{FonDerFlaass1988}. The general problem for arbitrary $(3,4)$-graphs remains open.
 
-An \emph{oriented graph} $\Gamma$ has no loops and at most one arc on each unordered pair. We say it is \emph{$\Cfour$-free} when it has no induced directed four-cycle. Thus the forbidden configuration consists of $a\to b\to c\to d\to a$ on distinct vertices, with the two diagonals absent. We use the convention of the Lean statement and write
+An \emph{oriented graph} $\Gamma$ has no loops and at most one arc on each unordered pair. We say it is \emph{$\Cfour$-free} (or \emph{clean}) when it has no induced directed four-cycle. Thus the forbidden configuration consists of $a\to b\to c\to d\to a$ on distinct vertices, with the two diagonals absent. We use the convention of the Lean statement and write
 \begin{equation}\label{eq:fdf-def}
  \FDF(\Gamma)=\left\{e\in\binom V3 \ \middle|\ %
  \begin{array}{l}\Gamma[e]\text{ has no isolated vertex}\\
@@ -169,7 +169,7 @@ Every $\Cfour$-free oriented graph on $3n$ vertices, $n\ge0$, satisfies
 
 For $N=3n$, Section~\ref{sec:reduction} expresses the gap in \eqref{eq:main} as $H-D$, where $H$ depends on the shadow and $D$ measures the dispersion of the out-degrees. Sections~\ref{sec:core}--\ref{sec:existence} bound $H$ by optimizing a pair of sets that induce an approximate complete bipartite graph. Sections~\ref{sec:ferrers} and~\ref{sec:clone} use the orientation of this pair to bound $D$ from below. Section~\ref{sec:closure} compares the two estimates.
 
-For the two other orders, the center of the out-degree penalty and the threshold defining the bipartite core must be chosen separately. Section~\ref{sec:shift} gives the new reduction. Section~\ref{sec:pay} treats the exterior of a core, including the case of equality. Section~\ref{sec:zero} handles the absence of a positive core, and Section~\ref{sec:positive} completes the proof with the positive-core estimates. Section~\ref{sec:extremizers} develops the structural theory of equality: all-order nonuniqueness ($N\ge4$ for orientations, every $N\ge9$ for triple systems), the dense-regime defect identity, Ferrers nesting equivalence and local quadratic shadow rigidity around balanced tripartitions, and the complete classification of complete multipartite extremizers for $N\ge7$. Parenthetical tags such as \lean{globalLocal\_eq} give Lean declaration names.
+For the two other orders, the center of the out-degree penalty and the threshold defining the bipartite core must be chosen separately. Section~\ref{sec:shift} gives the new reduction. Section~\ref{sec:pay} treats the exterior of a core, including the case of equality. Section~\ref{sec:zero} handles the absence of a positive core, and Section~\ref{sec:positive} completes the proof with the positive-core estimates. Section~\ref{sec:extremizers} develops the structural theory of equality: all-order nonuniqueness ($N\ge4$ for orientations, every $N\ge9$ for triple systems), the dense-regime defect identity, Ferrers nesting equivalence and local quadratic shadow rigidity around balanced tripartitions, and the sharp classification of complete multipartite extremizers for $N\ge7$---including exact realizability of the eight zero-loss offset patterns, sharp triple losses on the two excluded shadows, and labelled-triple-preserving balancing in at most two vertex transfers. Parenthetical tags such as \lean{globalLocal\_eq} give Lean module or declaration names (some auxiliary lemmas referenced inside proofs are private to their modules).
 
 
 \section{Global Algebraic Reduction}\label{sec:reduction}
@@ -1965,7 +1965,7 @@ Each row follows directly from \eqref{eq:fdf-def}. For example, in the first row
 \end{proof}
 
 \subsection{Equality under a lower bound on the number of arcs}
-Put $n=\lfloor N/3\rfloor$, $M_*=\lfloor N^2/3\rfloor$. Let $S_1$ be the number of unordered triples spanning one arc. For any integer vector $z$ put $D_q(z)=\sum_v(q-z_v)(q-z_v-1)$.
+Put $n=\lfloor N/3\rfloor$, $M_*=\lfloor N^2/3\rfloor$. Let $S_1$ be the number of unordered triples spanning one arc. For any integer vector $z$ put $D_q(z)=\sum_v(q-z_v)(q-z_v-1)$, and write $D_q(\Gamma):=D_q((o_v)_{v\in V})$ for the out-degree dispersion of $\Gamma$ centered at~$q$.
 
 \begin{proposition}[Dense equality \lean{fdf\_exact\_difference, fdf\_dense\_equality\_structure}]\label{prop:dense}
 Let $\Gamma$ be an oriented graph with $M\ge M_*$. Then $2|\FDF|\le B_N$. Equality forces $M=M_*$ and every out-degree to belong to $\{n,n+1\}$. The shadow must be complete multipartite, with every part of size $n$ or $n+1$.
@@ -1981,7 +1981,7 @@ All terms on the right are nonnegative under the arc hypothesis. At equality the
 Proposition~\ref{prop:dense} holds even without the induced-cycle restriction. The assumption $M\ge M_*$ is essential to this argument because the last term of \eqref{eq:dense} can be negative.
 
 \subsection{Ferrers nesting and local quadratic shadow rigidity}
-Write $h=\lceil N/3\rceil$, $t=3h-N\in\{0,1,2\}$, and $m=N-2h=h-t$. Given a labeling $p:V\to I$, say that $\Gamma$ is \emph{Ferrers-nested} relative to $p$ if for every $a,c\in V$ with $p(a)=p(c)$ and every $i\in I$, the restricted out-neighborhoods $N^+_\Gamma(a)\cap p^{-1}(i)$ and $N^+_\Gamma(c)\cap p^{-1}(i)$ are comparable by inclusion \lean{Nested}.
+Write $h=\lceil N/3\rceil$, $t=3h-N\in\{0,1,2\}$, and $m=N-2h=h-t$ (shifting notation from Section~\ref{sec:shift}, where $L,s,t$ played the roles of $h,t,m$). Given a labeling $p:V\to I$, say that $\Gamma$ is \emph{Ferrers-nested} relative to $p$ if for every $a,c\in V$ with $p(a)=p(c)$ and every $i\in I$, the restricted out-neighborhoods $N^+_\Gamma(a)\cap p^{-1}(i)$ and $N^+_\Gamma(c)\cap p^{-1}(i)$ are comparable by inclusion \lean{Nested}.
 
 \begin{proposition}[Ferrers nesting characterization \lean{clean\_iff\_nested, balanced\_structure\_iff}]\label{prop:nesting}
 Let $\Gamma$ be an oriented graph whose shadow is complete multipartite with part labeling $p:V\to I$ (i.e., $u\sim v\iff p(u)\ne p(v)$). Then $\Gamma$ is $\Cfour$-free if and only if $\Gamma$ is Ferrers-nested relative to $p$. Moreover, if $p:V\to\{0,1,2\}$ is balanced (part sizes $\lfloor(N+2)/3\rfloor,\lfloor(N+1)/3\rfloor,\lfloor N/3\rfloor$), then $\Gamma$ is both $\Cfour$-free and extremal ($2|\FDF(\Gamma)|=B_N$) if and only if $\Gamma$ is Ferrers-nested relative to $p$ and every vertex has out-degree $h$ or $h-1$.
@@ -2028,7 +2028,7 @@ Let $N\ge7$, set $h=\lceil N/3\rceil$ and $t=3h-N\in\{0,1,2\}$, and let $\Gamma$
 \end{theorem}
 \begin{table}[ht]
 \centering\small
-\caption{Complete list of allowed part-size offsets $(a-h,b-h,c-h)$ from $h=\lceil N/3\rceil$ for complete multipartite extremizers ($N\ge7$).}\label{tab:multipartite}
+\caption{The ten algebraically admissible part-size offsets $(a-h,b-h,c-h)$ from $h=\lceil N/3\rceil$ arising in Theorem~\ref{thm:multipartite-class} ($N\ge7$).}\label{tab:multipartite}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}cl@{}}
 \toprule
@@ -2061,16 +2061,144 @@ Now $c\le b\le a$ implies $0\le r\le2$ and $c=h-r\ge1$. For each $t,r\in\{0,1,2\
 
 Conversely, if $A,B,C$ are three nonempty independent classes covering $V$, then the shadow is complete multipartite and evaluates identically to $H_h=-3(a-h+t)(b-h+t)(c-h+t)$ \lean{flat\_identity}. Substituting each of the ten rows of Table~\ref{tab:multipartite} yields $H_h+3t(t-1)=3D_h(\Gamma)$ under condition~(2), hence $2|\FDF(\Gamma)|=B_N$.
 \end{proof}
-Theorem~\ref{thm:multipartite-class} tests a given $\Cfour$-free orientation. Realizability of each unbalanced row in Table~\ref{tab:multipartite} with the required dispersion is a separate question. Combined with Proposition~\ref{prop:nesting}, the balanced rows $(0,0,0)$, $(0,-1,-1)$, and $(0,0,-1)$ yield an exact characterization of all balanced complete tripartite extremizers.
+Theorem~\ref{thm:multipartite-class} tests a given $\Cfour$-free orientation against the ten algebraically admissible offset patterns of Table~\ref{tab:multipartite}. We next determine which of those ten shadows actually admit a $\Cfour$-free orientation with the required out-degree dispersion, together with the exact minimum dispersion and triple loss on every row.
+
+\begin{theorem}[Realizability and exact losses \lean{MultipartiteRealizability}]\label{thm:realizability}
+Let $h\ge3$ be an integer, and let $(a,b,c)=(h+x,h+y,h+z)$ for a row $(x,y,z)$ of Table~\ref{tab:realizability}, with $N=a+b+c\ge7$. Over all $\Cfour$-free orientations $\Gamma$ of the complete tripartite shadow $K_{a,b,c}$, the exact minimum dispersion $\min D_h(\Gamma)$ and exact triple loss $B_N/2-\max|\FDF(\Gamma)|$ are given by Table~\ref{tab:realizability}, and every row is attained by the indicated Ferrers-reversal construction \textup{(I--IV)} \lean{realizableSizePatterns\_realized, excluded\_row\_11m2\_sharp, excluded\_row\_2m2m2\_sharp}.
+
+In particular, for every $N\ge7$, a $\Cfour$-free oriented graph $\Gamma$ on $N$ vertices simultaneously has a complete multipartite shadow and satisfies $2|\FDF(\Gamma)|=B_N$ if and only if its nonadjacency classes form three nonempty parts $A,B,C$ of ordered sizes $a\ge b\ge c\ge1$ whose offsets $(a-h,b-h,c-h)$ belong to one of the \emph{eight} zero-loss rows of Table~\ref{tab:realizability} and whose dispersion satisfies $D_h(\Gamma)=2\cdot\ind{c=h-2}$ \lean{multipartite\_equality\_realizable\_iff}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\caption{Exact minimum dispersion $\min D_h(\Gamma)$, exact triple loss $B_N/2-\max|\FDF(\Gamma)|$, and sharp witnesses \textup{(I--IV)} on the ten tripartite shadows of Table~\ref{tab:multipartite} ($h=\lceil N/3\rceil\ge3$).}\label{tab:realizability}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ccrrl@{}}
+\toprule
+$N\bmod 3$ ($t$) & $(a-h,\,b-h,\,c-h)$ & $\min D_h$ & $B_N/2-\max|\FDF|$ & Sharp witness \\ \midrule
+$0\ (t=0)$ & $(0,0,0)$   & $0$ & $0$ & Construction I \\
+$0\ (t=0)$ & $(1,0,-1)$  & $0$ & $0$ & Construction II \\
+$0\ (t=0)$ & $(1,1,-2)$  & $4$ & $1$ & Construction III (excluded) \\ \midrule
+$1\ (t=2)$ & $(0,-1,-1)$ & $0$ & $0$ & Construction I \\
+$1\ (t=2)$ & $(0,0,-2)$  & $2$ & $0$ & Construction II \\
+$1\ (t=2)$ & $(1,-1,-2)$ & $2$ & $0$ & Construction II \\
+$1\ (t=2)$ & $(2,-2,-2)$ & $6$ & $2$ & Construction IV (excluded) \\ \midrule
+$2\ (t=1)$ & $(0,0,-1)$  & $0$ & $0$ & Construction I \\
+$2\ (t=1)$ & $(1,-1,-1)$ & $0$ & $0$ & Construction II \\
+$2\ (t=1)$ & $(1,0,-2)$  & $2$ & $0$ & Construction II \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+As shown in the proof of Theorem~\ref{thm:multipartite-class}, for any orientation $\Gamma$ of $K_{a,b,c}$ with $t=3h-N$ we have \lean{tripartite\_count\_identity}
+\begin{equation}\label{eq:tri-gap}
+ 2|\FDF(\Gamma)|+D_h(\Gamma)-B_N=t(t-1)-(x+t)(y+t)(z+t).
+\end{equation}
+Evaluating the right-hand side on the ten rows of Table~\ref{tab:realizability} gives
+\begin{equation}\label{eq:row-gap}
+ 2|\FDF(\Gamma)|+D_h(\Gamma)=B_N+2\cdot\ind{c=h-2}.
+\end{equation}
+Thus maximizing $|\FDF(\Gamma)|$ on each row is equivalent to minimizing $D_h(\Gamma)$.
+
+For any $\Cfour$-free orientation of a complete bipartite graph between nonempty independent parts $U,W$, Proposition~\ref{prop:nesting} implies that the out-neighborhoods from $U$ into $W$ are linearly ordered by inclusion. Choosing $u\in U$ with minimum out-neighborhood in $W$, either $u$ is a sink in $U\cup W$ (if its out-neighborhood is empty) or any vertex in its out-neighborhood is a sink of $U\cup W$ lying in $W$ \lean{clean\_bipartite\_exists\_sink}. Reversing all arcs likewise produces a source in $U\cup W$ \lean{clean\_bipartite\_exists\_source}. The same argument applies to all nonempty induced subparts.
+
+Each summand $(h-o_v)(h-o_v-1)$ of $D_h(\Gamma)$ is nonnegative and even, vanishing precisely when $o_v\in\{h-1,h\}$. Whenever $c=h-2$, a sink $p$ of $A\cup B$ has all its out-neighbors in $C$, so $o_p\le h-2$ and its summand is at least~$2$, giving $D_h(\Gamma)\ge2$.
+
+\emph{Lower bound on $(1,1,-2)$ \lean{excluded\_row\_11m2\_deficit}.}
+Here $(a,b,c)=(h+1,h+1,h-2)$. A sink $p$ of $A\cup B$ satisfies $o_p\le c=h-2$ (contributing at least~$2$ to $D_h$), while a source $q$ of $A\cup B$ beats every vertex in the opposite part of $A\cup B$ and hence satisfies $o_q\ge h+1$ (contributing at least~$2$). Clearly $p\ne q$, so $D_h(\Gamma)\ge4$, and \eqref{eq:row-gap} yields $2|\FDF(\Gamma)|+2\le B_{3h}$.
+
+\emph{Lower bound on $(2,-2,-2)$ \lean{excluded\_row\_2m2m2\_deficit}.}
+Put $k=h-2\ge1$, so $(a,b,c)=(k+4,k,k)$. We claim that
+\begin{equation}\label{eq:three-sinks}
+ \sum_{v\in V}\pos{k+1-o_v}\ge3.
+\end{equation}
+Suppose for contradiction that the sum is at most~$2$. Choose a sink $p$ of $A\cup B$ and a sink $q$ of $A\cup C$; then $o_p\le k$ and $o_q\le k$.
+If $p=q$, then $p\in A$ has no out-neighbors in $B\cup C$, so $o_p=0$ and $\pos{k+1-o_p}=k+1$. This already exceeds~$2$ for $k\ge2$. For $k=1$, the sum is saturated at~$p$, so every $v\ne p$ has $o_v\ge2$. Every vertex of $A\setminus\{p\}$ must therefore beat both singleton vertices. Yet $B$ and $C$ are singletons, so the sink of $B\cup C$ can beat only $p$, giving out-degree at most~$1$, a contradiction.
+
+Hence $p\ne q$. Both must satisfy $o_p=o_q=k$, and every vertex $v\notin\{p,q\}$ satisfies $o_v\ge k+1$. In particular $p$ beats all of $C$ and $q$ beats all of $B$. Therefore we cannot have both $p\in B$ and $q\in C$ (as $p\to q$ and $q\to p$ would both hold). Swapping $(B,p)$ with $(C,q)$ if necessary, assume $p\in A$.
+\begin{itemize}[leftmargin=1.6em]
+ \item If $q\in A$, delete $p$ and $q$ and set $A'=A\setminus\{p,q\}$ (size $k+2$). Every vertex of $A'$ retains out-degree at least $k+1$ (since $p,q\in A$ are nonadjacent to $A'$). Because $p$ is a sink on $A\cup B$ and $q$ beats all of $B$, each $b\in B$ loses exactly one out-neighbor ($p$) and retains out-degree at least~$k$ in $A'\cup B\cup C$. Symmetrically, $p$ beats all of $C$ and $q$ is a sink on $A\cup C$, so each $c\in C$ loses exactly one out-neighbor ($q$) and retains out-degree at least~$k$. Now a sink $u_1$ of $A'\cup B$ cannot lie in $A'$ (otherwise its remaining out-degree would be at most $|C|=k$), so $u_1\in B$ and beats all of $C$. Symmetrically, a sink $u_2$ of $A'\cup C$ lies in $C$ and beats all of $B$, contradicting antisymmetry on $\{u_1,u_2\}$.
+ \item If $q\in C$, delete $p$ and $q$. Every vertex $a'\in A\setminus\{p\}$ loses at most one out-neighbor (namely $q$), and every $b\in B$ beats $p$ and loses to $q$ (since $q$ beats all of $B$), so every $b\in B$ also loses exactly one out-neighbor ($p$). Hence every vertex of $(A\setminus\{p\})\cup B$ retains out-degree at least $k$ in $V\setminus\{p,q\}$. Yet a sink of $(A\setminus\{p\})\cup B$ can beat only vertices of $C\setminus\{q\}$, of which there are $k-1$, a contradiction.
+\end{itemize}
+This establishes \eqref{eq:three-sinks}. Since $(h-o)(h-o-1)=(k+2-o)(k+1-o)\ge 2\pos{k+1-o}$ for every integer $o$, summing over $v\in V$ gives $D_h(\Gamma)\ge6$, and \eqref{eq:row-gap} yields $2|\FDF(\Gamma)|+4\le B_{3h-2}$.
+
+\emph{Sharp Ferrers-reversal witnesses \textup{(I--IV)}.}
+Label the parts $A_1,\dots,A_a$, $B_1,\dots,B_b$, $C_1,\dots,C_c$. Starting from the cyclic orientation $A\to B\to C\to A$, specify three weakly decreasing integer lists $r=(r_1,\dots,r_a)$ in $[0,b]$, $s=(s_1,\dots,s_b)$ in $[0,c]$, and $u=(u_1,\dots,u_c)$ in $[0,a]$; reverse the arcs $A_i\to B_j$ with $1\le j\le r_i$, $B_j\to C_\ell$ with $1\le\ell\le s_j$, and $C_\ell\to A_i$ with $1\le i\le u_\ell$ \lean{ferrersTri}. Because each reversal board is a Ferrers diagram, every cross pair is nested and the resulting orientation is $\Cfour$-free by Proposition~\ref{prop:nesting}. The out-degrees are
+\[
+ o(A_i)=b-r_i+\#\{\ell:u_\ell\ge i\},\quad
+ o(B_j)=c-s_j+\#\{i:r_i\ge j\},\quad
+ o(C_\ell)=a-u_\ell+\#\{j:s_j\ge\ell\}.
+\]
+Writing $v^{[m]}$ for $m$ consecutive copies of $v$, the four constructions are:
+\begin{enumerate}[label=\textup{\Roman*.},leftmargin=2.1em]
+ \item \emph{Balanced rows $(0,0,0),(0,-1,-1),(0,0,-1)$:} $r=0^{[a]}$, $s=0^{[b]}$, $u=0^{[c]}$. Every out-degree is $a,b$, or $c$, all in $\{h-1,h\}$, so $D_h=0$.
+ \item \emph{Unbalanced realizable rows $(1,0,-1),(0,0,-2),(1,-1,-2),(1,-1,-1),(1,0,-2)$:} $r=(b-1,0^{[a-1]})$, $s=0^{[b]}$, $u=1^{[c]}$. The out-degrees are $c+1$ at $A_1$, $b$ on $A\setminus\{A_1\}$, $c+1$ on $B_1,\dots,B_{b-1}$, $c$ at $B_b$, and $a-1$ on $C$. On all five rows, every vertex other than $B_b$ has out-degree in $\{h-1,h\}$, while $o(B_b)=c$ contributes $2\cdot\ind{c=h-2}$. Thus $D_h=2\cdot\ind{c=h-2}$ and $2|\FDF|=B_N$.
+ \item \emph{Excluded row $(1,1,-2)$, $(a,b,c)=(h+1,h+1,h-2)$:}
+ \[
+  r=(h,\,h-1,\,1^{[h-2]},\,0),\qquad s=(h-2,\,0^{[h]}),\qquad u=(2^{[h-2]}).
+ \]
+ The out-degrees are $(h-1,\,h^{[h-1]},\,h+1)$ on $A$, $(h^{[h-1]},\,h-1,\,h-2)$ on $B$, and $(h^{[h-2]})$ on $C$, giving $D_h=4$ and $2|\FDF|=B_{3h}-2$.
+ \item \emph{Excluded row $(2,-2,-2)$, $(a,b,c)=(k+4,k,k)$ with $k=h-2\ge1$:}
+ \[
+  r=(k-1,\,k-1,\,0^{[k+2]}),\qquad s=(1^{[k-1]},\,0),\qquad u=(k+2,\,2^{[k-1]}).
+ \]
+ The out-degrees are $((k+1)^{[k+2]},\,k,\,k)$ on $A$, $((k+1)^{[k-1]},\,k)$ on $B$, and $(k+1,\,(k+2)^{[k-1]})$ on $C$ (with empty blocks omitted at $k=1$), giving $D_h=6$ and $2|\FDF|=B_{3h-2}-4$.
+\end{enumerate}
+Combining these bounds and witnesses with Theorem~\ref{thm:multipartite-class} yields the eight-row if-and-only-if classification.
+\end{proof}
+
+Although five unbalanced tripartite shadows arise at equality in Theorem~\ref{thm:realizability}, they produce no new extremal $3$-uniform hypergraphs beyond those already realized on balanced tripartite shadows.
+
+\begin{theorem}[Balanced representation \lean{BalancedRepresentation}]\label{thm:balanced-rep}
+Let $N\ge7$ and let $\Gamma$ be a $\Cfour$-free oriented graph on $V$ with complete multipartite shadow satisfying $2|\FDF(\Gamma)|=B_N$. Then there exists a $\Cfour$-free orientation $\Gamma'$ of a balanced complete tripartite graph on the \emph{same} labelled vertex set $V$ such that $\FDF(\Gamma')=\FDF(\Gamma)$, constructed from $\Gamma$ by at most two single-vertex transfer moves \lean{balanced\_representation\_of\_multipartite\_extremizer}. The bound is sharp for these transfer moves: there exists a clean extremizer on $K_{4,2,1}$ at $N=7$ requiring two such moves \lean{two\_moves\_needed\_at\_7}.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:realizability}, the nonadjacency classes of $\Gamma$ form three nonempty independent parts $A,B,C$ of sizes $a\ge b\ge c\ge1$ matching one of the eight zero-loss rows of Table~\ref{tab:realizability}, with $D_h(\Gamma)=2\cdot\ind{c=h-2}$. If $a-c\le1$ the shadow is already balanced and zero moves suffice.
+
+\emph{Single-vertex transfer move \lean{transferVertex}.}
+Let $(X,Y,Z)$ be any permutation of $(A,B,C)$, and suppose $x\in X$ is \emph{transfer-eligible} from $X$ to $Y$, meaning that $x\to y$ for all $y\in Y$ and $z\to x$ for all $z\in Z$. Define $\Gamma'$ by moving $x$ into $Y$: keep every arc disjoint from $x$ unchanged, keep $z\to x$ for all $z\in Z$, remove all arcs between $x$ and $Y$, and add $x\to u$ for all $u\in X'=X\setminus\{x\}$. Clearly $\Gamma'$ is an orientation of the complete tripartite graph with parts $(X',\,Y\cup\{x\},\,Z)$. Because $x$ has uniform orientation toward each of the other two classes ($x\to X'$ and $Z\to x$), no induced $\Cfour$ can pass through $x$, so $\Gamma'$ remains $\Cfour$-free \lean{transferVertex\_clean}.
+
+We verify that $\FDF(\Gamma')=\FDF(\Gamma)$ \lean{transferVertex\_FDF\_eq}. Every triple not containing $x$ induces the identical subgraph in $\Gamma$ and $\Gamma'$. Consider a triple $\{x,u,v\}$ with distinct $u,v\in V\setminus\{x\}$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt plus 2pt,topsep=5pt plus 2pt]
+ \item If $u,v\in X'$, then $x$ is isolated in $\Gamma[\{x,u,v\}]$ and has out-degree~$2$ in $\Gamma'[\{x,u,v\}]$, so $\{x,u,v\}$ is excluded in both. Symmetrically, if $u,v\in Y$, then $x$ has out-degree~$2$ in $\Gamma$ and is isolated in $\Gamma'$, so excluded in both.
+ \item If $u,v\in Z$, then $u\to x\leftarrow v$ is an in-star in both $\Gamma$ and $\Gamma'$, so included in both.
+ \item If $u\in X'$ and $v\in Y$, then $u\sim v$ holds in both graphs. In $\Gamma$ we have $x\to v$ (yielding either the in-star $u\to v\leftarrow x$ or the directed path $x\to v\to u$), and in $\Gamma'$ we have $x\to u$ (yielding either the in-star $v\to u\leftarrow x$ or the directed path $x\to u\to v$). In every case each vertex has degree at least~$1$ and out-degree at most~$1$, so $\{x,u,v\}$ is included in both.
+ \item If $z\in Z$ and $w\in X'\cup Y$, then $z\to x$ holds in both graphs and $w\sim z$ holds in both. If $z\to w$, then $z$ has out-degree~$2$ on $\{x,w,z\}$ in both graphs (excluded in both). If $w\to z$, then in $\Gamma$ either $w\in X'$ (giving the directed path $w\to z\to x$) or $w\in Y$ (giving the directed triangle $w\to z\to x\to w$), and in $\Gamma'$ the roles of $X'$ and $Y$ simply swap; thus $\{x,w,z\}$ is included in both graphs precisely when $w\to z$.
+\end{itemize}
+Hence $\FDF(\Gamma')=\FDF(\Gamma)$ as subsets of $\binom{V}{3}$.
+
+\emph{Balancing in at most two moves.}
+Suppose now that $(a-h,b-h,c-h)$ is one of the five unbalanced zero-loss rows: $(1,0,-1)$, $(0,0,-2)$, $(1,-1,-2)$, $(1,-1,-1)$, or $(1,0,-2)$. Thus $c\in\{h-2,h-1\}$ and either $a=b=h$ or $a=h+1$ with $b\in\{h-1,h\}$. Choose a sink $x$ on $A\cup B$; then $o_x\le c$. If $c=h-1$, then $D_h(\Gamma)=0$ forces $o_x=h-1=c$; if $c=h-2$, then $D_h(\Gamma)=2$ forces $o_x=h-2=c$ and $x$ accounts for the entire dispersion. In both cases $x$ beats all of $C$ (and loses to the opposite part of $A\cup B$), and every vertex $v\ne x$ satisfies $o_v\in\{h-1,h\}$.
+
+If $x\in A$, or if $a=b$ (swapping the names of $A$ and $B$ so $x\in A$), then $x$ is transfer-eligible from $A$ to $C$. Moving $x$ from $A$ to $C$ produces part sizes $(a-1,b,c+1)$, which are balanced on all five rows (one move).
+
+Otherwise $x\in B$ and $a=h+1$, so $b\in\{h-1,h\}$. We claim there exists $y\in A$ that is transfer-eligible from $A$ to $B$ (beats all of $B$ and loses to all of $C$):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt plus 2pt,topsep=5pt plus 2pt]
+ \item If $b=h$, pick a source $y$ on $A\cup B$. If $y\in B$, then $y$ beats all $h+1$ vertices of $A$, so $o_y\ge h+1$, impossible since $o_x=c\le h-1$ and every other vertex has out-degree in $\{h-1,h\}$. Thus $y\in A$, and its $b=h$ arcs to $B$ saturate its maximum possible out-degree~$h$, forcing $C\to y$.
+ \item If $b=h-1$, pick a sink $y$ on $A\cup C$. If $y\in C$, then $y$ has no out-neighbors in $A\cup C$ and loses to $x\in B$ (since $x\to C$), so $o_y\le b-1=h-2$. Since $y\ne x$ (as $x\in B$ and $y\in C$), we must have $o_y\ge h-1$, a contradiction. Thus $y\in A$ loses to all of $C$, and $o_y\ge h-1=b$ forces $y$ to beat all of $B$.
+\end{itemize}
+Transfer $y$ from $A$ to $B$; the new part sizes are $(h,\,b+1,\,c)$. If $b=c=h-1$ (row $(1,-1,-1)$), the parts $(h,h,h-1)$ are already balanced (one move). In the remaining cases ($b=h$ or $c=h-2$), the vertex $x\in B$ still loses to all of $A\setminus\{y\}$ (and is now in the same part as $y$) and beats all of $C$, so $x$ is transfer-eligible from $B\cup\{y\}$ to $C$. A second transfer moves $x$ to $C$, yielding balanced sizes $(h,\,b,\,c+1)$ in two moves.
+
+\emph{Sharpness of two moves at $N=7$ \lean{two\_moves\_needed\_at\_7}.}
+Take $N=7$ ($h=3$) and $(a,b,c)=(4,2,1)$ with the Ferrers-reversal orientation $r=(1,1,1,0)$, $s=(1,0)$, $u=(3)$ in the notation of Theorem~\ref{thm:realizability}. Its out-degrees are $(2,2,2,2)$ on $A$, $(3,1)$ on $B$, and $(2)$ on $C$, giving $D_3=2$ and $2|\FDF|=46=B_7$. The only single transfer move reducing $(4,2,1)$ to balanced sizes $(3,2,2)$ would transfer some $x\in A$ to $C$, which requires $B\to x$; however, $r_i\le1<2$ for every $i\in\{1,2,3,4\}$, so every vertex of $A$ beats $B_2\in B$ and no single balancing move exists.
+\end{proof}
+
+\begin{remark}[Relation to Kostochka systems]\label{rem:kostochka}
+For $N=3n\ge9$, Theorem~\ref{thm:balanced-rep} reduces the labelled triple system of every clean complete multipartite extremizer to a clean orientation of the balanced shadow $K_{n,n,n}$. By Theorem~2 of Fon-Der-Flaass~\cite{FonDerFlaass1988} (applied to the arc-reversed orientation, since condition \textup{(T1)} of \cite{FonDerFlaass1988} includes triples containing a vertex of in-degree~$2$ in the $(3,4)$-graph, whereas our complementary $(3,4)$-graph $\cH(\Gamma)$ uses out-degree~$2$), the complementary $(3,4)$-graphs arising from balanced $K_{n,n,n}$ extremizers are precisely the Kostochka systems~\cite{Kostochka1982} up to isomorphism. Thus the unbalanced zero-loss rows of Table~\ref{tab:realizability} enlarge the class of extremal oriented graphs (producing distinct shadows) without creating new extremal $3$-uniform hypergraphs beyond those already realized on balanced tripartite shadows.
+\end{remark}
 
 \section{Formal verification and comparison}\label{sec:formal}
 
 \subsection{Proof organization and reproducibility}
 The Lean formalization is available on GitHub in the repository
 \href{https://github.com/u5n/fon-der-flaass-conjecture}{\texttt{u5n/fon-der-flaass-conjecture}}.
-The $75$ modules in \texttt{lean/Conjectures/} establish Theorem~\ref{thm:main}, the directed estimates and the algebraic identities used throughout the proof. The $54$ modules in \texttt{lean/FonDerFlaassV2/} treat the remaining orders, attainment, density and extremal structure. All $129$ modules use Lean~4.36.0 and the Mathlib revision pinned in \texttt{lake-manifest.json}. The proof of Theorem~\ref{thm:exact} is assembled in \texttt{Main.lean} from the two cases of the shifted inequality and Theorem~\ref{thm:main}. The table lists the modules used at each step.
-\begin{center}\small
-\renewcommand{\arraystretch}{1.17}
+The $75$ modules in \texttt{lean/Conjectures/} establish Theorem~\ref{thm:main}, the directed estimates and the algebraic identities used throughout the proof. The $56$ modules in \texttt{lean/FonDerFlaassV2/} treat the remaining orders, attainment, density, extremal structure, multipartite realizability, and balanced representation. All $131$ modules use Lean~4.36.0 and the Mathlib revision pinned in \texttt{lake-manifest.json}. The proof of Theorem~\ref{thm:exact} is assembled in \texttt{Main.lean} from the two cases of the shifted inequality and Theorem~\ref{thm:main}; Table~\ref{tab:modules} lists the v2 modules used at each step.
+\begin{table}[ht]
+\centering\small
+\caption{Selected modules from the $56$-module Lean development in \texttt{lean/FonDerFlaassV2/}.}\label{tab:modules}
+\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Result or argument & Lean modules \\ \midrule
@@ -2084,17 +2212,18 @@ Positive score and scalar closure & \texttt{ShiftedHasCore}, \texttt{ShiftedLarg
 Finite check and its soundness & \texttt{ShiftedCheck}, \texttt{ShiftedNumbers}, \texttt{ShiftedFinite}\\
 Nonuniqueness and dense equality & \texttt{Nonuniqueness}, \texttt{Dense}, \texttt{Equality}\\
 Nesting, rigidity, and classification & \texttt{Nesting}, \texttt{Perturbation}, \texttt{MultipartiteClassification}\\
+Realizability and balanced representation & \texttt{MultipartiteRealizability}, \texttt{BalancedRepresentation}\\
 Assembly and density estimate & \texttt{AllOrders}, \texttt{Asymptotic}, \texttt{Main}\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
 The declaration \texttt{FonDerFlaassV2.fdf\_exact\_all\_N} is the doubled upper bound of Theorem~\ref{thm:exact}. Its type is restated in \texttt{Audit.lean} using the oriented relation, the forbidden pattern, and a filter on the three-element subsets. The file \texttt{Results.lean} lists the additional conclusions, including attainment and the complementary count. With the pinned dependencies installed, run
 \begin{verbatim}
 lake build
 lake env lean --trust=0 Audit.lean
 \end{verbatim}
-Each report lists exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The checks of Section~\ref{sec:closure} and of Proposition~\ref{prop:shift-finite} use kernel reduction. No external search program, solver output or native evaluation axiom is needed by the all-order theorem.
+Each of the $26$ reports in \texttt{Audit.lean} (and three additional axiom reports for declarations from \texttt{Corollaries.lean}, $29$ audited declarations in total) lists exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and the exported proof terms are independently accepted by \texttt{leanchecker} and \texttt{leanchecker-paranoid}. In \texttt{BalancedRepresentation.lean}, the exported theorem for Theorem~\ref{thm:balanced-rep} \lean{balanced\_representation\_of\_multipartite\_extremizer} states the existence of a balanced clean representation preserving $\FDF$ (with its proof executing zero, one, or two \texttt{transferVertex} steps), while the order-seven witness \lean{two\_moves\_needed\_at\_7} formally establishes an extremizer on $K_{4,2,1}$ admitting no eligible $A\to C$ transfer; the reduction of any single balancing transfer on $(4,2,1)$ to $A\to C$ and the historical Kostochka identification in Remark~\ref{rem:kostochka} are mathematical consequences presented in the text. The checks of Section~\ref{sec:closure} and of Proposition~\ref{prop:shift-finite} use kernel reduction. No external search program, solver output or native evaluation axiom is needed by the all-order theorem.
 
 \subsection{Relation to the result of Bettens}
 Bettens \cite[pp.~2--3, 25--26]{Bettens2026} proves the sharp asymptotic result for the same oriented-graph class. In the accompanying Lean~4.33.0 archive, \texttt{FdF/Basic.lean} defines the density $\rho$ of our $\FDF$ by averaging over ordered triples of distinct vertices. The theorem \texttt{FdF.Bridge.fdf\_conjecture} in \texttt{FdF/BridgeFinal4.lean} states that for each positive rational $\varepsilon$ one has $\rho\le5/9+\varepsilon$ at all sufficiently large orders. Table~\ref{tab:comparison} compares the two statements and their proofs.
@@ -2137,7 +2266,6 @@ Bettens reports the three standard Lean axioms and $22$ additional evaluation ax
 \section*{Acknowledgments}
 The author thanks the \texttt{goldbach.tech} platform for formulating the divisible-order formalization target and for its verification of that proof. The author used Codex and Antigravity/Gemini for mathematical exploration, Lean formalization and manuscript preparation and takes responsibility for the content. The Zenodo concept DOI for the project is \href{https://doi.org/10.5281/zenodo.25297850}{\texttt{10.5281/zenodo.25297850}}.
 
-\clearpage
 \bibliographystyle{amsplain}
 \bibliography{references}
 

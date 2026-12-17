@@ -1,13 +1,20 @@
-✔ [2210/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic (5.5s)
-✔ [2212/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs (16s)
-✔ [2214/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSums (16s)
-✔ [2216/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CorePhi (16s)
-✔ [2218/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterScalar (16s)
-✔ [2220/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallCheck (16s)
-✔ [2222/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.LargeScalar (16s)
-✔ [2224/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMax (18s)
-✔ [2226/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreParity (18s)
-⚠ [2228/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterWeights (18s)
+✔ [2210/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic (4.8s)
+✔ [2212/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSums (12s)
+⚠ [2214/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalBubble (13s)
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalBubble.lean:80:38: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tail, Fin.val_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2216/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CorePhi (13s)
+✔ [2218/2478] Built FonDerFlaassV2.ShiftedCheck (15s)
+✔ [2220/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPairs (17s)
+✔ [2222/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMax (17s)
+✔ [2224/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreParity (17s)
+✔ [2226/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterScalar (17s)
+⚠ [2228/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterWeights (17s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:37:41: `if_true` has been deprecated: Use `ite_true` instead
 
 Hint: Replace the deprecated name:
@@ -41,7 +48,9 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterWeights.lean:90:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [2230/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneScalar (18s)
+✔ [2230/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallCheck (17s)
+✔ [2232/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.LargeScalar (17s)
+⚠ [2234/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneScalar (17s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CloneScalar.lean:24:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -50,7 +59,7 @@ warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/CloneSca
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [2232/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBasic (18s)
+⚠ [2236/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBasic (17s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBasic.lean:28:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -59,16 +68,8 @@ warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersB
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [2234/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalBubble (18s)
-warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalBubble.lean:80:38: This simp argument is unused:
-  Nat.add_comm
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [tail, Fin.val_succ]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [2236/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalSort (18s)
-warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalSort.lean:14:2: Try this:
+⚠ [2238/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalSort (17s)
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalSort.lean:14:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -76,7 +77,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalSort.lean:15:2: Try this:
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalSort.lean:15:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -84,11 +85,10 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [2238/2474] Built FonDerFlaassV2.ShiftedDefs (18s)
-✔ [2240/2474] Built FonDerFlaassV2.ShiftedSame (18s)
-✔ [2242/2474] Built FonDerFlaassV2.ShiftedCheck (18s)
-✔ [2244/2474] Built FonDerFlaassV2.ShiftedScalar (18s)
-⚠ [2246/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalLocal (18s)
+✔ [2240/2478] Built FonDerFlaassV2.ShiftedDefs (17s)
+✔ [2242/2478] Built FonDerFlaassV2.ShiftedSame (17s)
+✔ [2244/2478] Built FonDerFlaassV2.ShiftedScalar (17s)
+⚠ [2246/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalLocal (17s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalLocal.lean:48:69: This simp argument is unused:
   Ne.symm huv
 
@@ -103,12 +103,8 @@ Hint: Omit it from the simp argument list.
   [apply] simp [globalGoodOrd, adj, bit, ho.1, huv, hu, hv]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [2248/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSplit (10s)
-✔ [2250/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMove (10s)
-✔ [2252/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExpand (10s)
-✔ [2254/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex (10s)
-✔ [2256/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordUniform (11s)
-⚠ [2258/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalAlgebra (11s)
+✔ [2248/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreSplit (6.1s)
+⚠ [2250/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalAlgebra (11s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalAlgebra.lean:49:13: This simp argument is unused:
   ← mul_sum
 
@@ -118,14 +114,13 @@ Hint: Omit it from the simp argument list.
 Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [2259/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordScale (12s)
-⚠ [2261/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterPay (12s)
+✔ [2252/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMove (12s)
+⚠ [2254/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterPay (12s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterPay.lean:114:32: `if_true` has been deprecated: Use `ite_true` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
-✔ [2263/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneLocal (12s)
-⚠ [2265/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersSlots (12s)
+⚠ [2256/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersSlots (12s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersSlots.lean:28:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -142,9 +137,10 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hx
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [2267/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersNesting (12s)
-✔ [2269/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersFinish (12s)
-⚠ [2272/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterExpand (12s)
+✔ [2258/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordUniform (12s)
+✔ [2260/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExpand (12s)
+✔ [2262/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersNesting (12s)
+⚠ [2264/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterExpand (12s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:88:23: Unused tactic linter: `<;>` can be replaced with `;`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -170,34 +166,15 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterExpand.lean:204:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✔ [2274/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordDelete (13s)
-✔ [2276/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreZ (13s)
-✔ [2278/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreRepair (13s)
-✔ [2280/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumB (16s)
-✔ [2282/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumG (16s)
-✔ [2284/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumF (16s)
-✔ [2286/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumD (18s)
-✔ [2288/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumH (18s)
-✔ [2290/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumI (18s)
-✔ [2292/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumJ (18s)
-✔ [2294/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumK (18s)
-✔ [2296/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumC (18s)
-✔ [2298/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumE (18s)
-⚠ [2300/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalTransport (15s)
-warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalTransport.lean:59:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-⚠ [2302/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterCompress (15s)
-warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterCompress.lean:132:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterCompress.lean:146:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-⚠ [2304/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalCount (15s)
+✔ [2266/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordDelete (11s)
+✔ [2268/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreZ (11s)
+✔ [2270/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordScale (13s)
+✔ [2271/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreRepair (11s)
+✔ [2273/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallConvex (13s)
+✔ [2275/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneLocal (13s)
+✔ [2277/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersFinish (13s)
+✔ [2280/2478] Built FonDerFlaassV2.ShiftedPair (13s)
+⚠ [2282/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalCount (7.8s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalCount.lean:95:48: This simp argument is unused:
   or_assoc
 
@@ -212,20 +189,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [globalSum3, globalOrd, bit, card_eq_sum_ones, Nat.cast_sum, sum_filter]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [2306/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumA (17s)
-✔ [2308/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordRound (16s)
-⚠ [2310/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.ClonePhi (16s)
-warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/ClonePhi.lean:50:56: This simp argument is unused:
-  ← sum_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [sum_add_distrib, sum_sub_distrib, ← mul_sum]
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [2312/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersInternal (16s)
-⚠ [2314/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterFlow (16s)
+⚠ [2284/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterFlow (10s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterFlow.lean:100:36: This simp argument is unused:
   hPn
 
@@ -262,15 +226,52 @@ Hint: Omit it from the simp argument list.
   [apply] simp [w, p, q, N, outerLamb, outerExtra, outerSameBill, outerCrossFree, outerBias, bit, hSu, hSv, hp, hE]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [2316/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalarCore (18s)
-✔ [2318/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBestCaps (10s)
-✔ [2320/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordJump (10s)
-✔ [2322/2474] Built FonDerFlaassV2.ShiftedPhi (10s)
-✔ [2324/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreCombine (9.3s)
-✔ [2326/2474] Built FonDerFlaassV2.Bounds (9.6s)
-✔ [2328/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallFinite (9.5s)
-✔ [2330/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalFrozen (10s)
-⚠ [2332/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBudget (10s)
+✔ [2286/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersInternal (13s)
+⚠ [2288/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterCompress (14s)
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterCompress.lean:132:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterCompress.lean:146:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [2289/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBestCaps (15s)
+✔ [2292/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordJump (15s)
+✔ [2294/2478] Built FonDerFlaassV2.ShiftedPhi (16s)
+✔ [2295/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordRound (17s)
+✔ [2297/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreCombine (17s)
+✔ [2300/2478] Built FonDerFlaassV2.Bounds (11s)
+✔ [2302/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalFrozen (9.7s)
+✔ [2304/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumG (19s)
+✔ [2306/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumI (19s)
+✔ [2308/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumB (19s)
+✔ [2310/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumA (20s)
+✔ [2312/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumC (20s)
+✔ [2314/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumD (20s)
+✔ [2316/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumE (20s)
+✔ [2318/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumF (20s)
+✔ [2320/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumH (20s)
+✔ [2322/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumJ (20s)
+✔ [2324/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallNumK (20s)
+⚠ [2326/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.ClonePhi (20s)
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/ClonePhi.lean:50:56: This simp argument is unused:
+  ← sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sum_add_distrib, sum_sub_distrib, ← mul_sum]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2328/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalTransport (20s)
+warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/GlobalTransport.lean:59:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [2330/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalarCore (20s)
+✔ [2332/2478] Built FonDerFlaassV2.ShiftedPay (9.2s)
+⚠ [2334/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersBudget (8.6s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersBudget.lean:10:39: Variable name `hk` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -295,8 +296,8 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hd
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [2334/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneEdges (10s)
-⚠ [2336/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterGuard (11s)
+✔ [2336/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordTwin (8.5s)
+⚠ [2338/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterGuard (10s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:102:10: `push Not` made no progress at `h✝`
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:141:29: `push Not` made no progress at `h✝`
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:227:21: This simp argument is unused:
@@ -314,15 +315,22 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/OuterGuard.lean:181:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✔ [2338/2474] Built FonDerFlaassV2.ShiftedPay (11s)
-✔ [2340/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPieces (9.8s)
-✔ [2342/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordTwin (9.8s)
-✔ [2344/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterDeficit (9.9s)
-✔ [2346/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterCompat (8.8s)
-✔ [2348/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalar (8.4s)
-✔ [2350/2474] Built FonDerFlaassV2.Construction (9.0s)
-✔ [2352/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersMissing (7.0s)
-⚠ [2354/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Clone (8.9s)
+✔ [2340/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterCompat (7.7s)
+✔ [2342/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPieces (7.9s)
+✔ [2344/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterDeficit (9.1s)
+✔ [2346/2478] Built FonDerFlaassV2.Construction (7.6s)
+✔ [2348/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallFinite (6.4s)
+✔ [2350/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CloneEdges (6.4s)
+✔ [2352/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersMissing (6.4s)
+✔ [2354/2478] Built FonDerFlaassV2.MinBoundary (6.9s)
+✔ [2356/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPart (6.9s)
+✔ [2358/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterBridge (6.8s)
+✔ [2360/2478] Built FonDerFlaassV2.Dense (7.2s)
+✔ [2362/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallScalar (6.5s)
+✔ [2364/2478] Built FonDerFlaassV2.Nonuniqueness (7.8s)
+✔ [2366/2478] Built FonDerFlaassV2.Complement (7.9s)
+✔ [2368/2478] Built FonDerFlaassV2.ConstructionOptimal (7.9s)
+⚠ [2370/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Clone (7.6s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/Clone.lean:164:28: This simp argument is unused:
   hxa
 
@@ -342,15 +350,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hb
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [2356/2474] Built FonDerFlaassV2.MinBoundary (8.1s)
-✔ [2358/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPart (8.3s)
-✔ [2360/2474] Built FonDerFlaassV2.Dense (8.3s)
-✔ [2362/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreOuterBridge (7.8s)
-✔ [2364/2474] Built FonDerFlaassV2.Nonuniqueness (8.9s)
-✔ [2366/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallBridge (9.6s)
-✔ [2368/2474] Built FonDerFlaassV2.ConstructionOptimal (9.4s)
-✔ [2370/2474] Built FonDerFlaassV2.Complement (9.5s)
-⚠ [2372/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersAssemble (8.0s)
+⚠ [2372/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.FerrersAssemble (6.9s)
 warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersAssemble.lean:84:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
 Hint: Replace the deprecated name:
@@ -359,56 +359,58 @@ warning: lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture/FerrersA
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-✔ [2374/2474] Built FonDerFlaassV2.MovingScore (8.9s)
-✔ [2376/2474] Built FonDerFlaassV2.Equality (8.8s)
-✔ [2378/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBest (8.3s)
-✔ [2380/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMultipartite (9.8s)
-✔ [2382/2474] Built FonDerFlaassV2.Nesting (9.8s)
-✔ [2384/2474] Built FonDerFlaassV2.ShiftedCore (9.9s)
-✔ [2386/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Ferrers (7.7s)
-✔ [2388/2474] Built FonDerFlaassV2.Asymptotic (8.7s)
-✔ [2390/2474] Built FonDerFlaassV2.MovingRound (7.6s)
-✔ [2392/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExistence (8.6s)
-✔ [2394/2474] Built FonDerFlaassV2.Perturbation (8.8s)
-✔ [2396/2474] Built FonDerFlaassV2.FlatBoundary (9.2s)
-✔ [2398/2474] Built FonDerFlaassV2.ShiftedRepair (9.3s)
-✔ [2400/2474] Built FonDerFlaassV2.ShiftedMotion (9.5s)
-✔ [2402/2474] Built FonDerFlaassV2.ShiftedDeletion (7.0s)
-✔ [2404/2474] Built FonDerFlaassV2.MovingBoundary (7.1s)
-✔ [2406/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordCore (7.1s)
-✔ [2408/2474] Built FonDerFlaassV2.ShiftedDistance (7.4s)
-✔ [2410/2474] Built FonDerFlaassV2.ShiftedBest (7.5s)
-✔ [2412/2474] Built FonDerFlaassV2.CopySize (6.5s)
-✔ [2414/2474] Built FonDerFlaassV2.Cover (26s)
-✔ [2416/2474] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture (6.7s)
-✔ [2418/2474] Built FonDerFlaassV2.ShiftedZero (7.5s)
-✔ [2420/2474] Built FonDerFlaassV2.ShiftedOrdinary (8.1s)
-✔ [2422/2474] Built FonDerFlaassV2.ShiftedTiny (8.1s)
-✔ [2424/2474] Built FonDerFlaassV2.CopyBoundary (6.0s)
-✔ [2426/2474] Built FonDerFlaassV2.AllOrders (7.1s)
-✔ [2428/2474] Built Corollaries (8.3s)
-✔ [2431/2474] Built FonDerFlaassV2.CorePieces (6.9s)
-✔ [2433/2474] Built FonDerFlaassV2.ShiftedPositive (7.5s)
-✔ [2435/2474] Built FonDerFlaassV2.ZeroRepair (7.6s)
-✔ [2437/2474] Built FonDerFlaassV2.NoCoreBoundary (6.3s)
-✔ [2439/2474] Built FonDerFlaassV2.ShiftedDeficit (6.6s)
-✔ [2441/2474] Built FonDerFlaassV2.ShiftedShortSide (7.8s)
-✔ [2443/2474] Built FonDerFlaassV2.ShiftedLarge (7.8s)
-✔ [2445/2474] Built FonDerFlaassV2.ShiftedTerminal (7.9s)
-✔ [2447/2474] Built FonDerFlaassV2.ZeroComplete (9.0s)
-✔ [2449/2474] Built FonDerFlaassV2.MultipartiteClassification (9.1s)
-✔ [2451/2474] Built FonDerFlaassV2.ShiftedPair (151s)
-✔ [2453/2474] Built FonDerFlaassV2.ShiftedNumbers (151s)
-✔ [2455/2474] Built FonDerFlaassV2.ShiftedFinite (6.3s)
-✔ [2457/2474] Built FonDerFlaassV2.ShiftedShortPair (6.6s)
-✔ [2459/2474] Built FonDerFlaassV2.ShiftedMiddle (6.2s)
-✔ [2461/2474] Built FonDerFlaassV2.ShiftedShortFlow (6.5s)
-✔ [2463/2474] Built FonDerFlaassV2.ShiftedShort (7.1s)
-✔ [2465/2474] Built FonDerFlaassV2.ShiftedHasCore (6.5s)
-✔ [2467/2474] Built FonDerFlaassV2.ShiftedNoCore (6.6s)
-✔ [2469/2474] Built FonDerFlaassV2.Main (5.5s)
-ℹ [2472/2474] Built Results (5.5s)
-info: Results.lean:14:0: Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture (n : ℕ) (Γ : Fin (3 * n) → Fin (3 * n) → Prop) :
+✔ [2374/2478] Built FonDerFlaassV2.MovingScore (7.2s)
+✔ [2376/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoreBest (6.6s)
+✔ [2378/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordMultipartite (8.3s)
+✔ [2380/2478] Built FonDerFlaassV2.Equality (6.7s)
+✔ [2382/2478] Built FonDerFlaassV2.Nesting (8.5s)
+✔ [2384/2478] Built FonDerFlaassV2.ShiftedCore (8.6s)
+✔ [2386/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.SmallBridge (7.5s)
+✔ [2388/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Ferrers (5.8s)
+✔ [2390/2478] Built FonDerFlaassV2.Asymptotic (8.9s)
+✔ [2392/2478] Built FonDerFlaassV2.MovingRound (5.8s)
+✔ [2394/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordExistence (6.2s)
+✔ [2396/2478] Built FonDerFlaassV2.FlatBoundary (7.0s)
+✔ [2398/2478] Built FonDerFlaassV2.ShiftedRepair (7.1s)
+✔ [2400/2478] Built FonDerFlaassV2.Perturbation (7.3s)
+✔ [2402/2478] Built FonDerFlaassV2.ShiftedMotion (7.5s)
+✔ [2404/2478] Built FonDerFlaassV2.ShiftedDeletion (6.9s)
+✔ [2406/2478] Built FonDerFlaassV2.MovingBoundary (6.4s)
+✔ [2408/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordCore (6.5s)
+✔ [2410/2478] Built FonDerFlaassV2.ShiftedBest (6.4s)
+✔ [2412/2478] Built FonDerFlaassV2.ShiftedDistance (6.5s)
+✔ [2414/2478] Built FonDerFlaassV2.CopySize (5.7s)
+✔ [2416/2478] Built Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture (5.1s)
+✔ [2418/2478] Built FonDerFlaassV2.ShiftedZero (6.2s)
+✔ [2420/2478] Built FonDerFlaassV2.ShiftedTiny (6.8s)
+✔ [2422/2478] Built FonDerFlaassV2.ShiftedOrdinary (6.9s)
+✔ [2424/2478] Built FonDerFlaassV2.ShiftedShortPair (7.0s)
+✔ [2426/2478] Built FonDerFlaassV2.Cover (27s)
+✔ [2428/2478] Built FonDerFlaassV2.CopyBoundary (6.5s)
+✔ [2430/2478] Built Corollaries (6.5s)
+✔ [2433/2478] Built FonDerFlaassV2.CorePieces (5.3s)
+✔ [2435/2478] Built FonDerFlaassV2.AllOrders (5.4s)
+✔ [2437/2478] Built FonDerFlaassV2.ShiftedPositive (6.6s)
+✔ [2439/2478] Built FonDerFlaassV2.ZeroRepair (6.6s)
+✔ [2441/2478] Built FonDerFlaassV2.ShiftedShortFlow (7.5s)
+✔ [2443/2478] Built FonDerFlaassV2.NoCoreBoundary (5.6s)
+✔ [2445/2478] Built FonDerFlaassV2.ShiftedDeficit (6.7s)
+✔ [2447/2478] Built FonDerFlaassV2.ShiftedShort (7.3s)
+✔ [2449/2478] Built FonDerFlaassV2.ShiftedTerminal (7.7s)
+✔ [2451/2478] Built FonDerFlaassV2.ZeroComplete (7.6s)
+✔ [2453/2478] Built FonDerFlaassV2.ShiftedShortSide (7.6s)
+✔ [2455/2478] Built FonDerFlaassV2.ShiftedLarge (7.6s)
+✔ [2457/2478] Built FonDerFlaassV2.MultipartiteClassification (9.1s)
+✔ [2459/2478] Built FonDerFlaassV2.ShiftedNoCore (6.3s)
+✔ [2461/2478] Built FonDerFlaassV2.MultipartiteRealizability (13s)
+✔ [2463/2478] Built FonDerFlaassV2.BalancedRepresentation (10s)
+✔ [2465/2478] Built FonDerFlaassV2.ShiftedNumbers (148s)
+✔ [2467/2478] Built FonDerFlaassV2.ShiftedFinite (5.7s)
+✔ [2469/2478] Built FonDerFlaassV2.ShiftedMiddle (5.5s)
+✔ [2471/2478] Built FonDerFlaassV2.ShiftedHasCore (5.5s)
+✔ [2473/2478] Built FonDerFlaassV2.Main (4.8s)
+ℹ [2476/2478] Built Results (4.9s)
+info: Results.lean:15:0: Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture (n : ℕ) (Γ : Fin (3 * n) → Fin (3 * n) → Prop) :
   (∀ (u : Fin (3 * n)), ¬Γ u u) →
     (∀ (u v : Fin (3 * n)), Γ u v → ¬Γ v u) →
       (¬∃ a b c d,
@@ -419,22 +421,22 @@ info: Results.lean:14:0: Conjectures.TuranHypergraphs.TargetFonDerFlaassConjectu
           {e ∈ Finset.powersetCard 3 Finset.univ |
             (∀ u ∈ e, ∃ v ∈ e, Γ u v ∨ Γ v u) ∧ ∀ u ∈ e, ∀ v ∈ e, ∀ w ∈ e, Γ u v → Γ u w → v = w};
         2 * FDF.card ≤ n ^ 2 * (5 * n - 3)
-info: Results.lean:15:0: FonDerFlaassV2.fdf_exact_all_N (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
+info: Results.lean:16:0: FonDerFlaassV2.fdf_exact_all_N (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
   2 * (FonDerFlaassV2.FDF N G).card ≤ FonDerFlaassV2.fdfExactBound2 N
-info: Results.lean:16:0: FonDerFlaassV2.fdf_exact_all_N_card (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
+info: Results.lean:17:0: FonDerFlaassV2.fdf_exact_all_N_card (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
   (FonDerFlaassV2.FDF N G).card ≤ FonDerFlaassV2.fdfExactBound N
-info: Results.lean:17:0: FonDerFlaassV2.fdf_exact_sharp_all_N (N : ℕ) :
+info: Results.lean:18:0: FonDerFlaassV2.fdf_exact_sharp_all_N (N : ℕ) :
   ∃ Γ, Fdf.oriented Γ ∧ Fdf.clean Γ ∧ 2 * (FonDerFlaassV2.FDF N Γ).card = FonDerFlaassV2.fdfExactBound2 N
-info: Results.lean:18:0: FonDerFlaassV2.cyclic_upper_bound {N a b c : ℕ} (e : Fin N ≃ Fin a ⊕ Fin b ⊕ Fin c) :
+info: Results.lean:19:0: FonDerFlaassV2.cyclic_upper_bound {N a b c : ℕ} (e : Fin N ≃ Fin a ⊕ Fin b ⊕ Fin c) :
   2 * (FonDerFlaassV2.FDF N (FonDerFlaassV2.cyclic e)).card ≤ FonDerFlaassV2.fdfExactBound2 N
-info: Results.lean:19:0: FonDerFlaassV2.turan34_exact_all_N (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
+info: Results.lean:20:0: FonDerFlaassV2.turan34_exact_all_N (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
   FonDerFlaassV2.turan34ExactLowerBound N ≤ (FonDerFlaassV2.complement N G).card
-info: Results.lean:20:0: FonDerFlaassV2.turan34_exact_sharp_all_N (N : ℕ) :
+info: Results.lean:21:0: FonDerFlaassV2.turan34_exact_sharp_all_N (N : ℕ) :
   ∃ G, Fdf.oriented G ∧ Fdf.clean G ∧ (FonDerFlaassV2.complement N G).card = FonDerFlaassV2.turan34ExactLowerBound N
-info: Results.lean:21:0: FonDerFlaassV2.turan34_asymptotic_all_N (ε : ℝ) (hε : 0 < ε) (N : ℕ) (G : Fin N → Fin N → Prop)
+info: Results.lean:22:0: FonDerFlaassV2.turan34_asymptotic_all_N (ε : ℝ) (hε : 0 < ε) (N : ℕ) (G : Fin N → Fin N → Prop)
   (hN : FonDerFlaassV2.asymptoticThreshold ε ≤ N) (ho : Fdf.oriented G) (hclean : Fdf.clean G) :
   4 / 9 - ε ≤ ↑(FonDerFlaassV2.complement N G).card / ↑(N.choose 3)
-info: Results.lean:22:0: FonDerFlaassV2.fdf_arc_nonuniqueness_all_N (N : ℕ) (hN : 4 ≤ N) :
+info: Results.lean:23:0: FonDerFlaassV2.fdf_arc_nonuniqueness_all_N (N : ℕ) (hN : 4 ≤ N) :
   ∃ G H,
     Fdf.oriented G ∧
       Fdf.clean G ∧
@@ -442,7 +444,7 @@ info: Results.lean:22:0: FonDerFlaassV2.fdf_arc_nonuniqueness_all_N (N : ℕ) (h
           Fdf.clean H ∧
             2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ∧
               2 * (FonDerFlaassV2.FDF N H).card = FonDerFlaassV2.fdfExactBound2 N ∧ ¬FonDerFlaassV2.ArcIsomorphic G H
-info: Results.lean:23:0: FonDerFlaassV2.fdf_triple_nonuniqueness_all_N (N : ℕ) (hN : 9 ≤ N) :
+info: Results.lean:24:0: FonDerFlaassV2.fdf_triple_nonuniqueness_all_N (N : ℕ) (hN : 9 ≤ N) :
   ∃ G H,
     Fdf.oriented G ∧
       Fdf.clean G ∧
@@ -452,7 +454,7 @@ info: Results.lean:23:0: FonDerFlaassV2.fdf_triple_nonuniqueness_all_N (N : ℕ)
               2 * (FonDerFlaassV2.FDF N H).card = FonDerFlaassV2.fdfExactBound2 N ∧
                 ¬FonDerFlaassV2.ArcIsomorphic G H ∧
                   ¬FonDerFlaassV2.TripleIsomorphic (FonDerFlaassV2.FDF N G) (FonDerFlaassV2.FDF N H)
-info: Results.lean:24:0: FonDerFlaassV2.fdf_dense_equality_structure (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G)
+info: Results.lean:25:0: FonDerFlaassV2.fdf_dense_equality_structure (N : ℕ) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G)
   (hdense : ↑(N ^ 2 / 3) ≤ Fdf.arcs G Finset.univ)
   (heq : 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N) :
   have n := ↑(N / 3);
@@ -466,27 +468,95 @@ info: Results.lean:24:0: FonDerFlaassV2.fdf_dense_equality_structure (N : ℕ) (
               (∀ (u v w : Fin N), Fdf.adj G u v → Fdf.adj G u w ∨ Fdf.adj G v w) ∧
                 (Equivalence fun u v => ¬Fdf.adj G u v) ∧
                   ∀ (u : Fin N), ↑{v | ¬Fdf.adj G u v}.card = n ∨ ↑{v | ¬Fdf.adj G u v}.card = n + 1
-info: Results.lean:25:0: FonDerFlaassV2.clean_iff_nested {V I : Type} {G : V → V → Prop} {p : V → I} (ho : Fdf.oriented G)
+info: Results.lean:26:0: FonDerFlaassV2.clean_iff_nested {V I : Type} {G : V → V → Prop} {p : V → I} (ho : Fdf.oriented G)
   (hp : ∀ (a b : V), Fdf.adj G a b ↔ p a ≠ p b) : Fdf.clean G ↔ FonDerFlaassV2.Nested G p
-info: Results.lean:26:0: FonDerFlaassV2.balanced_structure_iff {N : ℕ} {p : Fin N → Fin 3} {G : Fin N → Fin N → Prop} (ho : Fdf.oriented G)
+info: Results.lean:27:0: FonDerFlaassV2.balanced_structure_iff {N : ℕ} {p : Fin N → Fin 3} {G : Fin N → Fin N → Prop} (ho : Fdf.oriented G)
   (hp : FonDerFlaassV2.Balanced p) (ht : FonDerFlaassV2.Tripartite G p) :
   Fdf.clean G ∧ 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ↔
     FonDerFlaassV2.Nested G p ∧
       ∀ (v : Fin N),
         Fdf.deg G Finset.univ v = FonDerFlaassV2.high N ∨ Fdf.deg G Finset.univ v = FonDerFlaassV2.high N - 1
-info: Results.lean:27:0: FonDerFlaassV2.perturbation {N : ℕ} {G : Fin N → Fin N → Prop} {p : Fin N → Fin 3} (ho : Fdf.oriented G)
+info: Results.lean:28:0: FonDerFlaassV2.perturbation {N : ℕ} {G : Fin N → Fin N → Prop} {p : Fin N → Fin 3} (ho : Fdf.oriented G)
   (hp : FonDerFlaassV2.Balanced p) :
   3 *
         (2 * ↑(FonDerFlaassV2.FDF N G).card + Fdf.deficit G Finset.univ (FonDerFlaassV2.high N) +
           FonDerFlaassV2.center N * Fdf.arcs (FonDerFlaassV2.edits G p) Finset.univ) +
       2 * Fdf.tri6 (FonDerFlaassV2.edits G p) Finset.univ ≤
     3 * (↑(FonDerFlaassV2.fdfExactBound2 N) + Fdf.squares (FonDerFlaassV2.edits G p) Finset.univ)
-info: Results.lean:28:0: FonDerFlaassV2.local_rigidity {N : ℕ} {G : Fin N → Fin N → Prop} {p : Fin N → Fin 3} (ho : Fdf.oriented G)
+info: Results.lean:29:0: FonDerFlaassV2.local_rigidity {N : ℕ} {G : Fin N → Fin N → Prop} {p : Fin N → Fin 3} (ho : Fdf.oriented G)
   (hp : FonDerFlaassV2.Balanced p)
   (hd : ∀ (v : Fin N), Fdf.deg (FonDerFlaassV2.edits G p) Finset.univ v < FonDerFlaassV2.center N)
   (he : 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N) : FonDerFlaassV2.Tripartite G p
-info: Results.lean:29:0: FonDerFlaassV2.multipartite_equality_iff {N : ℕ} (hN : 7 ≤ N) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G)
+info: Results.lean:30:0: FonDerFlaassV2.multipartite_equality_iff {N : ℕ} (hN : 7 ≤ N) (G : Fin N → Fin N → Prop) (ho : Fdf.oriented G)
   (hc : Fdf.clean G) :
   Fdf.coordFlat G Finset.univ ∧ 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ↔
     FonDerFlaassV2.extremalParts G
-Build completed successfully (2474 jobs).
+info: Results.lean:31:0: FonDerFlaassV2.multipartite_equality_realizable_iff {N : ℕ} (hN : 7 ≤ N) (G : Fin N → Fin N → Prop)
+  (ho : Fdf.oriented G) (hc : Fdf.clean G) :
+  Fdf.coordFlat G Finset.univ ∧ 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N ↔
+    FonDerFlaassV2.realizableExtremalParts G
+info: Results.lean:32:0: FonDerFlaassV2.realizableSizePatterns_realized {N : ℕ} (hN : 7 ≤ N) (a b c : ℕ) (hsum : a + b + c = N)
+  (hpat :
+    FonDerFlaassV2.realizableSizePatterns (FonDerFlaassV2.shift N) (↑a - FonDerFlaassV2.high N)
+      (↑b - FonDerFlaassV2.high N) (↑c - FonDerFlaassV2.high N)) :
+  ∃ G A B C,
+    Fdf.oriented G ∧
+      Fdf.clean G ∧
+        FonDerFlaassV2.TripartiteClasses G A B C ∧
+          A.card = a ∧ B.card = b ∧ C.card = c ∧ 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N
+info: Results.lean:33:0: FonDerFlaassV2.excluded_row_11m2_sharp (h : ℕ) (hh : 3 ≤ h) :
+  (∀ (G : Fin (3 * h) → Fin (3 * h) → Prop) (A B C : Finset (Fin (3 * h))),
+      Fdf.oriented G →
+        Fdf.clean G →
+          FonDerFlaassV2.TripartiteClasses G A B C →
+            A.card = h + 1 →
+              B.card = h + 1 →
+                C.card = h - 2 → 2 * (FonDerFlaassV2.FDF (3 * h) G).card + 2 ≤ FonDerFlaassV2.fdfExactBound2 (3 * h)) ∧
+    ∃ G A B C,
+      Fdf.oriented G ∧
+        Fdf.clean G ∧
+          FonDerFlaassV2.TripartiteClasses G A B C ∧
+            A.card = h + 1 ∧
+              B.card = h + 1 ∧
+                C.card = h - 2 ∧
+                  Fdf.deficit G Finset.univ ↑h = 4 ∧
+                    2 * (FonDerFlaassV2.FDF (3 * h) G).card + 2 = FonDerFlaassV2.fdfExactBound2 (3 * h)
+info: Results.lean:34:0: FonDerFlaassV2.excluded_row_2m2m2_sharp (h : ℕ) (hh : 3 ≤ h) :
+  (∀ (G : Fin (3 * h - 2) → Fin (3 * h - 2) → Prop) (A B C : Finset (Fin (3 * h - 2))),
+      Fdf.oriented G →
+        Fdf.clean G →
+          FonDerFlaassV2.TripartiteClasses G A B C →
+            A.card = h + 2 →
+              B.card = h - 2 →
+                C.card = h - 2 →
+                  2 * (FonDerFlaassV2.FDF (3 * h - 2) G).card + 4 ≤ FonDerFlaassV2.fdfExactBound2 (3 * h - 2)) ∧
+    ∃ G A B C,
+      Fdf.oriented G ∧
+        Fdf.clean G ∧
+          FonDerFlaassV2.TripartiteClasses G A B C ∧
+            A.card = h + 2 ∧
+              B.card = h - 2 ∧
+                C.card = h - 2 ∧
+                  Fdf.deficit G Finset.univ ↑h = 6 ∧
+                    2 * (FonDerFlaassV2.FDF (3 * h - 2) G).card + 4 = FonDerFlaassV2.fdfExactBound2 (3 * h - 2)
+info: Results.lean:35:0: FonDerFlaassV2.transferVertex_FDF_eq {N : ℕ} {G : Fin N → Fin N → Prop} {X Y Z : Finset (Fin N)} {x : Fin N}
+  (ho : Fdf.oriented G) (he : FonDerFlaassV2.TransferEligible G X Y Z x) :
+  FonDerFlaassV2.FDF N (FonDerFlaassV2.transferVertex G X x) = FonDerFlaassV2.FDF N G
+info: Results.lean:36:0: FonDerFlaassV2.balanced_representation_of_multipartite_extremizer {N : ℕ} (hN : 7 ≤ N) (G : Fin N → Fin N → Prop)
+  (ho : Fdf.oriented G) (hc : Fdf.clean G) (hf : Fdf.coordFlat G Finset.univ)
+  (he : 2 * (FonDerFlaassV2.FDF N G).card = FonDerFlaassV2.fdfExactBound2 N) :
+  ∃ H p,
+    Fdf.oriented H ∧
+      Fdf.clean H ∧
+        FonDerFlaassV2.Balanced p ∧ FonDerFlaassV2.Tripartite H p ∧ FonDerFlaassV2.FDF N H = FonDerFlaassV2.FDF N G
+info: Results.lean:37:0: FonDerFlaassV2.two_moves_needed_at_7 :
+  ∃ G A B C,
+    Fdf.oriented G ∧
+      Fdf.clean G ∧
+        FonDerFlaassV2.TripartiteClasses G A B C ∧
+          A.card = 4 ∧
+            B.card = 2 ∧
+              C.card = 1 ∧
+                2 * (FonDerFlaassV2.FDF 7 G).card = FonDerFlaassV2.fdfExactBound2 7 ∧
+                  ∀ x ∈ A, ¬FonDerFlaassV2.TransferEligible G A C B x
+Build completed successfully (2478 jobs).

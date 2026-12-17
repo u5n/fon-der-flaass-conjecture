@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.1.0 · 2026-12-17
+
+### Mathematical results
+
+* **Sharp realizability and exact losses on the ten multipartite shadows (`MultipartiteRealizability.lean`):** Resolved the realizability question left open after Theorem 13.5 in `v2.0.0`. For every $h = \lceil N/3 \rceil \ge 3$, proved that precisely **eight** of the ten algebraically admissible tripartite offset rows are realizable at $2\lvert\mathrm{FDF}(\Gamma)\rvert = B_N$ via explicit Ferrers-reversal Constructions I and II (`realizableSizePatterns_realized`), while the remaining two rows incur exact minimum losses of **one** triple on $(1,1,-2)$ (`excluded_row_11m2_sharp`, $\min D_h = 4$, attained by Construction III) and **two** triples on $(2,-2,-2)$ (`excluded_row_2m2m2_sharp`, $\min D_h = 6$, attained by Construction IV). Upgraded the complete multipartite classification to the sharp eight-row iff statement `multipartite_equality_realizable_iff`.
+* **Labelled-triple-preserving balanced representation (`BalancedRepresentation.lean`):** Proved that every clean complete multipartite extremizer $\Gamma$ of order $N \ge 7$ admits a clean orientation $\Gamma'$ on a **balanced** complete tripartite shadow on the **same** labelled vertex set with $\mathrm{FDF}(\Gamma') = \mathrm{FDF}(\Gamma)$ (`balanced_representation_of_multipartite_extremizer`), constructed via at most two single-vertex uniform transfer moves (`transferVertex_FDF_eq`). Proved two-move sharpness for these transfer moves on an explicit clean extremizer of $K_{4,2,1}$ at $N = 7$ (`two_moves_needed_at_7`), and noted the corollary identifying the complementary $(3,4)$-graphs $\mathcal{H}(\Gamma)$ of all complete multipartite extremizers at $N = 3n \ge 9$ with Kostochka systems via Fon-Der-Flaass (1988, Theorem 2).
+
+### Formalization, manuscript, and verification
+
+* Added **2 purely incremental Lean 4 modules** (`lean/FonDerFlaassV2/MultipartiteRealizability.lean` and `lean/FonDerFlaassV2/BalancedRepresentation.lean`) with **0 warnings** (`131` modules total: `75` frozen + `56` v2), leaving all **75 frozen v1.0.0 modules**, all **54 existing v2.0.0 modules** (apart from imports and module documentation in `Main.lean`), `lean-toolchain`, and `lake-manifest.json` unchanged.
+* Expanded [`Audit.lean`](Audit.lean) from 20 to **26 audited declarations** (`29` audited declarations total including [`Corollaries.lean`](Corollaries.lean)), all depending strictly on `propext`, `Classical.choice`, and `Quot.sound`, and re-verified full clean `lake build`, `--trust=0`, and independent kernel replay (`leanchecker` and `leanchecker-paranoid` over all 40 exported targets).
+* Updated the [44-page paper](paper/fon-der-flaass-conjecture.pdf) (Theorems 13.6 and 13.7, Table 2, Remark 13.8, Section 14) and rebuilt the [standalone arXiv sources](arxiv-submission-v2.tar.gz) with byte-for-byte isolated PDF match and zero LaTeX warnings or overfull/underfull boxes.
+
 ## v2.0.0 · 2026-12-17
 
 ### Mathematical results

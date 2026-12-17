@@ -73,3 +73,9 @@ theorem audit_fdf_exact_all_N :
 #print axioms FonDerFlaassV2.local_rigidity
 #print axioms FonDerFlaassV2.multipartite_rigidity
 #print axioms FonDerFlaassV2.multipartite_equality_iff
+#print axioms FonDerFlaassV2.multipartite_equality_realizable_iff
+#print axioms FonDerFlaassV2.realizableSizePatterns_realized
+#print axioms FonDerFlaassV2.excluded_row_11m2_sharp
+#print axioms FonDerFlaassV2.excluded_row_2m2m2_sharp
+#print axioms FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
+#print axioms FonDerFlaassV2.two_moves_needed_at_7

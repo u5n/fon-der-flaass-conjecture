@@ -1,12 +1,12 @@
-# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.0.0`)
+# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.1.0`)
 
-This blueprint documents all **129 Lean 4 modules** under `lean/`:
+This blueprint documents all **131 Lean 4 modules** under `lean/`:
 * **75 frozen v1.0.0 modules** (7,187 lines) under `lean/Conjectures/TuranHypergraphs/` settling orders divisible by three (preserved byte-for-byte from upstream commit [`7016e4f6e87b24c65607ad431047f56bdaade7a1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7016e4f6e87b24c65607ad431047f56bdaade7a1));
-* **54 new v2.0.0 modules** under `lean/FonDerFlaassV2/` proving the exact bound at every order $N \ge 0$, balanced cyclic attainment and blow-up optimality, quantitative density, all-order nonuniqueness ($N \ge 4$ orientations and every $N \ge 9$ $3$-graphs), Ferrers nesting equivalence, local quadratic shadow rigidity, dense equality structure, and complete multipartite classification for $N \ge 7$.
+* **56 v2 modules** under `lean/FonDerFlaassV2/` proving the exact bound at every order $N \ge 0$, balanced cyclic attainment and blow-up optimality, quantitative density, all-order nonuniqueness ($N \ge 4$ orientations and every $N \ge 9$ $3$-graphs), Ferrers nesting equivalence, local quadratic shadow rigidity, dense equality structure, sharp eight-row realizability of complete multipartite extremizers, and labelled-triple-preserving balanced representation for $N \ge 7$.
 
-See [`docs/modules.md`](../docs/modules.md) for the narrative guide to the 54 v2 modules.
+See [`docs/modules.md`](../docs/modules.md) for the narrative guide to the 56 v2 modules.
 
-## 0. All-Order Extension (`lean/FonDerFlaassV2/`, 54 Modules)
+## 0. All-Order Extension (`lean/FonDerFlaassV2/`, 56 Modules)
 
 | Paper Section | Mathematical Statement | Lean Module(s) and Declaration(s) |
 |---|---|---|
@@ -20,7 +20,9 @@ See [`docs/modules.md`](../docs/modules.md) for the narrative guide to the 54 v2
 | §13.1 | All-order nonuniqueness: oriented graphs ($N \ge 4$) and $3$-graphs (every $N \ge 9$) | `Nonuniqueness.fdf_arc_nonuniqueness_all_N`, `Nonuniqueness.fdf_triple_nonuniqueness_all_N` |
 | §13.2 | Exact dense defect identity and equality structure ($M \ge \lfloor N^2/3 \rfloor$) | `Dense.fdf_exact_difference`, `Equality.fdf_dense_equality_structure` |
 | §13.3 | Ferrers nesting equivalence and local quadratic shadow rigidity | `Nesting.clean_iff_nested`, `Nesting.balanced_structure_iff`, `Perturbation.perturbation`, `Perturbation.local_rigidity` |
-| §13.4 | Complete if-and-only-if classification of multipartite extremizers ($N \ge 7$) | `MultipartiteClassification.multipartite_rigidity`, `MultipartiteClassification.multipartite_equality_iff` |
+| §13.4 | Complete ten-row algebraic classification of multipartite extremizers ($N \ge 7$) | `MultipartiteClassification.multipartite_rigidity`, `MultipartiteClassification.multipartite_equality_iff` |
+| §13.4 | Sharp eight-row realizability and exact losses on $(1,1,-2)$ and $(2,-2,-2)$ | `MultipartiteRealizability.multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`, `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` |
+| §13.4 | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) | `BalancedRepresentation.transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` |
 
 ---
 

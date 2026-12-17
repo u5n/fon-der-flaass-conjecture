@@ -8,7 +8,8 @@ The frozen v1 theorem settles orders divisible by three. The v2 modules prove
 the exact bound, attainment, complementary Turán `(3,4)`-graph lower bound,
 and explicit density threshold at every order `N ≥ 0`, together with all-order
 nonuniqueness, Ferrers nesting equivalence, local quadratic shadow rigidity,
-dense equality structure, and complete multipartite classification for `N ≥ 7`.
+dense equality structure, sharp 8-row realizability of complete multipartite
+extremizers, and labelled-triple-preserving balanced representation for `N ≥ 7`.
 -/
 
 #check Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture
@@ -27,3 +28,10 @@ dense equality structure, and complete multipartite classification for `N ≥ 7`
 #check FonDerFlaassV2.perturbation
 #check FonDerFlaassV2.local_rigidity
 #check FonDerFlaassV2.multipartite_equality_iff
+#check FonDerFlaassV2.multipartite_equality_realizable_iff
+#check FonDerFlaassV2.realizableSizePatterns_realized
+#check FonDerFlaassV2.excluded_row_11m2_sharp
+#check FonDerFlaassV2.excluded_row_2m2m2_sharp
+#check FonDerFlaassV2.transferVertex_FDF_eq
+#check FonDerFlaassV2.balanced_representation_of_multipartite_extremizer
+#check FonDerFlaassV2.two_moves_needed_at_7

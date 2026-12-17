@@ -3,15 +3,15 @@
 [![Verify Lean 4 Proof](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25297850.svg)](https://doi.org/10.5281/zenodo.25297850)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(41%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(44%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
 
 **Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
 
-This paper and its Lean 4 formalization determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every order $N\ge 0$. Balanced cyclic tripartite orientations attain the minimum. The structural results include nonuniqueness, local stability and a classification of extremizers with complete multipartite shadow for $N\ge 7$.
+This paper and its Lean 4 formalization determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every order $N\ge 0$. Balanced cyclic tripartite orientations attain the minimum. The structural results include nonuniqueness, local stability, a sharp eight-row realizability classification of complete multipartite extremizers for $N\ge 7$, and labelled-triple-preserving balanced representation in at most two vertex transfers.
 
 [Paper](paper/fon-der-flaass-conjecture.pdf) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [Citation](CITATION.cff)
 
-The combinatorial proof uses no flag algebras or SDP certificates. The 129 Lean modules use kernel reduction for the finite comparisons. All 23 audited declarations depend on exactly `propext`, `Classical.choice` and `Quot.sound`.
+The combinatorial proof uses no flag algebras or SDP certificates. The 131 Lean modules use kernel reduction for the finite comparisons. All 29 audited declarations depend on exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ---
 
@@ -61,13 +61,18 @@ N \ge 2 + \left\lceil \frac{2}{3\varepsilon} \right\rceil.
 * **Dense-regime defect identity ([`Dense.lean`](lean/FonDerFlaassV2/Dense.lean), [`Equality.lean`](lean/FonDerFlaassV2/Equality.lean)):** Without even assuming $\vec{C}_4$-freeness, every oriented graph with at least $\lfloor N^2/3 \rfloor$ arcs satisfies $2\lvert\mathrm{FDF}(\Gamma)\rvert \le B_N$; equality forces exactly $\lfloor N^2/3 \rfloor$ arcs, a complete multipartite shadow with part sizes in $\lbrace n, n+1 \rbrace$, and out-degrees in $\lbrace n, n+1 \rbrace$ (`fdf_dense_equality_structure`).
 * **Ferrers nesting equivalence ([`Nesting.lean`](lean/FonDerFlaassV2/Nesting.lean)):** On any complete multipartite shadow, $\vec{C}_4$-freeness is equivalent to Ferrers nesting of out-neighborhoods between every pair of parts (`clean_iff_nested`). On a balanced complete tripartite shadow, being clean and extremal is equivalent to Ferrers nesting together with every out-degree in $\lbrace \lceil N/3 \rceil - 1, \lceil N/3 \rceil \rbrace$ (`balanced_structure_iff`).
 * **Quadratic local stability and shadow rigidity ([`Perturbation.lean`](lean/FonDerFlaassV2/Perturbation.lean)):** Without assuming $\vec{C}_4$-freeness, comparing any oriented graph against a balanced tripartition $p$ yields an explicit quadratic perturbation inequality in the vertex edit degrees $d_v^{\mathrm{ed}}$ (`perturbation`). In particular, if $d_v^{\mathrm{ed}} < N - 2\lceil N/3 \rceil$ for every vertex $v$, attaining $2\lvert\mathrm{FDF}(\Gamma)\rvert = B_N$ forces the entire shadow to equal the complete tripartite graph of $p$ (`local_rigidity`).
-* **Complete multipartite classification for $N \ge 7$ ([`MultipartiteClassification.lean`](lean/FonDerFlaassV2/MultipartiteClassification.lean)):** For every $N \ge 7$ and every $\vec{C}_4$-free orientation $\Gamma$, having a complete multipartite shadow and attaining $2\lvert\mathrm{FDF}(\Gamma)\rvert = B_N$ holds **if and only if** the nonadjacency classes form **exactly three** nonempty parts $a \ge b \ge c \ge 1$ whose offsets $(a-h, b-h, c-h)$ from $h = \lceil N/3 \rceil$ belong to the exact ten-entry residue table below, with out-degree dispersion $D_h(\Gamma) = 2$ if $c = h - 2$ and $D_h(\Gamma) = 0$ otherwise (`multipartite_equality_iff`).
+* **Complete multipartite classification and sharp realizability for $N \ge 7$ ([`MultipartiteClassification.lean`](lean/FonDerFlaassV2/MultipartiteClassification.lean), [`MultipartiteRealizability.lean`](lean/FonDerFlaassV2/MultipartiteRealizability.lean)):** For every $N \ge 7$ and every $\vec{C}_4$-free orientation $\Gamma$, having a complete multipartite shadow and attaining $2\lvert\mathrm{FDF}(\Gamma)\rvert = B_N$ holds **if and only if** the nonadjacency classes form **exactly three** nonempty parts $a \ge b \ge c \ge 1$ whose offsets $(a-h, b-h, c-h)$ from $h = \lceil N/3 \rceil$ belong to the **eight** zero-loss rows of the ten-row table below, with out-degree dispersion $D_h(\Gamma) = 2$ if $c = h - 2$ and $D_h(\Gamma) = 0$ otherwise (`multipartite_equality_realizable_iff`). Every one of the eight rows is explicitly attained (`realizableSizePatterns_realized`), while the remaining two algebraically admissible shadows incur sharp minimum losses of **one** triple on $(1,1,-2)$ (`excluded_row_11m2_sharp`, $\min D_h = 4$) and **two** triples on $(2,-2,-2)$ (`excluded_row_2m2m2_sharp`, $\min D_h = 6$).
+* **Labelled-triple-preserving balanced representation ([`BalancedRepresentation.lean`](lean/FonDerFlaassV2/BalancedRepresentation.lean)):** Every clean complete multipartite extremizer $\Gamma$ of order $N \ge 7$ admits a clean orientation $\Gamma'$ on a **balanced** complete tripartite shadow on the **same** labelled vertex set with $\mathrm{FDF}(\Gamma') = \mathrm{FDF}(\Gamma)$ (`balanced_representation_of_multipartite_extremizer`), constructed via at most two single-vertex transfer moves (`transferVertex_FDF_eq`); this bound is sharp for these moves on a clean extremizer of $K_{4,2,1}$ at $N = 7$ (`two_moves_needed_at_7`). In particular, the unbalanced zero-loss shadows yield distinct extremal orientations without creating new extremal $3$-graphs beyond the balanced tripartite family (and hence, via Fon-Der-Flaass 1988 Theorem 2, the complementary $(3,4)$-graphs $\mathcal{H}(\Gamma)$ at $N = 3n \ge 9$ are precisely the Kostochka systems).
 
-| $N \bmod 3$ | Allowed offsets $(a - h, b - h, c - h)$ from $h = \lceil N/3 \rceil$ |
-|---|---|
-| $0$ | $(0,0,0)$, $(1,0,-1)$, $(1,1,-2)$ |
-| $1$ | $(0,-1,-1)$, $(0,0,-2)$, $(1,-1,-2)$, $(2,-2,-2)$ |
-| $2$ | $(0,0,-1)$, $(1,-1,-1)$, $(1,0,-2)$ |
+| $N \bmod 3$ | Offsets $(a - h, b - h, c - h)$ | $\min D_h$ | Triple loss $B_N/2 - \max\lvert\mathrm{FDF}\rvert$ | Status |
+|---|---|---:|---:|---|
+| $0$ | $(0,0,0)$, $(1,0,-1)$ | $0$ | $0$ | Realizable (Constructions I, II) |
+| $0$ | $(1,1,-2)$ | $4$ | $1$ | Excluded (sharp via Construction III) |
+| $1$ | $(0,-1,-1)$ | $0$ | $0$ | Realizable (Construction I) |
+| $1$ | $(0,0,-2)$, $(1,-1,-2)$ | $2$ | $0$ | Realizable (Construction II) |
+| $1$ | $(2,-2,-2)$ | $6$ | $2$ | Excluded (sharp via Construction IV) |
+| $2$ | $(0,0,-1)$, $(1,-1,-1)$ | $0$ | $0$ | Realizable (Constructions I, II) |
+| $2$ | $(1,0,-2)$ | $2$ | $0$ | Realizable (Construction II) |
 
 ---
 
@@ -99,7 +104,10 @@ Import `FonDerFlaassV2.Main` (all declarations below live in namespace `FonDerFl
 | `fdf_dense_equality_structure` | Exact equality structure for $M \ge \lfloor N^2/3 \rfloor$ |
 | `clean_iff_nested`, `balanced_structure_iff` | Ferrers nesting equivalence on complete multipartite / balanced shadows |
 | `perturbation`, `fdf_exact_near_balanced`, `local_rigidity` | Quadratic local stability and shadow rigidity around balanced tripartitions |
-| `multipartite_rigidity`, `multipartite_equality_iff` | Complete if-and-only-if classification of multipartite extremizers ($N \ge 7$) |
+| `multipartite_rigidity`, `multipartite_equality_iff` | Ten-row algebraic classification of complete multipartite extremizers ($N \ge 7$) |
+| `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized` | Exact eight-row realizable iff classification and explicit Constructions I--II |
+| `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` | Sharp minimum losses ($1$ and $2$ triples) on excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ |
+| `transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) |
 
 Toolchain: **Lean `4.36.0`** · pinned **Mathlib [`fc4f59e5`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)** (locked in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json); do **not** run `lake update`).
 
@@ -110,19 +118,19 @@ lake build
 lake env lean --trust=0 Audit.lean
 ```
 
-[`Audit.lean`](Audit.lean) restates the divisible-order and all-order bounds directly in terms of the oriented relation and three-element subsets. It checks definitional equality and prints [20 axiom reports](verification/audit-trust0.txt). The [verification workflow](.github/workflows/verify.yml) separately imports [`Corollaries.lean`](Corollaries.lean) and prints [three more reports](verification/corollaries-trust0.txt). To check the stored reports against the exact three-axiom requirement, run
+[`Audit.lean`](Audit.lean) restates the divisible-order and all-order bounds directly in terms of the oriented relation and three-element subsets. It checks definitional equality and prints [26 axiom reports](verification/audit-trust0.txt). The [verification workflow](.github/workflows/verify.yml) separately imports [`Corollaries.lean`](Corollaries.lean) and prints [three more reports](verification/corollaries-trust0.txt). To check the stored reports against the exact three-axiom requirement, run
 
 ```sh
 python3 verification/check.py --reports verification/audit-trust0.txt verification/corollaries-trust0.txt
 ```
 
-The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker` and `leanchecker-paranoid` for the 23 declarations and 10 additional results.
+The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker` and `leanchecker-paranoid` for the 29 declarations and 11 additional results.
 
 ---
 
 ## Reproducibility
 
-The [source inventory](sources.json) lists 75 modules for orders divisible by three and 54 modules for the all-order proof and its consequences. The [integrity checks](verification/check.py) compare the frozen modules byte for byte with the [archived manifest](provenance/v1.0.0/SHA256SUMS). The [changelog](CHANGELOG.md) and [credits](CREDITS.md) document the upstream verification.
+The [source inventory](sources.json) lists 75 modules for orders divisible by three and 56 modules for the all-order proof and its consequences. The [integrity checks](verification/check.py) compare the frozen modules byte for byte with the [archived manifest](provenance/v1.0.0/SHA256SUMS). The [changelog](CHANGELOG.md) and [credits](CREDITS.md) document the upstream verification.
 
 [SHA-256 manifest](SHA256SUMS) · [Local verification](verification.json) · [Small-order checks](docs/phase0.md)
 
@@ -139,6 +147,6 @@ Use the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25297850) for the pa
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.0.0. Preprint and Lean 4 formalization}
+  note         = {Version 2.1.0. Preprint and Lean 4 formalization}
 }
 ```

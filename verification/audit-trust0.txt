@@ -43,3 +43,11 @@ audit_fdf_exact_all_N : ∀ (N : ℕ) (Γ : Fin N → Fin N → Prop),
 'FonDerFlaassV2.local_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FonDerFlaassV2.multipartite_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FonDerFlaassV2.multipartite_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.multipartite_equality_realizable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.realizableSizePatterns_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.excluded_row_11m2_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.excluded_row_2m2m2_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FonDerFlaassV2.balanced_representation_of_multipartite_extremizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FonDerFlaassV2.two_moves_needed_at_7' depends on axioms: [propext, Classical.choice, Quot.sound]
