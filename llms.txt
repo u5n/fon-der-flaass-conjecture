@@ -1,0 +1,118 @@
+# Exact Fon-Der-Flaass Bounds at Every Order (llms.txt)
+
+> Machine-readable index for AI research agents, literature crawlers, and formal-proof indexers.
+> Canonical paper, Lean 4 formalization, exact theorem-to-declaration map, and citation metadata.
+
+- Title: Exact Fon-Der-Flaass Bounds at Every Order: Attainment, Stability, and Extremal Structure
+- Author: Haozun Huang (Independent Researcher, ORCID: https://orcid.org/0009-0001-3656-0400, Email: huanghaozun@alumni.hust.edu.cn)
+- Version: v2.1.0 (2026-12-17)
+- Repository: https://github.com/u5n/fon-der-flaass-conjecture
+- Zenodo Concept DOI (resolves to latest version): https://doi.org/10.5281/zenodo.25297850
+- License: Apache-2.0 (code/repository)
+
+## 1. Problem Definition and Conventions
+
+Let Gamma be an oriented graph (loopless, at most one directed arc per unordered pair) on N vertices.
+Gamma is called C4-free (or clean) if it contains no induced directed 4-cycle a -> b -> c -> d -> a (with both diagonals absent).
+
+Define the Fon-Der-Flaass K_4^(3)-free 3-uniform hypergraph and its complementary Turan (3,4)-graph:
+- FDF(Gamma) = { e in (V choose 3) : Gamma[e] has no isolated vertex and no vertex of out-degree 2 }
+- H(Gamma) = (V choose 3) \ FDF(Gamma)  (every 4-set spans at least one edge of H(Gamma))
+
+Historical sign/orientation convention note:
+- Fon-Der-Flaass (1988, Math. Notes 44, 781-783) defines the (3,4)-graph G_1988(Gamma) by including triples containing a vertex of in-degree 2 (condition T1) or at most one arc (condition T2). Thus G_1988(Gamma^op) = H(Gamma) = (V choose 3) \ FDF(Gamma), where Gamma^op reverses every arc.
+
+Scope boundary:
+- This work resolves the exact finite optimum for every N >= 0 over the entire Fon-Der-Flaass class of C4-free oriented graphs.
+- The general 1941 Turan (3,4)-problem for arbitrary K_4^(3)-free 3-uniform hypergraphs remains open.
+
+## 2. Main Theorems and Paper-to-Lean Map
+
+All v2 declarations live in namespace `FonDerFlaassV2` under `lean/FonDerFlaassV2/`.
+The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean`.
+
+1. **Exact All-Order Bound (Paper Theorem 1.1)**
+   - For every N >= 0 (with n = floor(N/3)) and every C4-free oriented graph Gamma on N vertices:
+     - N = 3n:     2|FDF(Gamma)| <= n^2(5n - 3),          |H(Gamma)| >= n(n - 1)(2n - 1)
+     - N = 3n + 1: 2|FDF(Gamma)| <= n(5n^2 + 2n - 1),     |H(Gamma)| >= n^2(2n - 1)
+     - N = 3n + 2: 2|FDF(Gamma)| <= n(n + 1)(5n + 2),     |H(Gamma)| >= n^2(2n + 1)
+   - Lean: `FonDerFlaassV2.fdf_exact_all_N`, `FonDerFlaassV2.fdf_exact_all_N_card`, `FonDerFlaassV2.turan34_exact_all_N` (`Main.lean`)
+   - Divisible-order frozen entry (Paper Theorem 1.3): `Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture`
+
+2. **All-Order Attainment and Cyclic Blow-up Optimality (Paper Theorem 1.1 proof)**
+   - Balanced cyclic tripartite blow-ups with part sizes (floor((N+2)/3), floor((N+1)/3), floor(N/3)) attain equality at every N >= 0 and maximize |FDF| among all three-part cyclic blow-ups of order N.
+   - Lean: `FonDerFlaassV2.fdf_exact_sharp_all_N`, `FonDerFlaassV2.turan34_exact_sharp_all_N`, `FonDerFlaassV2.cyclic_upper_bound` (`Construction.lean`, `ConstructionOptimal.lean`)
+
+3. **Quantitative Density Lower Bound (Paper Corollary 1.2)**
+   - For every N >= 3: |H(Gamma)| / (N choose 3) >= 4/9 - 2/(3(N - 2)).
+   - The leading 1/N error constant 2/3 is asymptotically tight (the balanced extremizer at N = 3n has density 4/9 - (6N - 10)/(9(N-1)(N-2)) = 4/9 - 2/(3N) + O(N^-2)).
+   - For every real eps > 0, density >= 4/9 - eps holds unconditionally for all N >= 2 + ceil(2/(3*eps)).
+   - Lean: `FonDerFlaassV2.complement_density_of_exact_bound`, `FonDerFlaassV2.turan34_asymptotic_all_N` (`Asymptotic.lean`, `Main.lean`)
+
+4. **All-Order Nonuniqueness (Paper Proposition 13.1)**
+   - Reversing a transversal directed triangle preserves shadow, out-degrees, and |FDF|.
+   - Nonisomorphic extremal C4-free oriented graphs exist for every N >= 4 (`fdf_arc_nonuniqueness_all_N`).
+   - Nonisomorphic extremal 3-uniform hypergraphs FDF(Gamma) exist for every N >= 9, covering all three residue classes including N = 10 (`fdf_triple_nonuniqueness_all_N`, via hypergraph twin absence).
+   - Lean: `lean/FonDerFlaassV2/Nonuniqueness.lean`
+
+5. **Dense-Regime Exact Defect Identity (Paper Proposition 13.2)**
+   - Without assuming C4-freeness, any oriented graph with M >= floor(N^2/3) arcs satisfies 2|FDF(Gamma)| <= B_N, and equality forces M = floor(N^2/3), complete multipartite shadow with part sizes in {n, n+1}, and out-degrees in {n, n+1}.
+   - Lean: `FonDerFlaassV2.fdf_exact_difference` (`Dense.lean`), `FonDerFlaassV2.fdf_dense_equality_structure` (`Equality.lean`)
+
+6. **Ferrers Nesting Equivalence (Paper Proposition 13.3)**
+   - On any complete multipartite shadow, C4-freeness is equivalent to Ferrers nesting of out-neighborhoods between every pair of parts (`clean_iff_nested`).
+   - On a balanced complete tripartite shadow, being clean and extremal is equivalent to Ferrers nesting with all out-degrees in {ceil(N/3) - 1, ceil(N/3)} (`balanced_structure_iff`).
+   - Lean: `lean/FonDerFlaassV2/Nesting.lean`
+
+7. **Quadratic Local Stability and Shadow Rigidity (Paper Proposition 13.4)**
+   - Without assuming C4-freeness, for every balanced tripartition p with edit graph E_ed and m = N - 2*ceil(N/3):
+     3(2|FDF(Gamma)| + D_h(Gamma) + m * sum d_v^ed) + 12 T(E_ed) <= 3(B_N + sum (d_v^ed)^2).
+   - If d_v^ed < m for all v and 2|FDF(Gamma)| = B_N, then E_ed is empty (exact shadow rigidity).
+   - Lean: `FonDerFlaassV2.perturbation`, `FonDerFlaassV2.fdf_exact_near_balanced`, `FonDerFlaassV2.local_rigidity` (`Perturbation.lean`)
+
+8. **Complete Multipartite Classification and Sharp 8-Row Realizability (Paper Theorems 13.5 & 13.6, Tables 1 & 2)**
+   - For every N >= 7 (h = ceil(N/3) >= 3, t = 3h - N in {0,1,2}), a clean orientation with complete multipartite shadow satisfies 2|FDF(Gamma)| = B_N iff its nonadjacency classes form 3 nonempty parts a >= b >= c >= 1 with offsets (a-h, b-h, c-h) in one of the 8 realizable zero-loss rows and D_h(Gamma) = 2 * 1[c = h - 2]:
+     - t=0 (N=3h):   realizable: (0,0,0) [D=0], (1,0,-1) [D=0]; excluded: (1,1,-2) [min D_h = 4, sharp loss = 1 triple]
+     - t=2 (N=3h-2): realizable: (0,-1,-1) [D=0], (0,0,-2) [D=2], (1,-1,-2) [D=2]; excluded: (2,-2,-2) [min D_h = 6, sharp loss = 2 triples]
+     - t=1 (N=3h-1): realizable: (0,0,-1) [D=0], (1,-1,-1) [D=0], (1,0,-2) [D=2]
+   - Lean: `FonDerFlaassV2.multipartite_rigidity`, `FonDerFlaassV2.multipartite_equality_iff` (`MultipartiteClassification.lean`); `FonDerFlaassV2.multipartite_equality_realizable_iff`, `FonDerFlaassV2.realizableSizePatterns_realized`, `FonDerFlaassV2.excluded_row_11m2_sharp`, `FonDerFlaassV2.excluded_row_2m2m2_sharp` (`MultipartiteRealizability.lean`)
+
+9. **Labelled-Triple-Preserving Balanced Representation (Paper Theorem 13.7 & Remark 13.8)**
+   - Every clean complete multipartite extremizer Gamma of order N >= 7 admits a clean orientation Gamma' on a balanced complete tripartite shadow on the SAME labelled vertex set with FDF(Gamma') = FDF(Gamma), constructed via at most two single-vertex uniform transfer moves (`transferVertex`).
+   - Sharp for these transfer moves on an explicit clean extremizer of K_{4,2,1} at N = 7 (`two_moves_needed_at_7`, admitting no eligible A -> C transfer).
+   - Consequence (Remark 13.8, via Fon-Der-Flaass 1988 Theorem 2): for N = 3n >= 9, the complementary (3,4)-graphs H(Gamma) of all complete multipartite extremizers are precisely the Kostochka systems up to isomorphism.
+   - Lean: `FonDerFlaassV2.transferVertex_FDF_eq`, `FonDerFlaassV2.balanced_representation_of_multipartite_extremizer`, `FonDerFlaassV2.two_moves_needed_at_7` (`BalancedRepresentation.lean`)
+
+## 3. Formal Verification Facts
+
+- Toolchain: Lean 4.36.0 (`leanprover/lean4:v4.36.0`), pinned Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
+- Modules: 131 total (75 frozen v1.0.0 modules under `lean/Conjectures/` + 56 v2 modules under `lean/FonDerFlaassV2/`; 0 warnings in all v2 modules)
+- Method: Pure combinatorial inequalities + Lean kernel reduction (`decide +kernel`); NO flag algebras, NO SDP certificates, NO `native_decide`, NO `sorry`/`admit`/`axiom`/`unsafe`/`partial`
+- Audited declarations (`--trust=0`): 29 total (26 in `Audit.lean` + 3 in `Corollaries.lean`), all depending strictly on `[propext, Classical.choice, Quot.sound]`
+- Independent kernel replay: 40 exported targets (10,492 theorem records) accepted by both `leanchecker` and `leanchecker-paranoid`
+
+## 4. Key Files to Read
+
+- `paper/main.tex`: Complete 44-page amsart LaTeX source (prefer reading this over PDF for exact formulas and proofs)
+- `paper/fon-der-flaass-conjecture.pdf`: Compiled 44-page paper PDF
+- `paper/references.bib`: Verified BibTeX references
+- `docs/modules.md`: Narrative architecture guide to all 56 v2 Lean modules
+- `paper/blueprint.md`: Full dependency graph and section-to-Lean map for all 131 modules
+- `Audit.lean`: Standalone zero-custom-predicate statement restatement and axiom audit
+- `verification.json` & `sources.json`: Machine-readable verification logs, SHA-256 digests, and module inventory
+- `docs/bettens-comparison.md`: Primary-source comparison with Bettens (2026, doi:10.5281/zenodo.24508905)
+
+## 5. Canonical BibTeX
+
+```bibtex
+@misc{Huang2026FonDerFlaass,
+  author       = {Huang, Haozun},
+  title        = {Exact {F}on-{D}er-{F}laass Bounds at Every Order: Attainment, Stability, and Extremal Structure},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25297850},
+  url          = {https://github.com/u5n/fon-der-flaass-conjecture},
+  note         = {Version 2.1.0. Preprint and Lean 4 formalization}
+}
+```

@@ -9,7 +9,7 @@
 
 This paper and its Lean 4 formalization determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every order $N\ge 0$. Balanced cyclic tripartite orientations attain the minimum. The structural results include nonuniqueness, local stability, a sharp eight-row realizability classification of complete multipartite extremizers for $N\ge 7$, and labelled-triple-preserving balanced representation in at most two vertex transfers.
 
-[Paper](paper/fon-der-flaass-conjecture.pdf) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [Citation](CITATION.cff)
+[Paper](paper/fon-der-flaass-conjecture.pdf) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [AI summary (`llms.txt`)](llms.txt) · [Citation](CITATION.cff)
 
 The combinatorial proof uses no flag algebras or SDP certificates. The 131 Lean modules use kernel reduction for the finite comparisons. All 29 audited declarations depend on exactly `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -45,7 +45,7 @@ For every $N \ge 3$ and every $\vec{C}_4$-free oriented graph $\Gamma$ on $N$ ve
 \frac{\lvert\mathcal{H}(\Gamma)\rvert}{\binom{N}{3}} \ge \frac{4}{9} - \frac{2}{3(N - 2)}.
 ```
 
-In particular, for every real $\varepsilon > 0$, density at least $4/9 - \varepsilon$ holds unconditionally for all
+The leading $1/N$ error constant $2/3$ is asymptotically sharp: on $N = 3n$ vertices the balanced cyclic extremizer itself satisfies $\lvert\mathcal{H}(\Gamma)\rvert / \binom{N}{3} = \frac{4}{9} - \frac{6N - 10}{9(N - 1)(N - 2)} = \frac{4}{9} - \frac{2}{3N} + O(N^{-2})$. In particular, for every real $\varepsilon > 0$, density at least $4/9 - \varepsilon$ holds unconditionally for all
 
 ```math
 N \ge 2 + \left\lceil \frac{2}{3\varepsilon} \right\rceil.
@@ -94,20 +94,20 @@ See [`docs/bettens-comparison.md`](docs/bettens-comparison.md) for primary-sourc
 
 Import `FonDerFlaassV2.Main` (all declarations below live in namespace `FonDerFlaassV2`; see [`Results.lean`](Results.lean) and [`docs/modules.md`](docs/modules.md)).
 
-| Declaration | Role |
-|---|---|
-| `fdf_exact_all_N`, `fdf_exact_all_N_card` | Exact all-order upper bound ($N \ge 0$) |
-| `fdf_exact_sharp_all_N`, `cyclic_upper_bound` | Balanced cyclic attainment and blow-up optimality |
-| `turan34_exact_all_N`, `turan34_exact_sharp_all_N` | Exact complementary $(3,4)$-graph lower bound and attainment |
-| `turan34_asymptotic_all_N` | Quantitative density $\ge \frac{4}{9} - \varepsilon$ for $N \ge 2 + \lceil 2/(3\varepsilon) \rceil$ |
-| `fdf_arc_nonuniqueness_all_N`, `fdf_triple_nonuniqueness_all_N` | Nonisomorphic extremal orientations ($N \ge 4$) and $3$-graphs ($N \ge 9$) |
-| `fdf_dense_equality_structure` | Exact equality structure for $M \ge \lfloor N^2/3 \rfloor$ |
-| `clean_iff_nested`, `balanced_structure_iff` | Ferrers nesting equivalence on complete multipartite / balanced shadows |
-| `perturbation`, `fdf_exact_near_balanced`, `local_rigidity` | Quadratic local stability and shadow rigidity around balanced tripartitions |
-| `multipartite_rigidity`, `multipartite_equality_iff` | Ten-row algebraic classification of complete multipartite extremizers ($N \ge 7$) |
-| `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized` | Exact eight-row realizable iff classification and explicit Constructions I--II |
-| `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` | Sharp minimum losses ($1$ and $2$ triples) on excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ |
-| `transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) |
+| Paper | Declaration | Role |
+|---|---|---|
+| Thm. 1.1 | `fdf_exact_all_N`, `fdf_exact_all_N_card` | Exact all-order upper bound ($N \ge 0$) |
+| Thm. 1.1 | `fdf_exact_sharp_all_N`, `cyclic_upper_bound` | Balanced cyclic attainment and blow-up optimality |
+| Thm. 1.1 | `turan34_exact_all_N`, `turan34_exact_sharp_all_N` | Exact complementary $(3,4)$-graph lower bound and attainment |
+| Cor. 1.2 | `turan34_asymptotic_all_N` | Quantitative density $\ge \frac{4}{9} - \varepsilon$ for $N \ge 2 + \lceil 2/(3\varepsilon) \rceil$ |
+| Prop. 13.1 | `fdf_arc_nonuniqueness_all_N`, `fdf_triple_nonuniqueness_all_N` | Nonisomorphic extremal orientations ($N \ge 4$) and $3$-graphs ($N \ge 9$) |
+| Prop. 13.2 | `fdf_dense_equality_structure` | Exact equality structure for $M \ge \lfloor N^2/3 \rfloor$ |
+| Prop. 13.3 | `clean_iff_nested`, `balanced_structure_iff` | Ferrers nesting equivalence on complete multipartite / balanced shadows |
+| Prop. 13.4 | `perturbation`, `fdf_exact_near_balanced`, `local_rigidity` | Quadratic local stability and shadow rigidity around balanced tripartitions |
+| Thm. 13.5 | `multipartite_rigidity`, `multipartite_equality_iff` | Ten-row algebraic classification of complete multipartite extremizers ($N \ge 7$) |
+| Thm. 13.6 | `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized` | Exact eight-row realizable iff classification and explicit Constructions I--II |
+| Thm. 13.6 | `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` | Sharp minimum losses ($1$ and $2$ triples) on excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ |
+| Thm. 13.7 | `transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` | Labelled-triple-preserving balancing via $\le 2$ transfer moves (sharp on a $K_{4,2,1}$ witness at $N = 7$) |
 
 Toolchain: **Lean `4.36.0`** · pinned **Mathlib [`fc4f59e5`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)** (locked in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json); do **not** run `lake update`).
 
