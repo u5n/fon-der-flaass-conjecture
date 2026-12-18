@@ -90,7 +90,7 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
 - Modules: 131 total (75 frozen v1.0.0 modules under `lean/Conjectures/` + 56 v2 modules under `lean/FonDerFlaassV2/`; 0 warnings in all v2 modules)
 - Method: Pure combinatorial inequalities + Lean kernel reduction (`decide +kernel`); NO flag algebras, NO SDP certificates, NO `native_decide`, NO `sorry`/`admit`/`axiom`/`unsafe`/`partial`
 - Audited declarations (`--trust=0`): 32 total (29 in `Audit.lean` + 3 in `Corollaries.lean`), all depending strictly on `[propext, Classical.choice, Quot.sound]`
-- Independent kernel replay: 43 exported targets (10,721 theorem records) accepted by both `leanchecker` and `leanchecker-paranoid`
+- Independent kernel replay: 43 exported targets (10,721 theorem records) accepted by `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,867 declarations)
 
 ## 4. Key Files to Read
 
@@ -114,6 +114,6 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.1.1. Preprint and Lean 4 formalization}
+  note         = {Version 2.1.2. Preprint and Lean 4 formalization}
 }
 ```

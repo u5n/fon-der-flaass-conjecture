@@ -126,7 +126,7 @@ lake env lean --trust=0 Audit.lean
 python3 verification/check.py --reports verification/audit-trust0.txt verification/corollaries-trust0.txt
 ```
 
-The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker` and `leanchecker-paranoid` for the 32 declarations and 11 additional results.
+The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` for the 32 declarations and 11 additional results.
 
 ---
 
@@ -149,6 +149,6 @@ Use the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25297850) for the pa
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.1.1. Preprint and Lean 4 formalization}
+  note         = {Version 2.1.2. Preprint and Lean 4 formalization}
 }
 ```

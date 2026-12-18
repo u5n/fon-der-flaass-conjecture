@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.2 · 2026-12-18
+
+### Complete structural formalization and adversarial red-team hardening
+
+* **Zero remaining prose seams in `BalancedRepresentation.lean`:** Added explicit `TransferStep` and `ReachableInAtMostTwoTransfers` predicates directly into the statement of `balanced_representation_of_multipartite_extremizer`; strengthened `two_moves_needed_at_7` via `tripartiteClasses_perm_of_nonempty` to rule out both 0 moves and any single `TransferStep` in any direction on $K_{4,2,1}$; and fully formalized Remark 9.8 via `balanced_mul3_self_conjugate_ferrers`, `selfConjFerrers_is_extremizer`, and `card_selfConjFerrers` (exact $2^n$ count of self-conjugate Ferrers diagrams inside $n \times n$).
+* **Paper precision fixes from independent red-team audit (`paper/main.tex`):** Made Remark 9.8 fully self-contained; corrected Case 1 of Lemma 5.1 at $v_0 = t$ ($H_0(G) = -tE_2 - E_3 \le 0$ rather than $= 0$, resolving $K_{2,2,1,1}$); removed the premature $z \in \{1, 2\}$ restriction in the $r < s$ branch of Theorem 9.5; fixed Section 8 equation/bound citations and Table 3 `Fdf.` namespace prefixes; and updated the Gemini model version disclosure to `gemini 4 neon`.
+* **Multi-kernel verification and audit script hardening:** Expanded `Audit.lean` to **29 declarations** (**32 audited declarations** total with `Corollaries.lean`), replayed all 43 exported targets (10,721 theorem records) through `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,867 declarations), hardened `verification/check.py` against comment-split imports and malformed/missing `#check` axiom reports, and synchronized the `paper` block of `verification.json` with byte-for-byte reproducible isolated PDF compilation.
+
 ## v2.1.1 · 2026-12-17
 
 ### Manuscript unification and repository polish

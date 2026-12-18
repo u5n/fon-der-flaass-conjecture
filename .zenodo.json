@@ -50,5 +50,5 @@
       "relation": "isDerivedFrom"
     }
   ],
-  "notes": "The project concept DOI is 10.5281/zenodo.25297850. The local verification uses Lean 4.36.0 and Mathlib fc4f59e5. The 29 audited declarations depend on propext, Classical.choice and Quot.sound. Kernel replay covers these declarations and 11 additional results. The historical verification of the 75 divisible-order modules used leck 0.3.7. AI systems (gpt-6.3-astra via Codex and Gemini via Antigravity) assisted with exploration, Lean 4 formalization, and exposition. The author takes responsibility for the content."
+  "notes": "The project concept DOI is 10.5281/zenodo.25297850. The local verification uses Lean 4.36.0 and Mathlib fc4f59e5. All 32 audited declarations depend strictly on propext, Classical.choice, and Quot.sound under --trust=0. Multi-kernel replay covers all 32 declarations and 11 additional results via leanchecker, leanchecker-paranoid, and the independent Rust kernel checker con-ron --verified (14,867 declarations). The historical verification of the 75 divisible-order modules used leck 0.3.7. AI systems (gpt-6.3-astra via Codex and gemini 4 neon via Antigravity) assisted with exploration, Lean 4 formalization, adversarial auditing, and exposition. The author takes full responsibility for the content."
 }

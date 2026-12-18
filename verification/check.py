@@ -88,6 +88,53 @@ def source_fingerprint(files):
     return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
 
 
+def strip_lean_comments(text):
+    """Strip nested Lean block comments `/- ... -/` and line comments `-- ...`."""
+    out = []
+    i = 0
+    n = len(text)
+    depth = 0
+    in_str = False
+    while i < n:
+        if depth > 0:
+            if text.startswith("/-", i):
+                depth += 1
+                i += 2
+            elif text.startswith("-/", i):
+                depth -= 1
+                i += 2
+                out.append(" ")
+            else:
+                if text[i] == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_str:
+            out.append(text[i])
+            if text[i] == "\\" and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+            elif text[i] == '"':
+                in_str = False
+                i += 1
+            else:
+                i += 1
+        else:
+            if text.startswith("/-", i):
+                depth = 1
+                i += 2
+            elif text.startswith("--", i):
+                while i < n and text[i] != "\n":
+                    i += 1
+            elif text[i] == '"':
+                in_str = True
+                out.append(text[i])
+                i += 1
+            else:
+                out.append(text[i])
+                i += 1
+    return "".join(out)
+
+
 def static_checks():
     require(digest(V1 / "SHA256SUMS") == V1_MANIFEST, "Changed historical manifest")
     require(digest(V1 / "verification.json") == V1_RECORD, "Changed historical record")
@@ -110,18 +157,20 @@ def static_checks():
     require(set(frozen) == {p for p in paths if p.startswith("lean/Conjectures/")},
             "Unexpected changes to the frozen source tree")
     blocked = re.compile(r"\b(?:" + "|".join(FORBIDDEN) + r")\b")
-    imports = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.]+)")
+    imports = re.compile(r"(?:^|[\s;])(?:public\s+)?import\s+([A-Za-z0-9_.]+)")
     for file in files:
-        for line_no, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+        raw_text = file.read_text(encoding="utf-8")
+        for line_no, line in enumerate(raw_text.splitlines(), 1):
             hit = blocked.search(line)
             if hit:
                 raise SystemExit(f"{file}:{line_no}: forbidden token {hit[0]}")
-            match = imports.match(line)
-            if match:
-                module = match[1]
-                require(module == FROZEN or module.startswith(
-                    ("Mathlib.", FROZEN + ".", "FonDerFlaassV2.")),
-                    f"{file}:{line_no}: external import {module}")
+        stripped = strip_lean_comments(raw_text)
+        for match in imports.finditer(stripped):
+            module = match[1]
+            line_no = stripped.count("\n", 0, match.start()) + 1
+            require(module == FROZEN or module.startswith(
+                ("Mathlib.", FROZEN + ".", "FonDerFlaassV2.")),
+                f"{file}:{line_no}: external import {module}")
     record = json.loads((ROOT / "verification.json").read_text(encoding="utf-8"))
     run = record["local_verification"]
     require(run["lean_sources_sha256"] == source_fingerprint(files),
@@ -144,9 +193,15 @@ def static_checks():
           f"including {len(frozen)} frozen files. All {len(FORBIDDEN)} token checks passed.")
 
 
-def reports(path, expected):
+def reports(path, expected, required_checks=()):
     text = Path(path).read_text(encoding="utf-8")
+    for sig in required_checks:
+        require(re.search(rf"^{re.escape(sig)}\s*:", text, re.MULTILINE),
+                f"Missing required #check signature {sig} in {path}")
     results = {}
+    for line in text.splitlines():
+        if "depends on axioms" in line or "does not depend on any axioms" in line:
+            require(line.startswith("'"), f"Malformed or indented axiom line in {path}: {line!r}")
     for name, raw in re.findall(r"^'([^'\n]+)' depends on axioms:\s*\[([^\]]*)\]",
                                  text, re.MULTILINE):
         require(name not in results, f"Duplicate dependency report for {name}")
@@ -164,7 +219,10 @@ def reports(path, expected):
 
 
 def check_reports(main, corollaries):
-    combined = {**reports(main, MAIN), **reports(corollaries, COROLLARIES)}
+    combined = {
+        **reports(main, MAIN, ("audit_target_fon_der_flaass_conjecture", "audit_fdf_exact_all_N")),
+        **reports(corollaries, COROLLARIES),
+    }
     record = json.loads((ROOT / "verification.json").read_text(encoding="utf-8"))
     stored = record["axioms"]
     require(set(stored) == set(combined) and

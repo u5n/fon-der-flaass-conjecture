@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "utc": "2026-12-17T19:17:57+00:00",
+  "version": "2.1.2",
+  "utc": "2026-12-18T07:57:03+00:00",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "modules": 131,
@@ -96,7 +96,7 @@
     "guard_negative_cases_rejected": 16,
     "kernel_replay": {
       "record": "verification/kernel-replay.txt",
-      "record_sha256": "bdaa123cefa39957cf08c43951dfb6c51c0bc13492734d9eed5149ae63974031",
+      "record_sha256": "e48d4351f678d0acdb1404ef0b4f6067307554bcdaf8e1aa985bab26937d2576",
       "format": "3.1.0",
       "export_bytes": 173914275,
       "export_sha256": "0fa149ed034ce5239d2b616ac1cbb10b083292a9ca676f51255d524b7cdfb9a5",
@@ -123,6 +123,13 @@
           "elapsed_seconds": 233.81,
           "exit_code": 0,
           "output": "Lean default kernel accepts the solution"
+        },
+        {
+          "command": "con-ron --verified .lake/proof.ndjson",
+          "started_utc": "2026-12-18T07:54:52+00:00",
+          "elapsed_seconds": 91.84,
+          "exit_code": 0,
+          "output": "con-ron: accepted 14867 declarations (--verified)"
         }
       ]
     }
@@ -341,23 +348,23 @@
     ]
   },
   "paper": {
-    "pages": 44,
-    "pdf_sha256": "ea45ec1f78e17e118ff6ca7d2919a851a861e4cb1eb21f5aee283a901ba314f4",
+    "pages": 43,
+    "pdf_sha256": "91d0891c969d4f34a7642d0fad8a7e587a051c2c293f90af617be18e1bba1c44",
     "sources": {
-      "main.tex": "19d789ab439340ab50a316930f5edb865960947d4de38d1c121516c3c74a198f",
+      "main.tex": "a0184fd79554b059cfd7e7f9af8665dacbbe8c8edf4fd9e31bee00770841c78d",
       "references.bib": "e3c8fbc0b1f5e71445ef014c5686ceff9f3beae9b20b5d6b8b8554882aad9cf1"
     },
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
     "bibtex": "BibTeX 0.99e (TeX Live 2026)",
     "bibliography_items": 9,
-    "source_date_epoch": 1797444000,
+    "source_date_epoch": 1797580800,
     "arxiv": {
       "path": "arxiv-submission-v2.tar.gz",
-      "sha256": "b5ab03a3e6b577b1ac657a415dbf041821bc5261cda0b3819ec5dcdfc0cd2237",
+      "sha256": "1c6a78752a6b02ae35c0111160db27c0819962ea32565cf0a40458bf3fdd3086",
       "files": {
         "main.tex": {
-          "bytes": 169669,
-          "sha256": "19d789ab439340ab50a316930f5edb865960947d4de38d1c121516c3c74a198f"
+          "bytes": 172307,
+          "sha256": "a0184fd79554b059cfd7e7f9af8665dacbbe8c8edf4fd9e31bee00770841c78d"
         },
         "main.bbl": {
           "bytes": 2440,

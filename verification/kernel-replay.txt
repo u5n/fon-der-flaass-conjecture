@@ -70,3 +70,7 @@ Lean default kernel accepts the solution
 leanchecker-paranoid --from-export .lake/proof.ndjson
 Started 2026-12-17T19:14:02+00:00    Elapsed 233.81 s    Exit 0
 Lean default kernel accepts the solution
+
+con-ron --verified .lake/proof.ndjson
+Started 2026-12-18T07:54:52+00:00    Elapsed 91.84 s    Exit 0
+con-ron: accepted 14867 declarations (--verified)
