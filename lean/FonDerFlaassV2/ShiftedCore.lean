@@ -42,11 +42,14 @@ theorem shiftedH3_count {G : V → V → Prop} (ho : oriented G)
   ring
 
 theorem shiftedH3_exact {G : V → V → Prop} (ho : oriented G)
-    (S : Finset V) (t s : ℕ) (hs : S.card = 3*t+2*s) (hr : s=1 ∨ s=2) :
+    (S : Finset V) (t s : ℕ) (hs : S.card = 3*t+2*s) (hr : s=0 ∨ s=1 ∨ s=2) :
     6 * ((globalFDF G S).card : ℤ) - 3 * (fdfExactBound2 S.card : ℤ) =
       shiftedH3 G S t s + 3*(s : ℤ)*(s-1) - 3*deficit G S ((t : ℤ)+s) := by
   rw [shiftedH3_count ho S t s (by omega), hs]
-  rcases hr with rfl | rfl
+  rcases hr with rfl | rfl | rfl
+  · rw [show 3*t+2*0 = 3*t by omega, cast_fdfExactBound2_mul3]
+    push_cast
+    ring
   · rw [cast_fdfExactBound2_mul3_add2]
     push_cast
     ring

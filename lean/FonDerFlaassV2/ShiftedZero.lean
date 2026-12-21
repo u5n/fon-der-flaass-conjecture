@@ -27,14 +27,6 @@ theorem noCore_score_nonpos {G : V → V → Prop} {S A B : Finset V} (t : ℤ)
     omega
   exact hno ⟨A,B,hAS,hBS,hd,ha',hb',hp⟩
 
-theorem zeroCore_best {G : V → V → Prop} {S A B : Finset V} (t : ℤ)
-    (hno : ¬hasCore G S t) (hz : score G A B t=0) : bestCore G S A B t := by
-  intro X Y hx hy hd htx hty
-  have hp := noCore_score_nonpos t hno hx hy hd htx hty
-  unfold pot
-  rw [hz,mul_zero]
-  exact mul_nonpos_of_nonneg_of_nonpos (by omega) hp
-
 private theorem zeroCore_cap_left {G : V → V → Prop} (ho : oriented G)
     {S A B : Finset V} (t α β : ℤ) (hno : ¬hasCore G S t)
     (hAS : A⊆S) (hBS : B⊆S) (hd : Disjoint A B)
@@ -84,36 +76,10 @@ theorem zeroCore_extend {G : V → V → Prop} (ho : oriented G)
     (U : Finset V) (hu : U⊆C) :
     0≤(∑ z∈U, 2*outerDelta (adj G) A B t z) +
       ∑ z∈U, ∑ w∈U, outerBias (adj G) (outerType (adj G) A B) z w := by
-  let P := outerType (adj G) A B
-  let X := U.filter P
-  let Y := U.filter fun v => ¬P v
-  have hx : X⊆C := (filter_subset P U).trans hu
-  have hy : Y⊆C := (filter_subset _ U).trans hu
-  have hxy : Disjoint X Y := by
-    exact disjoint_left.mpr fun v hv hw => (mem_filter.mp hw).2 (mem_filter.mp hv).2
-  have hun : U=X∪Y := by
-    ext v
-    by_cases h : P v <;> simp [X,Y,h]
-  have hca := (disjoint_union_left.mp hc).1
-  have hcb := (disjoint_union_left.mp hc).2
-  have hax := hca.mono_right hx
-  have hby := hcb.mono_right hy
-  have hup : Disjoint (A∪X) (B∪Y) :=
-    disjoint_union_left.mpr ⟨disjoint_union_right.mpr ⟨hd,hca.mono_right hy⟩,
-      disjoint_union_right.mpr ⟨(hcb.mono_right hx).symm,hxy⟩⟩
-  have hsa : A∪X⊆A∪B∪C :=
-    union_subset (subset_union_left.trans subset_union_left) (hx.trans subset_union_right)
-  have hsb : B∪Y⊆A∪B∪C :=
-    union_subset (subset_union_right.trans subset_union_left) (hy.trans subset_union_right)
-  have haf := card_le_card (show A⊆A∪X from subset_union_left)
-  have hbf := card_le_card (show B⊆B∪Y from subset_union_left)
-  have hp := noCore_score_nonpos t hno hsa hsb hup (by omega) (by omega)
-  have he := coord_extend_value ho A B U X Y t P (fun _ hz => (mem_filter.mp hz).2)
-    (fun _ hz => (mem_filter.mp hz).2) hun hxy hax hby
-  rw [hz] at he
-  change 0≤(∑ z∈U, 2*(if P z then _ else _)) +
-    ∑ z∈U, ∑ w∈U, (if P z ↔ P w then 1 else -1)*bit (adj G z w)
-  omega
+  apply score_extend ho t _ hd hc ha hb U hu
+  intro X Y hx hy hxy htx hty
+  rw [hz]
+  exact noCore_score_nonpos t hno hx hy hxy htx hty
 
 theorem zeroCore_max {G : V → V → Prop} {S : Finset V} (t : ℤ)
     (h : WeakCore G S t) :

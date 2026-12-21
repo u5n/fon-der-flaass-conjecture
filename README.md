@@ -3,7 +3,7 @@
 [![Verify Lean 4 Proof](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25297850.svg)](https://doi.org/10.5281/zenodo.25297850)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(43%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(29%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
 [![Hexagon](https://img.shields.io/badge/Hexagon-2612.03388-4c1.svg)](https://hexagonmath.org/2612.03388)
 
 **Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
@@ -15,7 +15,7 @@ This paper and its Lean 4 formalization **resolve the 38-year-old exact all-orde
 
 [Paper](paper/fon-der-flaass-conjecture.pdf) · [Historical note (1988)](docs/historical-note.md) · [Bettens comparison](docs/bettens-comparison.md) · [Hexagon](https://hexagonmath.org/2612.03388) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [AI summary (`llms.txt`)](llms.txt) · [Citation](CITATION.cff)
 
-The combinatorial proof uses no flag algebras or SDP certificates. The 131 Lean modules use kernel reduction for the finite comparisons. All 29 audited declarations depend on exactly `propext`, `Classical.choice` and `Quot.sound`.
+The unified combinatorial proof handles all three residue classes $N \bmod 3$ together without flag algebras or SDP certificates: large positive cores ($r \ge 15$) close analytically via a single cubic chord identity, and the remaining $39$ finite shift–threshold pairs ($2 \le r \le 14$) close strictly inside the Lean kernel (`decide +kernel`, zero manual exceptions). All 29 declarations in `Audit.lean` (32 including `Corollaries.lean`) depend strictly on `propext`, `Classical.choice`, and `Quot.sound`.
 
 ---
 
@@ -100,7 +100,7 @@ Import `FonDerFlaassV2.Main` (all declarations below live in namespace `FonDerFl
 
 | Paper | Declaration | Role |
 |---|---|---|
-| Thm. 1.1 | `fdf_exact_all_N`, `fdf_exact_all_N_card` | Exact all-order upper bound ($N \ge 0$) |
+| Thm. 1.1 | `fdf_exact_all_N`, `unified_core_bound`, `fdf_exact_all_N_card` | Unified exact all-order upper bound ($N \ge 0$) |
 | Thm. 1.1 | `fdf_exact_sharp_all_N`, `cyclic_upper_bound` | Balanced cyclic attainment and blow-up optimality |
 | Thm. 1.1 | `turan34_exact_all_N`, `turan34_exact_sharp_all_N` | Exact complementary $(3,4)$-graph lower bound and attainment |
 | Cor. 1.2 | `turan34_asymptotic_all_N` | Quantitative density $\ge \frac{4}{9} - \varepsilon$ for $N \ge 2 + \lceil 2/(3\varepsilon) \rceil$ |
@@ -108,11 +108,10 @@ Import `FonDerFlaassV2.Main` (all declarations below live in namespace `FonDerFl
 | Prop. 9.2 | `fdf_dense_equality_structure` | Exact equality structure for $M \ge \lfloor N^2/3 \rfloor$ |
 | Prop. 9.3 | `clean_iff_nested`, `balanced_structure_iff` | Ferrers nesting equivalence on complete multipartite / balanced shadows |
 | Prop. 9.4 | `perturbation`, `fdf_exact_near_balanced`, `local_rigidity` | Quadratic local stability and shadow rigidity around balanced tripartitions |
-| Thm. 9.5 | `multipartite_rigidity`, `multipartite_equality_iff` | Ten-row algebraic classification of complete multipartite extremizers ($N \ge 7$) |
-| Thm. 9.6 | `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized` | Exact eight-row realizable iff classification and explicit Constructions I--II |
-| Thm. 9.6 | `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` | Sharp minimum losses ($1$ and $2$ triples) on excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ |
-| Thm. 9.7 | `transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` | Labelled-triple-preserving balancing via `ReachableInAtMostTwoTransfers` ($\le 2$ transfer steps; all-direction single-step sharpness on $K_{4,2,1}$ at $N = 7$) |
-| Rem. 9.8 | `balanced_mul3_self_conjugate_ferrers`, `selfConjFerrers_is_extremizer`, `card_selfConjFerrers` | Self-conjugate Ferrers characterization and exact $2^n$ count for balanced $K_{n,n,n}$ extremizers |
+| Thm. 9.5 | `multipartite_equality_realizable_iff`, `realizableSizePatterns_realized` | Exact eight-row realizable iff classification ($N \ge 7$) and Constructions I--II |
+| Thm. 9.5 | `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` | Sharp minimum losses ($1$ and $2$ triples) on excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ |
+| Thm. 9.6 | `transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7` | Labelled-triple-preserving balancing via `ReachableInAtMostTwoTransfers` ($\le 2$ transfer steps; all-direction single-step sharpness on $K_{4,2,1}$ at $N = 7$) |
+| Rem. 9.7 | `balanced_mul3_self_conjugate_ferrers`, `selfConjFerrers_is_extremizer`, `card_selfConjFerrers` | Self-conjugate Ferrers characterization and exact $2^n$ count for balanced $K_{n,n,n}$ extremizers |
 
 Toolchain: **Lean `4.36.0`** · pinned **Mathlib [`fc4f59e5`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)** (locked in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json); do **not** run `lake update`).
 
@@ -129,7 +128,7 @@ lake env lean --trust=0 Audit.lean
 python3 verification/check.py --reports verification/audit-trust0.txt verification/corollaries-trust0.txt
 ```
 
-The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` for the 32 declarations and 11 additional results.
+The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,817 declarations) for the 32 audited declarations and 12 additional results (10,664 theorem records).
 
 ---
 
@@ -152,6 +151,6 @@ Use the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25297850) for the pa
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.1.2. Preprint and Lean 4 formalization}
+  note         = {Version 2.2.0. Preprint and Lean 4 formalization}
 }
 ```

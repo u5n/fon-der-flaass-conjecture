@@ -11,22 +11,20 @@ variable {V : Type}
 theorem positive_core_ordered {G : V → V → Prop} (S : Finset V) (t : ℤ)
     (h : hasCore G S t) :
     ∃ A B : Finset V, A⊆S ∧ B⊆S ∧ Disjoint A B ∧
-      t<(A.card : ℤ) ∧ (A.card : ℤ)≤B.card ∧ 0<score G A B t ∧ bestCore G S A B t := by
-  obtain ⟨A,B,ha,hb,hd,hta,htb,hp,hbest⟩ := coord_opt G S t h
+      t<(A.card : ℤ) ∧ (A.card : ℤ)≤B.card ∧ 0<score G A B t ∧ ScoreBest G S A B t := by
+  obtain ⟨A,B,ha,hb,hd,hta,htb,hp,hbest⟩ := scoreBest_exists h
   rcases le_total (A.card : ℤ) B.card with hle | hle
   · exact ⟨A,B,ha,hb,hd,hta,hle,hp,hbest⟩
   · refine ⟨B,A,hb,ha,hd.symm,htb,hle,?_,?_⟩
     · rw [score_swap]
       exact hp
-    · intro X Y hx hy hxy htx hty
-      rw [pot_swap G B A]
-      exact hbest X Y hx hy hxy htx hty
+    · exact hbest.swap
 
 theorem shifted_pieces_ordered {G : V → V → Prop} (S : Finset V) (t s : ℤ)
     (hN : (S.card : ℤ)=3*t+2*s) (h : hasCore G S t) :
     ∃ (A B C : Finset V) (α β : ℤ), S=A∪B∪C ∧ Disjoint A B ∧ Disjoint (A∪B) C ∧
       0<α ∧ α≤β ∧ (A.card : ℤ)=t+α ∧ (B.card : ℤ)=t+β ∧
-      (C.card : ℤ)=t+2*s-(α+β) ∧ 0<score G A B t ∧ bestCore G (A∪B∪C) A B t := by
+      (C.card : ℤ)=t+2*s-(α+β) ∧ 0<score G A B t ∧ ScoreBest G (A∪B∪C) A B t := by
   obtain ⟨A,B,ha,hb,hd,hta,hle,hp,hbest⟩ := positive_core_ordered S t h
   let C := S\(A∪B)
   let α := (A.card : ℤ)-t

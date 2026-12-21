@@ -41,10 +41,53 @@ private theorem tiny_edge (t a b c d p q u v : ℤ) (ht : 0 < t) (ht3 : t ≤ 3)
     (hu : u ≤ a+c ∧ u ≤ 2*t-a-c) (hv : v ≤ b+d ∧ v ≤ 2*(t+1)-b-d) :
     0 ≤ (t+2)*(t+1-(u+v))+p+q ∧
     ((t+2)*(t+1-(u+v))+p+q = 0 → 0 < a+b ∧ 0 < c+d ∧ ¬(b ≤ a ↔ d ≤ c)) := by
-  have hs : t=1 ∨ t=2 ∨ t=3 := by omega
-  rcases hs with rfl | rfl | rfl <;>
-    rcases hp with ⟨_,_,_⟩ | ⟨_,_,_⟩ <;>
-    rcases hq with ⟨_,_,_⟩ | ⟨_,_,_⟩ <;> omega
+  -- Write z for the excess of the two distances over t+1.
+  let z := u+v-(t+1)
+  have hA : z≤a+c := by unfold z; omega
+  have hB : z≤b+d-1 := by unfold z; omega
+  have mixed (x U : ℤ) (hx : 0≤x) (hxt : x≤t-2) (hU : 0≤U)
+      (hz : z≤x+U) (hz' : z≤x+2*U-1) (h : t+x+2*t*U≤p+q) :
+      0≤(t+2)*(t+1-(u+v))+p+q ∧
+      ((t+2)*(t+1-(u+v))+p+q=0 → 0<x) := by
+    by_cases h0 : U=0
+    · have hz0 : z≤0 := by omega
+      have hh := mul_nonpos_of_nonneg_of_nonpos (show 0≤t+2 by omega) hz0
+      rw [h0] at h
+      unfold z at hh
+      have hpos : 0<(t+2)*(t+1-(u+v))+p+q := by nlinarith only [h,hh,ht,hx]
+      exact ⟨hpos.le,fun he => (ne_of_gt hpos he).elim⟩
+    have h₁ := mul_nonneg (show 0≤t-2 by omega) (show 0≤U-1 by omega)
+    have h₂ := mul_le_mul_of_nonneg_left hz (show 0≤t+2 by omega)
+    unfold z at h₂
+    have h₃ : t*(1-x)≤(t+2)*(t+1-(u+v))+p+q := by
+      nlinarith only [h₁,h₂,hxt,h]
+    constructor
+    · exact (mul_nonneg ht.le (by omega)).trans h₃
+    · intro he
+      by_contra! hn
+      nlinarith only [he,h₃,mul_pos ht (show 0<1-x by omega)]
+  rcases hp with ⟨ha',hx,hp⟩ | ⟨ha',hx,hp⟩ <;> rcases hq with ⟨hc',hy,hq⟩ | ⟨hc',hy,hq⟩
+  · have h₁ := mul_le_mul_of_nonneg_left hB (show 0≤t+2 by omega)
+    have h₂ := mul_nonneg (show 0≤t-2 by omega) (show 0≤b+d by omega)
+    unfold z at h₁
+    have hpos : 0<(t+2)*(t+1-(u+v))+p+q := by nlinarith only [h₁,h₂,ha',hc',hp,hq,ht]
+    exact ⟨hpos.le,fun he => (ne_of_gt hpos he).elim⟩
+  · have h := mixed (a-b) (b+c) (by omega) hx (by omega) (by omega)
+      (by unfold z; omega) (by nlinarith only [hp,hq])
+    exact ⟨h.1,fun he => by have := h.2 he; omega⟩
+  · have h := mixed (c-d) (a+d) (by omega) hy (by omega) (by omega)
+      (by unfold z; omega) (by nlinarith only [hp,hq])
+    exact ⟨h.1,fun he => by have := h.2 he; omega⟩
+  · have h₁ : (t+2)*z≤2*t*(a+c) := by
+      by_cases h : 2≤t
+      · have h₂ := mul_nonneg (show 0≤t-2 by omega) (show 0≤a+c by omega)
+        nlinarith only [mul_le_mul_of_nonneg_left hA (show 0≤t+2 by omega),h₂]
+      · have hz : z≤0 := by unfold z; omega
+        exact le_trans (mul_nonpos_of_nonneg_of_nonpos (by omega) hz)
+          (mul_nonneg (by omega) (by omega))
+    unfold z at h₁
+    have hpos : 0<(t+2)*(t+1-(u+v))+p+q := by nlinarith only [h₁,hp,hq,ht]
+    exact ⟨hpos.le,fun he => (ne_of_gt hpos he).elim⟩
 
 private theorem tiny_nonedge (t a b p : ℤ) (ht : 0 < t) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hp : tinyBound t a b p) : 0 ≤ p ∧ (p = 0 → a = 0 ∧ b = 0) := by

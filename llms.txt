@@ -5,7 +5,7 @@
 
 - Title: Exact Fon-Der-Flaass Bounds at Every Order: Attainment, Stability, and Extremal Structure
 - Author: Haozun Huang (Independent Researcher, ORCID: https://orcid.org/0009-0001-3656-0400, Email: huanghaozun@alumni.hust.edu.cn)
-- Version: v2.1.2 (2026-12-18)
+- Version: v2.2.0 (2026-12-22)
 - Repository: https://github.com/u5n/fon-der-flaass-conjecture
 - Zenodo Concept DOI (resolves to latest version): https://doi.org/10.5281/zenodo.25297850
 - Hexagon Preprint: https://hexagonmath.org/2612.03388
@@ -39,7 +39,7 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
      - N = 3n:     2|FDF(Gamma)| <= n^2(5n - 3),          |H(Gamma)| >= n(n - 1)(2n - 1)
      - N = 3n + 1: 2|FDF(Gamma)| <= n(5n^2 + 2n - 1),     |H(Gamma)| >= n^2(2n - 1)
      - N = 3n + 2: 2|FDF(Gamma)| <= n(n + 1)(5n + 2),     |H(Gamma)| >= n^2(2n + 1)
-   - Lean: `FonDerFlaassV2.fdf_exact_all_N`, `FonDerFlaassV2.fdf_exact_all_N_card`, `FonDerFlaassV2.turan34_exact_all_N` (`Main.lean`)
+   - Lean: `FonDerFlaassV2.fdf_exact_all_N`, `FonDerFlaassV2.unified_core_bound`, `FonDerFlaassV2.fdf_exact_all_N_card`, `FonDerFlaassV2.turan34_exact_all_N` (`Main.lean`)
    - Divisible-order frozen entry (Paper Theorem 1.1, N = 3n): `Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture`
 
 2. **All-Order Attainment and Cyclic Blow-up Optimality (Paper Theorem 1.1 proof)**
@@ -73,14 +73,14 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
    - If d_v^ed < t for all v and 2|FDF(Gamma)| = B_N, then E_ed is empty (exact shadow rigidity).
    - Lean: `FonDerFlaassV2.perturbation`, `FonDerFlaassV2.fdf_exact_near_balanced`, `FonDerFlaassV2.local_rigidity` (`Perturbation.lean`)
 
-8. **Complete Multipartite Classification and Sharp 8-Row Realizability (Paper Theorems 9.5 & 9.6, Tables 1 & 2)**
+8. **Complete Multipartite Classification and Sharp 8-Row Realizability (Paper Theorem 9.5, Table 3)**
    - For every N >= 7 (h = ceil(N/3) >= 3, s = 3h - N in {0,1,2}), a clean orientation with complete multipartite shadow satisfies 2|FDF(Gamma)| = B_N iff its nonadjacency classes form 3 nonempty parts a >= b >= c >= 1 with offsets (a-h, b-h, c-h) in one of the 8 realizable zero-loss rows and D_h(Gamma) = 2 * 1[c = h - 2]:
      - s=0 (N=3h):   realizable: (0,0,0) [D=0], (1,0,-1) [D=0]; excluded: (1,1,-2) [min D_h = 4, sharp loss = 1 triple]
      - s=2 (N=3h-2): realizable: (0,-1,-1) [D=0], (0,0,-2) [D=2], (1,-1,-2) [D=2]; excluded: (2,-2,-2) [min D_h = 6, sharp loss = 2 triples]
      - s=1 (N=3h-1): realizable: (0,0,-1) [D=0], (1,-1,-1) [D=0], (1,0,-2) [D=2]
    - Lean: `FonDerFlaassV2.multipartite_rigidity`, `FonDerFlaassV2.multipartite_equality_iff` (`MultipartiteClassification.lean`); `FonDerFlaassV2.multipartite_equality_realizable_iff`, `FonDerFlaassV2.realizableSizePatterns_realized`, `FonDerFlaassV2.excluded_row_11m2_sharp`, `FonDerFlaassV2.excluded_row_2m2m2_sharp` (`MultipartiteRealizability.lean`)
 
-9. **Labelled-Triple-Preserving Balanced Representation & Self-Conjugate Ferrers Classification (Paper Theorem 9.7 & Remark 9.8)**
+9. **Labelled-Triple-Preserving Balanced Representation & Self-Conjugate Ferrers Classification (Paper Theorem 9.6 & Remark 9.7)**
    - Every clean complete multipartite extremizer Gamma of order N >= 7 admits a clean orientation Gamma' on a balanced complete tripartite shadow on the SAME labelled vertex set with FDF(Gamma') = FDF(Gamma), obtained in at most two single-vertex uniform transfer steps (`ReachableInAtMostTwoTransfers`).
    - Sharp across all transfer directions: at N = 7 on K_{4,2,1}, an explicit clean extremizer is neither balanced nor balanced after ANY single `TransferStep` in any direction (`two_moves_needed_at_7`).
    - At N = 3n, every clean extremizer on K_{n,n,n} is n-out-regular and arc-isomorphic to `ferrersTri lam lam lam` for one of the 2^n self-conjugate Ferrers diagrams inside an n x n square, and conversely every such diagram generates a clean balanced extremizer (recovering the classical Kostochka family).
@@ -90,14 +90,14 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
 
 - Toolchain: Lean 4.36.0 (`leanprover/lean4:v4.36.0`), pinned Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - Modules: 131 total (75 frozen v1.0.0 modules under `lean/Conjectures/` + 56 v2 modules under `lean/FonDerFlaassV2/`; 0 warnings in all v2 modules)
-- Method: Pure combinatorial inequalities + Lean kernel reduction (`decide +kernel`); NO flag algebras, NO SDP certificates, NO `native_decide`, NO `sorry`/`admit`/`axiom`/`unsafe`/`partial`
+- Method: Unified all-order combinatorial inequalities across all three residue classes s in {0, 1, 2} (analytic closure for r >= 15; Lean kernel reduction `decide +kernel` for the 39 pairs 2 <= r <= 14, zero manual exceptions); NO flag algebras, NO SDP certificates, NO `native_decide`, NO `sorry`/`admit`/`axiom`/`unsafe`/`partial`
 - Audited declarations (`--trust=0`): 32 total (29 in `Audit.lean` + 3 in `Corollaries.lean`), all depending strictly on `[propext, Classical.choice, Quot.sound]`
-- Independent kernel replay: 43 exported targets (10,721 theorem records) accepted by `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,867 declarations)
+- Independent kernel replay: 44 exported targets (10,664 theorem records) accepted by `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,817 declarations)
 
 ## 4. Key Files to Read
 
-- `paper/main.tex`: Complete 43-page amsart LaTeX source (prefer reading this over PDF for exact formulas and proofs)
-- `paper/fon-der-flaass-conjecture.pdf`: Compiled 43-page paper PDF
+- `paper/main.tex`: Complete 29-page amsart LaTeX source (prefer reading this over PDF for exact formulas and proofs)
+- `paper/fon-der-flaass-conjecture.pdf`: Compiled 29-page paper PDF
 - `paper/references.bib`: Verified BibTeX references
 - `docs/modules.md`: Narrative architecture guide to all 56 v2 Lean modules
 - `paper/blueprint.md`: Full dependency graph and section-to-Lean map for all 131 modules
@@ -117,6 +117,6 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.1.2. Preprint and Lean 4 formalization}
+  note         = {Version 2.2.0. Preprint and Lean 4 formalization}
 }
 ```

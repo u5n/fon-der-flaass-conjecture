@@ -1,4 +1,3 @@
-import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture
 import FonDerFlaassV2.Cover
 import FonDerFlaassV2.ShiftedCore
 
@@ -17,7 +16,7 @@ noncomputable section
 namespace FonDerFlaassV2
 
 theorem shifted_global_bound {V : Type} {G : V → V → Prop} (ho : oriented G)
-    (S : Finset V) (t s : ℕ) (hN : S.card=3*t+2*s) (hs : s=1 ∨ s=2)
+    (S : Finset V) (t s : ℕ) (hN : S.card=3*t+2*s) (hs : s=0 ∨ s=1 ∨ s=2)
     (h : shiftedH3 G S t s+3*(s : ℤ)*(s-1)<3*deficit G S ((t : ℤ)+s)+6) :
     2*(globalFDF G S).card ≤ fdfExactBound2 S.card := by
   have heq := shiftedH3_exact ho S t s hN hs
@@ -26,7 +25,7 @@ theorem shifted_global_bound {V : Type} {G : V → V → Prop} (ho : oriented G)
 
 theorem fdf_exact_all_N_of_shifted
     (hshift : ∀ (V : Type) (G : V → V → Prop) (S : Finset V) (t s : ℤ),
-      oriented G → clean G → 0<t → (s=1 ∨ s=2) → (S.card : ℤ)=3*t+2*s →
+      oriented G → clean G → 0<t → (s=0 ∨ s=1 ∨ s=2) → (S.card : ℤ)=3*t+2*s →
       shiftedH3 G S t s+3*s*(s-1)<3*deficit G S (t+s)+6)
     (N : ℕ) (G : Fin N → Fin N → Prop) (ho : oriented G) (hclean : clean G) :
     2*(FDF N G).card ≤ fdfExactBound2 N := by
@@ -37,18 +36,13 @@ theorem fdf_exact_all_N_of_shifted
   by_cases hfour : N=4
   · subst N
     exact fdf_exact_four G ho hclean
-  have apply_shift (t s : ℕ) (ht : 0<t) (hs : s=1 ∨ s=2) (hn : N=3*t+2*s) :
-      2*(FDF N G).card ≤ fdfExactBound2 N := by
-    have hc : (univ : Finset (Fin N)).card=N := by simp
-    have h := hshift (Fin N) G univ t s ho hclean (by omega) (by omega) (by omega)
-    have hcount := shifted_global_bound ho univ t s (hc.trans hn) hs h
-    rw [hc] at hcount
-    exact hcount
-  obtain ⟨n,h | h | h⟩ : ∃ n : ℕ, N=3*n ∨ N=3*n+1 ∨ N=3*n+2 := ⟨N/3,by omega⟩
-  · subst N
-    rw [fdfExactBound2_mul3]
-    exact Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture n G ho.1 ho.2 hclean
-  · exact apply_shift (n-1) 2 (by omega) (Or.inr rfl) (by omega)
-  · exact apply_shift n 1 (by omega) (Or.inl rfl) (by omega)
+  obtain ⟨t,s,ht,hs,hn⟩ : ∃ t s : ℕ, 0<t ∧ (s=0 ∨ s=1 ∨ s=2) ∧ N=3*t+2*s := by
+    refine ⟨N/3 - (if N%3=1 then 1 else 0), (2*N)%3, ?_⟩
+    split <;> omega
+  have hc : (univ : Finset (Fin N)).card=N := by simp
+  have h := hshift (Fin N) G univ t s ho hclean (by omega) (by omega) (by omega)
+  have hcount := shifted_global_bound ho univ t s (hc.trans hn) hs h
+  rw [hc] at hcount
+  exact hcount
 
 end FonDerFlaassV2

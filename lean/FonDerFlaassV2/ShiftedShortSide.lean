@@ -18,7 +18,7 @@ variable {V : Type} {G : V → V → Prop} {A B : Finset V}
 theorem shiftedBest_short_side (ho : oriented G) (_hclean : clean G)
     (hd : Disjoint A B) (r : ℤ) (hr : 3≤r)
     (ha : (A.card : ℤ)=r-1) (hb : (B.card : ℤ)=2*r-1)
-    (hp : 0<score G A B (r-2)) (hbest : bestCore G (A∪B) A B (r-2)) :
+    (hp : 0<score G A B (r-2)) (hbest : ScoreBest G (A∪B) A B (r-2)) :
     shiftedH3 G (A∪B) (r-2) 2+6 < 3*deficit G (A∪B) r+6 := by
   have hh := shiftedBest_total ho hd (C:=∅) (by simp) (r-2) 2 (r+2) 1 (r+1)
     (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)

@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.2.0 · 2026-12-22
+
+### Unified all-order proof ($s \in \lbrace 0, 1, 2 \rbrace$, $r \ge 15$ analytic) and 29-page manuscript
+
+* **Single unified proof pipeline across all three residue classes (`lean/FonDerFlaassV2/`, 21 modules simplified, net $-284$ lines):**
+  * Replaced the separate $N = 3n$ vs.\ shifted $N \not\equiv 0 \pmod 3$ pipelines with one uniform all-order proof (`FonDerFlaassV2.unified_core_bound`, `fdf_exact_all_N`), while preserving all **75 frozen v1.0.0 modules** under `lean/Conjectures/`, `lean-toolchain`, `lake-manifest.json`, and `provenance/v1.0.0/` byte-for-byte.
+  * Strengthened positive-core selection (`ShiftedBest.lean`) to maximize $p = \alpha\beta - e$ and minimize $R = \alpha + \beta$ among maximizers, yielding strict degree caps $\delta_v \le \beta - 1$ on $A$ and $\alpha - 1$ on $B$ and unifying the shadow bounds ($U_1, U_2$) with $v = R - 2s + 1$ across all $s \in \lbrace 0, 1, 2 \rbrace$.
+  * Replaced the depth-7 recursive error-deletion bound with a 6-line **One-Neighborhood Averaging Lemma** (`ShiftedDeletion.lean`, `shifted_neighborhood`), replaced the 12 finite checks for $1 \le t \le 3$ in `ShiftedTiny.lean` with a direct algebraic proof, and unified First Rational Crossing across all $s \in \lbrace 0, 1, 2 \rbrace$ (`ShiftedNoCore.lean`).
+  * Lowered the analytic large-core threshold from $r \ge 40/41$ down to **$r \ge 15$** uniformly across all $s \in \lbrace 0, 1, 2 \rbrace$ via a $-Rk/2$ side saving and one cubic chord identity (`ShiftedLarge.lean`, `ShiftedScalar.lean`), shrinking the kernel-checked finite regime to **$39$ shift–threshold pairs** ($2 \le r \le 14$, $1{,}373$ rows, $10{,}844$ positive-$`k`$ tuples, **$0$ manual exceptions**; `ShiftedFinite.checked` depends only on `propext`).
+* **Journal-grade 29-page manuscript ([`paper/fon-der-flaass-conjecture.pdf`](paper/fon-der-flaass-conjecture.pdf)):** Rewrote `paper/main.tex` from 43 pages down to **29 pages** (unchanged 11pt `amsart`, 1.05in margins) through clarity-preserving mathematical simplifications (direct unordered triple identity, unified discharging credit $\gamma \in [1, 2]$, probabilistic weighted extension, one-sided Ferrers bound, edge-neighborhood clone drift, merged Theorem 9.5), incorporating the concise 1988-vs.-2010 historical clarification in Section 1 and resolving every finding of an independent adversarial referee audit (`0` errors, `0` warnings, `0` overfull/underfull boxes; byte-for-byte reproducible isolated compilation of `arxiv-submission-v2.tar.gz`).
+* **Fresh clean build and multi-kernel replay:** Rebuilt all 131 modules from scratch (`0` warnings in all 56 v2 modules), re-ran `lake env lean --trust=0 Audit.lean` and `Corollaries.lean` (32/32 audited declarations strictly `[propext, Classical.choice, Quot.sound]`), and replayed all **44 exported targets** (`10,664` theorem records) through `leanchecker`, `leanchecker-paranoid`, and `con-ron --verified` (`14,817` declarations).
+* **Primary-source historical documentation:** Added [`docs/historical-note.md`](docs/historical-note.md) documenting Fon-Der-Flaass's original 1988 exact finite problem (`Mat. Zametki` 44:4, pp. 546–550) versus Razborov's 2010–2011 asymptotic reformulation.
+
 ## v2.1.2 · 2026-12-18
 
 ### Complete structural formalization and adversarial red-team hardening

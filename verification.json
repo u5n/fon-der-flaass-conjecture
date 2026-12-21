@@ -1,14 +1,14 @@
 {
-  "version": "2.1.2",
-  "utc": "2026-12-18T07:57:03+00:00",
+  "version": "2.2.0",
+  "utc": "2026-12-21T20:35:30+00:00",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "modules": 131,
   "frozen_modules": 75,
   "v2_modules": 56,
   "total_lean_files": 134,
-  "total_lines": 19730,
-  "total_bytes": 894073,
+  "total_lines": 19446,
+  "total_bytes": 882635,
   "external_conjecture_imports": 0,
   "forbidden_tokens": {
     "sorry": 0,
@@ -49,7 +49,7 @@
     }
   },
   "local_verification": {
-    "lean_sources_sha256": "d0cd97db7042965167073678eaad52e51502249224cf9cee1f42505b41df2331",
+    "lean_sources_sha256": "5e919a55b85f50db1e059d9129898a34c7326f86af5b7eea8d38d9886260b02b",
     "source_hashes": {
       "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
       "lake-manifest.json": "417bd1396920d57f7b887c0716a110ab4cab2e66302f5f5537136009168628d0",
@@ -62,24 +62,24 @@
       {
         "command": "lake build",
         "exit_code": 0,
-        "started_utc": "2026-12-17T19:04:41+00:00",
-        "elapsed_seconds": 264.22,
+        "started_utc": "2026-12-21T20:21:32+00:00",
+        "elapsed_seconds": 353.62,
         "log": "verification/lake-build.txt",
-        "log_sha256": "390dfd96cd781c528d79b137088f4583509695a71a60762f7c7bc833077eca35"
+        "log_sha256": "aed13814cb3813f5939b408ae8b8fe66d8aa7aaa76ed9f881316bb019c426422"
       },
       {
         "command": "lake env lean --trust=0 Audit.lean",
         "exit_code": 0,
-        "started_utc": "2026-12-17T19:09:05+00:00",
-        "elapsed_seconds": 6.99,
+        "started_utc": "2026-12-21T20:27:26+00:00",
+        "elapsed_seconds": 30.21,
         "log": "verification/audit-trust0.txt",
         "log_sha256": "73bf653d0005c5756283857801c43cca676ffd39bae4f1ab0c5b771b23155b99"
       },
       {
         "command": "lake env lean --trust=0 --stdin (Corollaries)",
         "exit_code": 0,
-        "started_utc": "2026-12-17T19:09:12+00:00",
-        "elapsed_seconds": 6.57,
+        "started_utc": "2026-12-21T20:27:56+00:00",
+        "elapsed_seconds": 20.72,
         "log": "verification/corollaries-trust0.txt",
         "log_sha256": "bc3320a9029359a7b0554f557849a50f8ed91c03deff72f6d58a9824b16b0bc6"
       }
@@ -96,14 +96,14 @@
     "guard_negative_cases_rejected": 16,
     "kernel_replay": {
       "record": "verification/kernel-replay.txt",
-      "record_sha256": "e48d4351f678d0acdb1404ef0b4f6067307554bcdaf8e1aa985bab26937d2576",
+      "record_sha256": "ffa095331743e5a83a486360951be942660252339e3f53a4c006bb688b2f5572",
       "format": "3.1.0",
-      "export_bytes": 173914275,
-      "export_sha256": "0fa149ed034ce5239d2b616ac1cbb10b083292a9ca676f51255d524b7cdfb9a5",
+      "export_bytes": 176378403,
+      "export_sha256": "a34f3994ee3364b7da833e543fe96e32256e32631149a1b2854cf2dccf230745",
       "export_exit_code": 0,
-      "theorem_records": 10721,
+      "theorem_records": 10664,
       "audited_declarations": 32,
-      "additional_declarations": 11,
+      "additional_declarations": 12,
       "axioms": [
         "propext",
         "Quot.sound",
@@ -112,24 +112,24 @@
       "runs": [
         {
           "command": "leanchecker --from-export .lake/proof.ndjson",
-          "started_utc": "2026-12-17T19:10:41+00:00",
-          "elapsed_seconds": 201.27,
+          "started_utc": "2026-12-21T20:29:34+00:00",
+          "elapsed_seconds": 147.8,
           "exit_code": 0,
           "output": "Lean default kernel accepts the solution"
         },
         {
           "command": "leanchecker-paranoid --from-export .lake/proof.ndjson",
-          "started_utc": "2026-12-17T19:14:02+00:00",
-          "elapsed_seconds": 233.81,
+          "started_utc": "2026-12-21T20:32:02+00:00",
+          "elapsed_seconds": 168.89,
           "exit_code": 0,
           "output": "Lean default kernel accepts the solution"
         },
         {
           "command": "con-ron --verified .lake/proof.ndjson",
-          "started_utc": "2026-12-18T07:54:52+00:00",
-          "elapsed_seconds": 91.84,
+          "started_utc": "2026-12-21T20:34:51+00:00",
+          "elapsed_seconds": 36.81,
           "exit_code": 0,
-          "output": "con-ron: accepted 14867 declarations (--verified)"
+          "output": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 14817 declarations (--verified)"
         }
       ]
     }
@@ -348,23 +348,23 @@
     ]
   },
   "paper": {
-    "pages": 43,
-    "pdf_sha256": "91d0891c969d4f34a7642d0fad8a7e587a051c2c293f90af617be18e1bba1c44",
+    "pages": 29,
+    "pdf_sha256": "02f7e07600294ea8d96eeb724764396ca100c1bb56423d9ce7975e74c81e7958",
     "sources": {
-      "main.tex": "a0184fd79554b059cfd7e7f9af8665dacbbe8c8edf4fd9e31bee00770841c78d",
+      "main.tex": "5145e36c5095a423da0c10c11a30d16e29761877f30b4f69bad7561f79877b92",
       "references.bib": "e3c8fbc0b1f5e71445ef014c5686ceff9f3beae9b20b5d6b8b8554882aad9cf1"
     },
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
     "bibtex": "BibTeX 0.99e (TeX Live 2026)",
     "bibliography_items": 9,
-    "source_date_epoch": 1797580800,
+    "source_date_epoch": 1797897600,
     "arxiv": {
       "path": "arxiv-submission-v2.tar.gz",
-      "sha256": "1c6a78752a6b02ae35c0111160db27c0819962ea32565cf0a40458bf3fdd3086",
+      "sha256": "c68492d63b9e0ba81aa101192484c09e0b878673790b7a7dbe495d497dd320df",
       "files": {
         "main.tex": {
-          "bytes": 172307,
-          "sha256": "a0184fd79554b059cfd7e7f9af8665dacbbe8c8edf4fd9e31bee00770841c78d"
+          "bytes": 113388,
+          "sha256": "5145e36c5095a423da0c10c11a30d16e29761877f30b4f69bad7561f79877b92"
         },
         "main.bbl": {
           "bytes": 2440,

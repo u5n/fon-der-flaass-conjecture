@@ -46,20 +46,27 @@ noncomputable section
 
 namespace FonDerFlaassV2
 
-theorem shifted_core_bound {V : Type} {G : V → V → Prop}
+theorem unified_core_bound {V : Type} {G : V → V → Prop}
     (ho : oriented G) (hclean : clean G) (S : Finset V) (t s : ℤ)
-    (ht : 0 < t) (hs : s = 1 ∨ s = 2) (hN : (S.card : ℤ) = 3 * t + 2 * s) :
+    (ht : 0 < t) (hs : s = 0 ∨ s = 1 ∨ s = 2) (hN : (S.card : ℤ) = 3 * t + 2 * s) :
     shiftedH3 G S t s + 3 * s * (s - 1) < 3 * deficit G S (t + s) + 6 := by
   by_cases hcore : hasCore G S t
   · exact shifted_positive_bound ho hclean S t s ht hs hN hcore
   · exact shifted_noCore_bound ho hclean S t s ht hs hN hcore
+
+/- The original two-shift interface remains available. -/
+theorem shifted_core_bound {V : Type} {G : V → V → Prop}
+    (ho : oriented G) (hclean : clean G) (S : Finset V) (t s : ℤ)
+    (ht : 0 < t) (hs : s = 1 ∨ s = 2) (hN : (S.card : ℤ) = 3 * t + 2 * s) :
+    shiftedH3 G S t s + 3 * s * (s - 1) < 3 * deficit G S (t + s) + 6 := by
+  exact unified_core_bound ho hclean S t s ht (Or.inr hs) hN
 
 /-- The exact doubled upper bound, at every finite order `N ≥ 0`. -/
 theorem fdf_exact_all_N (N : ℕ) (G : Fin N → Fin N → Prop)
     (ho : oriented G) (hclean : clean G) :
     2 * (FDF N G).card ≤ fdfExactBound2 N :=
   fdf_exact_all_N_of_shifted
-    (fun _ _ S t s hor hcl ht hs hN => shifted_core_bound hor hcl S t s ht hs hN)
+    (fun _ _ S t s hor hcl ht hs hN => unified_core_bound hor hcl S t s ht hs hN)
     N G ho hclean
 
 /-- The same upper bound expressed as an integer number of triples. -/

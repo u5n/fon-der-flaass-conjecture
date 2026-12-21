@@ -21,20 +21,18 @@ theorem irreflexive_deg_bound {R : V → V → Prop} (hr : ∀ x, ¬R x x)
 
 theorem shiftedBest_repair {G : V → V → Prop} (ho : oriented G)
     {A B C : Finset V} (hd : Disjoint A B) (hc : Disjoint (A∪B) C)
-    (t s R α β : ℤ) (ht : 0<t) (hs : s=1 ∨ s=2)
+    (t s R α β : ℤ) (ht : 0<t) (hs : s=0 ∨ s=1 ∨ s=2)
     (hR : R=α+β) (hRmin : 2*s-1≤R) (hα : 0<α) (hβ : 0<β)
     (ha : (A.card : ℤ)=t+α) (hb : (B.card : ℤ)=t+β)
     (hC : (C.card : ℤ)=t+2*s-R) (hp : 0<score G A B t)
-    (hbest : bestCore G (A∪B∪C) A B t) :
+    (hbest : ScoreBest G (A∪B∪C) A B t) :
     2*(shiftedH3 G (A∪B∪C) t s + 6*(C.card : ℤ)*min (arcs G A) (arcs G B)) ≤
       6*((R-2*s)*α*β-2*(R-s)*err G A B-2*t*miss G A B) +
         (6*squares (jj G A B) (A∪B)-4*tri6 (jj G A B) (A∪B)) := by
-  let DA := β+(α*β-err G A B)/(R-1)
-  let DB := α+(α*β-err G A B)/(R-1)
-  obtain ⟨_,_,_,_,hext⟩ := shiftedBest_setup ho hd hc t R α β hR hα hβ ha hb
-    hp hbest DA DB rfl rfl
-  have hcap := shiftedBest_cap ho hd t s R α β (min (arcs G A) (arcs G B))
-    hs hR hRmin hα hβ ha hb hp hbest le_rfl
+  have hext := score_extend ho t
+    (fun X Y hx hy hxy htx hty => (hbest X Y hx hy hxy htx hty).1)
+    hd hc (by omega) (by omega)
+  have hcap := shiftedBest_cap ho hd s R α β hs hR hRmin hα hβ ha hb hp hbest
   have hv : 0≤R-2*s+1 := by omega
   have hdeg (i : V) (hi : i∈C) : deg (adj G) C i≤t-(R-2*s+1) := by
     have hh := irreflexive_deg_bound (adj_symm0 ho).1 C i hi
@@ -51,21 +49,22 @@ theorem shiftedBest_Z {G : V → V → Prop} (ho : oriented G)
     {A B C : Finset V} (hd : Disjoint A B)
     (t R α β : ℤ) (hR : R=α+β) (hα : 0<α) (hβ : 0<β)
     (ha : (A.card : ℤ)=t+α) (hb : (B.card : ℤ)=t+β)
-    (hp : 0<score G A B t) (hbest : bestCore G (A∪B∪C) A B t) :
+    (hp : 0<score G A B t) (hbest : ScoreBest G (A∪B∪C) A B t) :
     6*squares (jj G A B) (A∪B)-4*tri6 (jj G A B) (A∪B)≤6*R*err G A B := by
-  let DA := β+(α*β-err G A B)/(R-1)
-  let DB := α+(α*β-err G A B)/(R-1)
-  let D := max DA DB
-  obtain ⟨hAb,hBb,hAd,hBd⟩ :=
-    coreBestCaps ho hd t R α β hR hα hβ ha hb hp hbest DA DB rfl rfl
+  obtain ⟨hAd,hBd⟩ := hbest.caps ho hd hα hβ ha hb
+  rw [score,ha,hb,add_sub_cancel_left,add_sub_cancel_left] at hp
+  let D := max α β
   have hD : 0<D ∧ err G A B≤D*(R-D) := by
-    rcases le_total DA DB with h | h
-    · simpa only [D,max_eq_right h] using And.intro hBb.1 hBb.2.2
-    · simpa only [D,max_eq_left h] using And.intro hAb.1 hAb.2.2
+    unfold D
+    rcases le_total α β with h | h
+    · rw [max_eq_right h,hR,add_sub_cancel_right,mul_comm β α]
+      exact ⟨hβ,by omega⟩
+    · rw [max_eq_left h,hR,add_sub_cancel_left]
+      exact ⟨hα,by omega⟩
   have hcap (u : V) (hu : u∈A∪B) : deg (jj G A B) (A∪B) u≤D := by
     rcases mem_union.mp hu with h | h
-    · exact (hAd u h).trans (le_max_left _ _)
-    · exact (hBd u h).trans (le_max_right _ _)
+    · exact (hAd u h).trans (show β-1≤max α β by omega)
+    · exact (hBd u h).trans (show α-1≤max α β by omega)
   have hphi := corePhi_total ho hd D R hD.1 hD.2 hcap
   unfold phi2 at hphi
   have ht := core_tri6_nonneg (jj G A B) (A∪B)
@@ -73,11 +72,11 @@ theorem shiftedBest_Z {G : V → V → Prop} (ho : oriented G)
 
 theorem shiftedBest_total {G : V → V → Prop} (ho : oriented G)
     {A B C : Finset V} (hd : Disjoint A B) (hc : Disjoint (A∪B) C)
-    (t s R α β : ℤ) (ht : 0<t) (hs : s=1 ∨ s=2)
+    (t s R α β : ℤ) (ht : 0<t) (hs : s=0 ∨ s=1 ∨ s=2)
     (hR : R=α+β) (hRmin : 2*s-1≤R) (hα : 0<α) (hβ : 0<β)
     (ha : (A.card : ℤ)=t+α) (hb : (B.card : ℤ)=t+β)
     (hC : (C.card : ℤ)=t+2*s-R) (hp : 0<score G A B t)
-    (hbest : bestCore G (A∪B∪C) A B t) :
+    (hbest : ScoreBest G (A∪B∪C) A B t) :
     shiftedH3 G (A∪B∪C) t s+6*(C.card : ℤ)*min (arcs G A) (arcs G B) ≤
       3*((R-2*s)*(α*β-err G A B)-2*t*miss G A B) := by
   have hrep := shiftedBest_repair ho hd hc t s R α β ht hs hR hRmin hα hβ

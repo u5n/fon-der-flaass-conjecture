@@ -2,12 +2,12 @@ Lean kernel replay for the all-order Fon-Der-Flaass proof
 
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Project Lean sources SHA-256  d0cd97db7042965167073678eaad52e51502249224cf9cee1f42505b41df2331
+Project Lean sources SHA-256  5e919a55b85f50db1e059d9129898a34c7326f86af5b7eea8d38d9886260b02b
 
 Run these commands in the project root with the pinned dependencies.
 The export uses byte-preserving stdout redirection in a POSIX shell.
-The first 32 declarations match the two audit reports. The last 11
-also cover the four-set property, density, the construction, exact counts, and vertex transfers.
+The first 32 declarations match the two audit reports. The last 12
+also cover the unified all-order core bound, the four-set property, density, the construction, exact counts, and vertex transfers.
 
 lake build
 lake env lean --trust=0 -o .lake/build/lib/lean/Audit.olean Audit.lean
@@ -44,6 +44,7 @@ lake env leanexport Audit Corollaries -- \
   FonDerFlaassCorollaries.target_fon_der_flaass_any_N \
   FonDerFlaassCorollaries.target_fon_der_flaass_poly_any_N \
   FonDerFlaassCorollaries.target_fon_der_flaass_complement_density \
+  FonDerFlaassV2.unified_core_bound \
   FonDerFlaassV2.complement_covers_four \
   FonDerFlaassV2.complement_density_of_exact_bound \
   FonDerFlaassV2.fdf_exact_of_dense \
@@ -56,21 +57,22 @@ lake env leanexport Audit Corollaries -- \
   FonDerFlaassV2.turan34ExactLowerBound_mul3_add2 \
   FonDerFlaassV2.transferVertex_FDF_eq > .lake/proof.ndjson
 
-Started 2026-12-17T19:09:26+00:00    Elapsed 10.81 s    Exit 0
+Started 2026-12-21T20:28:49+00:00    Elapsed 33.96 s    Exit 0
 Export format 3.1.0
-Export bytes  173914275
-Export SHA-256  0fa149ed034ce5239d2b616ac1cbb10b083292a9ca676f51255d524b7cdfb9a5
-All 43 targets appear among 10721 theorem records.
+Export bytes  176378403
+Export SHA-256  a34f3994ee3364b7da833e543fe96e32256e32631149a1b2854cf2dccf230745
+All 44 targets appear among 10664 theorem records.
 The complete list of axiom records is propext, Quot.sound, Classical.choice.
 
 leanchecker --from-export .lake/proof.ndjson
-Started 2026-12-17T19:10:41+00:00    Elapsed 201.27 s    Exit 0
+Started 2026-12-21T20:29:34+00:00    Elapsed 147.8 s    Exit 0
 Lean default kernel accepts the solution
 
 leanchecker-paranoid --from-export .lake/proof.ndjson
-Started 2026-12-17T19:14:02+00:00    Elapsed 233.81 s    Exit 0
+Started 2026-12-21T20:32:02+00:00    Elapsed 168.89 s    Exit 0
 Lean default kernel accepts the solution
 
 con-ron --verified .lake/proof.ndjson
-Started 2026-12-18T07:54:52+00:00    Elapsed 91.84 s    Exit 0
-con-ron: accepted 14867 declarations (--verified)
+Started 2026-12-21T20:34:51+00:00    Elapsed 36.81 s    Exit 0
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 14817 declarations (--verified)

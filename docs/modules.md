@@ -1,19 +1,19 @@
-# Reading the All-Order Proof (`v2.1.1`)
+# Reading the All-Order Proof (`v2.2.0`)
 
-The **56 modules** in [`lean/FonDerFlaassV2/`](../lean/FonDerFlaassV2/) extend the frozen 75-module proof in [`lean/Conjectures/`](../lean/Conjectures/). The original [entry point](../lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean) handles orders divisible by three. [`Main.lean`](../lean/FonDerFlaassV2/Main.lean) collects the all-order results. [`Results.lean`](../Results.lean) prints their types, and [`Audit.lean`](../Audit.lean) reports dependencies for 26 selected declarations.
+The **56 modules** in [`lean/FonDerFlaassV2/`](../lean/FonDerFlaassV2/) provide a single unified proof across all three residue classes $N \bmod 3$ (reusing only the Ferrers nesting and clone symmetrization theorems from the frozen 75-module v1.0.0 proof in [`lean/Conjectures/`](../lean/Conjectures/)). The frozen [entry point](../lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean) remains preserved byte-for-byte for historical provenance. [`Main.lean`](../lean/FonDerFlaassV2/Main.lean) collects the unified all-order results, [`Results.lean`](../Results.lean) prints their types, and [`Audit.lean`](../Audit.lean) independently restates the bounds and reports axioms for 29 selected declarations (32 together with [`Corollaries.lean`](../Corollaries.lean)).
 
-## From counts to a shifted inequality
+## From counts to a unified inequality
 
-[`Bounds.lean`](../lean/FonDerFlaassV2/Bounds.lean) defines `FDF`, `fdfExactBound2`, `fdfExactBound`, and `turan34ExactLowerBound`. Write $B(N)$ for the doubled target and $F$ for the number of triples. For $N = 3t + 2s$ with $s \in \lbrace 1, 2 \rbrace$, [`ShiftedCore.lean`](../lean/FonDerFlaassV2/ShiftedCore.lean) proves `shiftedH3_exact`. With $H_3$ denoting `shiftedH3`, $o_v$ the out-degree, and $L = t + s$ (denoted $h = \lceil N/3 \rceil$ in the paper),
+[`Bounds.lean`](../lean/FonDerFlaassV2/Bounds.lean) defines `FDF`, `fdfExactBound2`, `fdfExactBound`, and `turan34ExactLowerBound`. Write $B(N)$ for the doubled target and $F$ for the number of triples. For $N = 3t + 2s$ with $s \in \lbrace 0, 1, 2 \rbrace$ and $t \ge 1$, [`ShiftedCore.lean`](../lean/FonDerFlaassV2/ShiftedCore.lean) proves `shiftedH3_exact`. With $H_3$ denoting `shiftedH3`, $o_v$ the out-degree, and $L = t + s$ (denoted $h = \lceil N/3 \rceil$ in the paper),
 
 ```math
 6F - 3B(N) = H_3 + 3s(s - 1) - 3D, \qquad
 D = \sum_v (L - o_v)(L - o_v - 1).
 ```
 
-Each summand of $D$ is nonnegative because its two factors are consecutive integers. The graph argument proves $H_3 + 3s(s - 1) < 3D + 6$. Because $B(N)$ is even, $6F - 3B(N)$ is a multiple of six, so being strictly below six forces $2F \le B(N)$.
+Each summand of $D$ is nonnegative because its two factors are consecutive integers. The unified graph theorem `unified_core_bound` proves $H_3 + 3s(s - 1) < 3D + 6$ uniformly for all $s \in \lbrace 0, 1, 2 \rbrace$. Because $B(N)$ is even, $6F - 3B(N)$ is a multiple of six, so being strictly below six forces $2F \le B(N)$.
 
-[`AllOrders.lean`](../lean/FonDerFlaassV2/AllOrders.lean) applies this with $(t, s) = (n, 1)$ for $N = 3n + 2 \ge 5$ and $(n - 1, 2)$ for $N = 3n + 1 \ge 7$. Orders below three are trivial, [`Cover.lean`](../lean/FonDerFlaassV2/Cover.lean) handles $N = 4$, and the frozen theorem handles all multiples of three.
+[`AllOrders.lean`](../lean/FonDerFlaassV2/AllOrders.lean) applies `unified_core_bound` uniformly with $(t, s) = (n, 0)$ for $N = 3n \ge 3$, $(n, 1)$ for $N = 3n + 2 \ge 5$, and $(n - 1, 2)$ for $N = 3n + 1 \ge 7$. Orders $N \in \lbrace 0, 1, 2 \rbrace$ are trivial, and [`Cover.lean`](../lean/FonDerFlaassV2/Cover.lean) handles $N = 4$.
 
 ## Shared estimates
 
@@ -21,7 +21,7 @@ Each summand of $D$ is nonnegative because its two factors are consecutive integ
 * [`ShiftedCore.lean`](../lean/FonDerFlaassV2/ShiftedCore.lean) proves both the nonpositive and strict estimates in `shiftedH3_flat_bounds`. [`FlatBoundary.lean`](../lean/FonDerFlaassV2/FlatBoundary.lean) uses the strict estimate at equality.
 * [`ShiftedDeficit.lean`](../lean/FonDerFlaassV2/ShiftedDeficit.lean) bounds the core cost by the global degree penalty in `qsum_le_deficit`. The same bound applies in the zero-score and multipartite arguments. The one-sided Ferrers estimate in [`MultipartiteClassification.lean`](../lean/FonDerFlaassV2/MultipartiteClassification.lean) allows the second part to have fewer than $r$ vertices.
 
-## Where the shifted graph argument splits
+## Where the unified graph argument splits
 
 For disjoint vertex sets $A, B$, let $e$ count internal shadow edges and missing cross pairs. A positive core has both sizes greater than $t$ and positive score
 
@@ -29,31 +29,31 @@ For disjoint vertex sets $A, B$, let $e$ count internal shadow edges and missing
 (\lvert A \rvert - t)(\lvert B \rvert - t) - e.
 ```
 
-[`CorePieces.lean`](../lean/FonDerFlaassV2/CorePieces.lean) orders the sides and sets $C = V \setminus (A \cup B)$, $\alpha = \lvert A \rvert - t$, $\beta = \lvert B \rvert - t$, $r = \alpha + \beta - s$, and $c = \lvert C \rvert$. The two alternatives in `shifted_core_bound` are exhaustive.
+[`CorePieces.lean`](../lean/FonDerFlaassV2/CorePieces.lean) orders the sides and sets $C = V \setminus (A \cup B)$, $\alpha = \lvert A \rvert - t$, $\beta = \lvert B \rvert - t$, $r = \alpha + \beta - s$, and $c = \lvert C \rvert$. The two alternatives in `unified_core_bound` are exhaustive across all $s \in \lbrace 0, 1, 2 \rbrace$.
 
 ### When a positive core exists
 
-[`ShiftedHasCore.lean`](../lean/FonDerFlaassV2/ShiftedHasCore.lean) proves `shifted_positive_bound`, combining [`ShiftedBest.lean`](../lean/FonDerFlaassV2/ShiftedBest.lean), [`ShiftedPositive.lean`](../lean/FonDerFlaassV2/ShiftedPositive.lean), and [`ShiftedDeficit.lean`](../lean/FonDerFlaassV2/ShiftedDeficit.lean) by core threshold $r$:
+[`ShiftedHasCore.lean`](../lean/FonDerFlaassV2/ShiftedHasCore.lean) proves `shifted_positive_bound`, combining [`ShiftedBest.lean`](../lean/FonDerFlaassV2/ShiftedBest.lean) (which selects a score-maximizing core of minimum $R = \alpha + \beta$, yielding strict degree caps `ScoreBest.caps` and uniform shadow bounds with $v = R - 2s + 1$), [`ShiftedPositive.lean`](../lean/FonDerFlaassV2/ShiftedPositive.lean), and [`ShiftedDeficit.lean`](../lean/FonDerFlaassV2/ShiftedDeficit.lean) by core threshold $r$:
 
 | Range | Argument |
 |---|---|
 | $r = 0, 1$ | Direct inequalities in [`ShiftedHasCore.lean`](../lean/FonDerFlaassV2/ShiftedHasCore.lean), using [`ShiftedShort.lean`](../lean/FonDerFlaassV2/ShiftedShort.lean) at $r = 0$. |
 | Undersized side ($r \ge 2$) | [`ShiftedShortSide.lean`](../lean/FonDerFlaassV2/ShiftedShortSide.lean) resolves the forced parameters $s = 2$, $c = 0$, $\alpha = 1$, $r \ge 3$. |
-| $2 \le r \le 40$, both sides $\ge r$ | [`ShiftedMiddle.lean`](../lean/FonDerFlaassV2/ShiftedMiddle.lean) combines [`ShiftedPhi.lean`](../lean/FonDerFlaassV2/ShiftedPhi.lean), [`ShiftedDeletion.lean`](../lean/FonDerFlaassV2/ShiftedDeletion.lean), and kernel-checked integer inequalities in [`ShiftedCheck.lean`](../lean/FonDerFlaassV2/ShiftedCheck.lean), [`ShiftedNumbers.lean`](../lean/FonDerFlaassV2/ShiftedNumbers.lean) (`decide +kernel`, 78 $(s,r)$ pairs), and [`ShiftedFinite.lean`](../lean/FonDerFlaassV2/ShiftedFinite.lean). |
-| $r \ge 41$, both sides $\ge r$ | [`ShiftedLarge.lean`](../lean/FonDerFlaassV2/ShiftedLarge.lean) closes all larger $r$ analytically via polynomial inequalities in [`ShiftedScalar.lean`](../lean/FonDerFlaassV2/ShiftedScalar.lean). |
+| $2 \le r \le 14$, both sides $\ge r$ | [`ShiftedMiddle.lean`](../lean/FonDerFlaassV2/ShiftedMiddle.lean) combines [`ShiftedPhi.lean`](../lean/FonDerFlaassV2/ShiftedPhi.lean), the one-neighborhood averaging lemma in [`ShiftedDeletion.lean`](../lean/FonDerFlaassV2/ShiftedDeletion.lean) (`shifted_neighborhood`), and kernel-checked integer inequalities in [`ShiftedCheck.lean`](../lean/FonDerFlaassV2/ShiftedCheck.lean), [`ShiftedNumbers.lean`](../lean/FonDerFlaassV2/ShiftedNumbers.lean) (`decide +kernel`, 39 $(s,r)$ pairs across all $s \in \lbrace 0, 1, 2 \rbrace$, 0 manual exceptions), and [`ShiftedFinite.lean`](../lean/FonDerFlaassV2/ShiftedFinite.lean). |
+| $r \ge 15$, both sides $\ge r$ | [`ShiftedLarge.lean`](../lean/FonDerFlaassV2/ShiftedLarge.lean) closes all larger $r$ analytically across all $s \in \lbrace 0, 1, 2 \rbrace$ via the $-Rk/2$ side saving and cubic chord identity in [`ShiftedScalar.lean`](../lean/FonDerFlaassV2/ShiftedScalar.lean). |
 
 ### When no positive core exists
 
-[`ShiftedNoCore.lean`](../lean/FonDerFlaassV2/ShiftedNoCore.lean) proves `shifted_noCore_bound`, establishing $H_3 \le 0$ and showing that equality supplies a zero-score core in the original graph via [`NoCoreBoundary.lean`](../lean/FonDerFlaassV2/NoCoreBoundary.lean):
+[`ShiftedNoCore.lean`](../lean/FonDerFlaassV2/ShiftedNoCore.lean) proves `shifted_noCore_bound` uniformly for all $s \in \lbrace 0, 1, 2 \rbrace$, establishing $H_3 \le 0$ and showing that equality at $s \in \lbrace 1, 2 \rbrace$ supplies a zero-score core in the original graph via [`NoCoreBoundary.lean`](../lean/FonDerFlaassV2/NoCoreBoundary.lean):
 
 1. [`FlatBoundary.lean`](../lean/FonDerFlaassV2/FlatBoundary.lean) resolves complete multipartite shadows; [`ShiftedMotion.lean`](../lean/FonDerFlaassV2/ShiftedMotion.lean) supplies a strictly improving vertex-copy shift otherwise.
 2. [`MinBoundary.lean`](../lean/FonDerFlaassV2/MinBoundary.lean), [`MovingScore.lean`](../lean/FonDerFlaassV2/MovingScore.lean), [`MovingRound.lean`](../lean/FonDerFlaassV2/MovingRound.lean), and [`MovingBoundary.lean`](../lean/FonDerFlaassV2/MovingBoundary.lean) isolate the first rational zero crossing by integer cross multiplication and whole-class rounding.
-3. [`CopySize.lean`](../lean/FonDerFlaassV2/CopySize.lean) and [`CopyBoundary.lean`](../lean/FonDerFlaassV2/CopyBoundary.lean) classify the crossing, including the unique denominator-two case.
-4. [`ShiftedZero.lean`](../lean/FonDerFlaassV2/ShiftedZero.lean), [`ZeroRepair.lean`](../lean/FonDerFlaassV2/ZeroRepair.lean), [`ShiftedTerminal.lean`](../lean/FonDerFlaassV2/ShiftedTerminal.lean), and [`ZeroComplete.lean`](../lean/FonDerFlaassV2/ZeroComplete.lean) uniformly exclude $H_3 = D = 0$ at $s = 2$ for every $t \ge 1$ (without ad-hoc small-order case files).
+3. [`CopySize.lean`](../lean/FonDerFlaassV2/CopySize.lean) and [`CopyBoundary.lean`](../lean/FonDerFlaassV2/CopyBoundary.lean) classify the crossing across all $s \in \lbrace 0, 1, 2 \rbrace$, including the unique denominator-two case at $s = 2$.
+4. [`ShiftedZero.lean`](../lean/FonDerFlaassV2/ShiftedZero.lean), [`ZeroRepair.lean`](../lean/FonDerFlaassV2/ZeroRepair.lean), [`ShiftedTerminal.lean`](../lean/FonDerFlaassV2/ShiftedTerminal.lean), and [`ZeroComplete.lean`](../lean/FonDerFlaassV2/ZeroComplete.lean) uniformly exclude $H_3 = D = 0$ at $s = 2$ for every $t \ge 1$.
 
 ### Shared exterior and repair estimates
 
-[`ShiftedRepair.lean`](../lean/FonDerFlaassV2/ShiftedRepair.lean), [`ShiftedOrdinary.lean`](../lean/FonDerFlaassV2/ShiftedOrdinary.lean), [`ShiftedDistance.lean`](../lean/FonDerFlaassV2/ShiftedDistance.lean), [`ShiftedSame.lean`](../lean/FonDerFlaassV2/ShiftedSame.lean), [`ShiftedPair.lean`](../lean/FonDerFlaassV2/ShiftedPair.lean), [`ShiftedPay.lean`](../lean/FonDerFlaassV2/ShiftedPay.lean), [`ShiftedShortPair.lean`](../lean/FonDerFlaassV2/ShiftedShortPair.lean), [`ShiftedShortFlow.lean`](../lean/FonDerFlaassV2/ShiftedShortFlow.lean), and [`ShiftedTiny.lean`](../lean/FonDerFlaassV2/ShiftedTiny.lean) prove the exact shifted repair formula and peripheral flow inequalities.
+[`ShiftedRepair.lean`](../lean/FonDerFlaassV2/ShiftedRepair.lean), [`ShiftedOrdinary.lean`](../lean/FonDerFlaassV2/ShiftedOrdinary.lean), [`ShiftedDistance.lean`](../lean/FonDerFlaassV2/ShiftedDistance.lean), [`ShiftedSame.lean`](../lean/FonDerFlaassV2/ShiftedSame.lean), [`ShiftedPair.lean`](../lean/FonDerFlaassV2/ShiftedPair.lean), [`ShiftedPay.lean`](../lean/FonDerFlaassV2/ShiftedPay.lean), [`ShiftedShortPair.lean`](../lean/FonDerFlaassV2/ShiftedShortPair.lean), [`ShiftedShortFlow.lean`](../lean/FonDerFlaassV2/ShiftedShortFlow.lean), and [`ShiftedTiny.lean`](../lean/FonDerFlaassV2/ShiftedTiny.lean) (direct algebraic sign proof for $1 \le t \le 3$) prove the exact core repair formula and exterior discharging inequalities.
 
 ## Attainment, stability, nonuniqueness, and structural classification
 

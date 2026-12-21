@@ -12,11 +12,11 @@ This note records factual primary-source checks of Flynn Bettens, *The Minimum A
 
 ## Proof methods and quantitative thresholds
 
-| Aspect | This repository (`v2.1.2`) | Bettens (2026, v1) |
+| Aspect | This repository (`v2.2.0`) | Bettens (2026, v1) |
 |---|---|---|
 | Main result | Exact minimum $\lvert\mathcal{H}(\Gamma)\rvert$ for every $N \ge 0$, with attainment | Sharp asymptotic density $4/9$ with finite error terms |
 | Density threshold for error $\varepsilon > 0$ | $N \ge 2 + \lceil 2 / (3\varepsilon) \rceil$ | Witnessed by `fdf_of_bridge`: $N_B(\varepsilon) = \lceil (\lvert K \rvert + 2{,}995{,}200 + 2)/\varepsilon \rceil + 12$ |
-| Proof method | Combinatorial inequalities, shifted core repair, rational transfer, clone symmetrization, Ferrers nesting, kernel-checked integer bounds | Goodman bound ($a \ge 2/3$), 6-vertex flag-algebra SDP certificate ($a \le 6626/10000$, 19,305 types), 4-vertex 3-colored stability certificates, and 207-piece rational bridge |
+| Proof method | Unified all-order combinatorial inequalities (analytic for $r \ge 15$, $39$ kernel-checked pairs for $2 \le r \le 14$), core repair, rational transfer, clone symmetrization, and Ferrers nesting | Goodman bound ($a \ge 2/3$), 6-vertex flag-algebra SDP certificate ($a \le 6626/10000$, 19,305 types), 4-vertex 3-colored stability certificates, and 207-piece rational bridge |
 | Structural results | All-order nonuniqueness ($N \ge 4$ orientations, $N \ge 9$ $3$-graphs), nesting equivalence, local quadratic rigidity, sharp eight-row multipartite realizability, and balanced representation ($N \ge 7$) | Asymptotic bound only |
 | Lean axioms (`--trust=0`) | Strictly `[propext, Classical.choice, Quot.sound]` (0 `native_decide`) | Same 3 standard axioms plus 22 compiled `native_decide` evaluation axioms (reported pp. 25–26) |
 

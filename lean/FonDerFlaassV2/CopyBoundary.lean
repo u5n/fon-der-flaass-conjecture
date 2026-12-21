@@ -90,7 +90,7 @@ private theorem FirstCopy.exterior (h : FirstCopy G S x y t A B k d)
     simp only [adj, movingGraph, he]
 
 private theorem FirstCopy.small (h : FirstCopy G S x y t A B k d)
-    (ho : oriented G) (hy : y ∈ S) (hxa : x ∈ A) (hs : s = 1 ∨ s = 2)
+    (ho : oriented G) (hy : y ∈ S) (hxa : x ∈ A) (hs : s = 0 ∨ s = 1 ∨ s = 2)
     (h0 : ¬hasCore G S t) (hw : ¬WeakCore G S t)
     (hnarrow : ¬ 2*s-1 ≤ (A.card : ℤ) + B.card - 2*t) :
     d = 2 ∧ s = 2 ∧ ((movingSet S x y k d A).card : ℤ) = 2*t+1 ∧
@@ -114,7 +114,7 @@ private theorem FirstCopy.small (h : FirstCopy G S x y t A B k d)
 /-- A first crossing either produces a nontrivial zero core in the original
 graph or an integer boundary graph with controlled exterior classes. -/
 theorem copy_boundary (ho : oriented G) (S : Finset V) (t s : ℤ)
-    (hs : s = 1 ∨ s = 2) (hn : (S.card : ℤ) = 3*t+2*s)
+    (hs : s = 0 ∨ s = 1 ∨ s = 2) (hn : (S.card : ℤ) = 3*t+2*s)
     {x y : V} (hx : x ∈ S) (hy : y ∈ S) (_hne : x ≠ y) (hna : ¬adj G x y)
     (h0 : ¬hasCore G S t) (h1 : hasCore (coordRemap G (coordCopy x y)) S t) :
     WeakCore G S t ∨ ∃ k d : ℕ, 0 < k ∧ k < d ∧

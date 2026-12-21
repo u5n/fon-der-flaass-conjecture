@@ -1,7 +1,10 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import FonDerFlaassV2.ShiftedPositive
 import FonDerFlaassV2.ShiftedCheck
-import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture
+import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Clone
+import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Ferrers
+import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.CoordPieces
+import Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.OuterDeficit
 
 open Finset Fdf
 open scoped BigOperators Classical
@@ -103,8 +106,13 @@ theorem shifted_deficit_chain {G : V → V → Prop} (ho : oriented G)
   · have hh := deficit_cauchy G (A∪B∪C) (r+c)
     rwa [hTot] at hh
 
-theorem shifted_directed (V : Type) : coordDirected V := by
-  intro G A B r ho hc hd hr ha hb
+theorem shifted_directed (V : Type) (G : V → V → Prop) (A B : Finset V) (r : ℤ)
+    (ho : oriented G) (hc : clean G) (hd : Disjoint A B)
+    (hr : 2≤r) (ha : r≤(A.card:ℤ)) (hb : r≤(B.card:ℤ)) :
+    (3*qsum G (A∪B) r ≥ r*(r-1)*(2*r-1)-6*(r-1)*err G A B -
+      3*((A.card:ℤ)+(B.card:ℤ)-2)*arcs G B) ∧
+    (6*qsum G (A∪B) r ≥ 2*r*(r-1)*(2*r-1)-12*(r-1)*err G A B -
+      6*((A.card:ℤ)-2)*arcs G B-3*phi2 (adj G) B) := by
   exact qsum_clone_bounds A B r ho hc hd hr ha hb
     (fun R hor hcl hzero => qsum_ferrers R A B r hor hcl hd hr ha hb hzero)
 

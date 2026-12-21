@@ -47,12 +47,13 @@ private theorem extremal_no_core (ho : oriented G) (S : Finset V) (t s : ℤ)
       fun F hf hnf => (hall F hf hnf).trans hR.le⟩
 
 /-- A nonnegative shadow functional without a positive core has one of
-three outcomes. Only the first uses the original relation. The other two
+three outcomes. At shift zero equality can occur without a weak core.
+Only the first uses the original relation. The other two
 exhibit a strictly positive value at a zero core, with integral parameters. -/
 theorem no_core_boundary (ho : oriented G) (S : Finset V) (t s : ℤ)
-    (ht : 0 < t) (hs : s = 1 ∨ s = 2) (hn : (S.card : ℤ) = 3*t + 2*s)
+    (ht : 0 < t) (hs : s = 0 ∨ s = 1 ∨ s = 2) (hn : (S.card : ℤ) = 3*t + 2*s)
     (h0 : ¬hasCore G S t) (hpos : 0 ≤ shiftedH3 G S t s) :
-    (shiftedH3 G S t s = 0 ∧ WeakCore G S t) ∨
+    (shiftedH3 G S t s = 0 ∧ (0 < s → WeakCore G S t)) ∨
     (∃ R : V → V → Prop, oriented R ∧ ¬hasCore R S t ∧
       0 < shiftedH3 R S t s ∧ WeakCore R S t) ∨
     ∃ d : ℕ, 0 < d ∧ ∃ R : (V × ℕ) → (V × ℕ) → Prop,
@@ -67,7 +68,7 @@ theorem no_core_boundary (ho : oriented G) (S : Finset V) (t s : ℤ)
     extremal_no_core ho S t s (by omega) h0 hpos
   by_cases hf : coordFlat R S
   · have hz := le_antisymm (shiftedH3_flat_nonpos hr S t s ht.le (by omega) hn hf hno) hR
-    have hw := shiftedH3_flat_weak hr ht (by omega) hn hf hno hR
+    have hw (hspos : 0 < s) := shiftedH3_flat_weak hr ht hspos hn hf hno hR
     have heq := hkeep hz
     rw [heq] at hz hw
     exact Or.inl ⟨hz,hw⟩
@@ -80,7 +81,7 @@ theorem no_core_boundary (ho : oriented G) (S : Finset V) (t s : ℤ)
   · rcases hR.eq_or_lt with hz | hp
     · have heq := hkeep hz.symm
       rw [heq] at hz hw
-      exact Or.inl ⟨hz.symm,hw⟩
+      exact Or.inl ⟨hz.symm,fun _ => hw⟩
     · exact Or.inr (Or.inl ⟨R,hr,hno,hp,hw⟩)
   · exact Or.inr (Or.inr ⟨d,hk.trans hkd,movingGraph R x y k,movingGraph_oriented hr x y k,
       hn',shiftedH3_moving_pos hr S t s hx hy hne hna hk hkd hR h1 h2,hw⟩)

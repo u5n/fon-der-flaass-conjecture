@@ -3,10 +3,9 @@ import FonDerFlaassV2.ShiftedNumbers
 /-!
 # Soundness of the finite scalar comparisons
 
-The variables are those of `ShiftedCheck`. Here `H3` is three times the
-corrected shadow, `D` the degree dispersion, `Δ` the total degree deficit,
-and `Z` the error graph contribution. The conclusion excludes a positive
-even excess of the corrected shadow over the dispersion.
+A putative excess of at least two restricts the error and smaller internal
+edge counts. The independent case uses one neighborhood. For positive k,
+the missing edges and the exterior size are eliminated algebraically.
 -/
 
 namespace FonDerFlaassV2.ShiftedFinite
@@ -19,28 +18,6 @@ private theorem lookup {lo hi x : ℤ} {test : ℤ → Bool}
   rw [show lo + ((x-lo).toNat : ℤ) = x by omega] at hp
   exact hp
 
-theorem delOK_sound (j : ℕ) (r e x u w : ℤ) (hd : deletion j r e x u)
-    (h : delOK j r e x w = true) : u < w := by
-  induction j generalizing r e x u w with
-  | zero =>
-    rw [delOK] at h
-    rw [deletion] at hd
-    exact lt_of_le_of_lt hd (of_decide_eq_true h)
-  | succ j ih =>
-    rw [delOK] at h
-    rw [deletion] at hd
-    rw [Bool.or_eq_true, Bool.and_eq_true] at h
-    rcases h with h | ⟨h₁,h₂⟩
-    · exact lt_of_le_of_lt hd.1 (of_decide_eq_true h)
-    obtain ⟨hr,he⟩ := of_decide_eq_true h₁
-    obtain ⟨q,v,hq,hq',h₃,h₄,h₅⟩ := hd.2 hr he
-    have hl := lookup h₂ hq hq'
-    rw [Bool.or_eq_true] at hl
-    rcases hl with hl | hl
-    · exact lt_of_le_of_lt h₃ (of_decide_eq_true hl)
-    have hv := ih _ _ _ _ _ h₅ hl
-    omega
-
 private theorem min_quadratic (c b l w : ℤ) (hc : 0 ≤ c) (hb : c ≤ b) (hl : 0 ≤ l) :
     min 0 (b*(w-l*b)) ≤ c*(w-l*c) := by
   by_cases h : 0 ≤ w-l*c
@@ -50,28 +27,19 @@ private theorem min_quadratic (c b l w : ℤ) (hc : 0 ≤ c) (hb : c ≤ b) (hl 
   have h₂ := mul_nonneg (mul_nonneg (hc.trans hb) hl) (sub_nonneg.mpr hb)
   nlinarith only [h₁,h₂]
 
-private theorem uniform_lower (s r c δ k k0 b D : ℤ) (hc : 0 ≤ c) (hb : c ≤ b)
-    (hk : k0 ≤ k)
+private theorem uniform_lower (s r c δ k b D : ℤ) (hc : 0 ≤ c) (hb : c ≤ b)
     (ht : ∀ l : ℤ, 0 ≤ l → l*(2*δ+c*(2*s+1-c)-(3*r-s+3*c)*(l+1)) ≤ D) :
-    uniformLower s r δ k0 b ≤ D+2*c*k := by
+    uniformLower s r δ k b ≤ D+2*c*k := by
   let l := max 0 (δ/(3*r-s))
   have hl : 0 ≤ l := le_max_left _ _
-  have hq := min_quadratic c b l (2*k0+l*(2*s-2-3*l)) hc hb hl
+  have hq := min_quadratic c b l (2*k+l*(2*s-2-3*l)) hc hb hl
   have h₁ := ht l hl
-  have h₂ := mul_nonneg hc (sub_nonneg.mpr hk)
-  change l*(2*δ-(3*r-s)*(l+1)) + min 0 (b*(2*k0+l*(2*s-2-3*l-b))) ≤ _
-  rw [show 2*k0+l*(2*s-2-3*l-b) = 2*k0+l*(2*s-2-3*l)-l*b by ring]
-  nlinarith only [hq,h₁,h₂]
-
-private theorem tangent_le (n δ2 Δ D : ℤ) (hδ : δ2 ≤ 2*Δ)
-    (h : ∀ l : ℤ, 0 ≤ l → l*(2*Δ-n*(l+1)) ≤ D) :
-    tangent n δ2 ≤ D := by
-  let l := max 0 (δ2/(2*n))
-  have hl : 0 ≤ l := le_max_left _ _
-  exact (mul_le_mul_of_nonneg_left (sub_le_sub_right hδ (n*(l+1))) hl).trans (h l hl)
+  change l*(2*δ-(3*r-s)*(l+1)) + min 0 (b*(2*k+l*(2*s-2-3*l-b))) ≤ _
+  rw [show 2*k+l*(2*s-2-3*l-b) = 2*k+l*(2*s-2-3*l)-l*b by ring]
+  nlinarith only [hq,h₁]
 
 private theorem lookup_E (s r α β e k D c : ℤ)
-    (hr : 2 ≤ r) (hs : s=1 ∨ s=2) (hα : 1 ≤ α) (hab : α+β = r+s)
+    (hr : 2 ≤ r) (hs : s=0 ∨ s=1 ∨ s=2) (hα : 1 ≤ α) (hab : α+β = r+s)
     (hle : α ≤ β) (he : e < α*β) (hk : 0 ≤ k) (hke : 2*k ≤ e)
     (hcap : D+2*c*k+2 ≤ (r-s)*α*β+s*(s-1)-(r-s)*e)
     (hdisp : base r-2*(r-1)*e-(3*r-s-2)*k ≤ D+2*c*k)
@@ -84,146 +52,113 @@ private theorem lookup_E (s r α β e k D c : ℤ)
   apply (Int.ediv_le_iff_le_mul (show 0 < 5*r+s-6 by omega)).2
   nlinarith only [h₂,hcap,hdisp]
 
-private theorem lookup_C (s r α β c e k k0 cap z d0 δ cap2 X Y D : ℤ)
-    (hc : 0 ≤ c) (hk : k0 ≤ k) (hke : 2*k ≤ e)
-    (hU : D+2*c*k+2 ≤ cap2)
-    (hT : tangent (3*r-s+3*c) (2*δ+c*(2*s+1-c)) ≤ D)
-    (h : checkC s r α β c e k0 cap z d0 δ cap2 X Y = true) :
-    checkK s r α β c (r-s+c) e k X Y cap z d0 (2*δ+c*(2*s+1-c)) (3*r-s+3*c) = true := by
-  have h₁ := mul_le_mul_of_nonneg_left hk (show 0 ≤ 2*c by omega)
-  dsimp only [checkC] at h
-  rw [ite_eq_right (by omega)] at h
-  have hhi : k ≤ if c = 0 then e/2 else min (e/2) ((cap2-2-tangent (3*r-s+3*c)
-      (2*δ+c*(2*s+1-c)))/(2*c)) := by
-    split
-    · omega
-    · refine le_min (by omega) ?_
-      apply (Int.le_ediv_iff_mul_le (show 0 < 2*c by omega)).2
-      nlinarith only [hU,hT]
-  have out := lookup h hk hhi
-  exact out
-
-private theorem lookup_K (s r α β c t e k m X Y cap z d0 δ2 n D a b : ℤ)
-    (ht : 0 < t) (hm : 0 ≤ m) (hab : a+b+m=e) (hk : k=min a b)
-    (hU : D+2*c*k+2 ≤ cap-2*t*m)
-    (hB : d0-(3*r-s-2)*k ≤ D+2*c*k)
-    (hT : tangent n δ2 ≤ D) (hT' : tangent n (δ2+4*m) ≤ D)
-    (h : checkK s r α β c t e k X Y cap z d0 δ2 n = true) :
-    endPoint s r α β c t e m X Y a b cap z d0
-      (max (d0-(3*r-s-2)*k) (2*c*k+tangent n (δ2+4*m))) = true := by
-  dsimp only [checkK] at h
-  have h₁ := lookup h hm (by
-    refine le_min (by omega) ?_
-    apply (Int.le_ediv_iff_mul_le (show 0 < 2*t by omega)).2
-    rw [mul_comm m]
-    omega)
-  rw [Bool.or_eq_true, Bool.and_eq_true] at h₁
-  rcases h₁ with h₁ | ⟨h₁,h₂⟩
-  · have := of_decide_eq_true h₁
+private theorem independent_sound (r e X cap z d0 D Z : ℤ)
+    (hD : max 0 d0≤D) (hU : D+2≤cap) (hV : D+2≤z+Z) (hZ : Z≤phi X e)
+    (hn : 0<e → ∃ q f : ℤ, 1≤q ∧ q≤X ∧ 0≤f ∧
+      5*q*Z≤2*e*(2*q^2+3*(e-f)) ∧ (2≤r-q → base (r-q)-2*(r-q-1)*f≤D))
+    (h : independent r e X cap z d0 = true) : False := by
+  dsimp only [independent] at h
+  rw [Bool.or_eq_true,Bool.and_eq_true] at h
+  rcases h with h | ⟨he,h⟩
+  · have := of_decide_eq_true h
     omega
-  rcases le_total a b with hab' | hab'
-  · rw [show k=a by omega] at h₁ ⊢
-    rwa [show e-a-m=b by omega] at h₁
-  · rw [show k=b by omega] at h₂ ⊢
-    rwa [show e-b-m=a by omega] at h₂
+  have he' := of_decide_eq_true he
+  obtain ⟨q,f,hq,hq',hf,havg,hferr⟩ := hn he'
+  have ht := lookup h hq hq'
+  obtain ⟨hr,hlt⟩ := of_decide_eq_true ht
+  have hlow : max 0 ((base (r-q)-(z+phi X e)+2+2*(r-q-1)-1)/(2*(r-q-1)))≤f := by
+    refine max_le hf ?_
+    apply (Int.ediv_le_iff_le_mul (by omega : 0<2*(r-q-1))).2
+    nlinarith only [hferr hr,hV,hZ]
+  have h₁ := mul_le_mul_of_nonneg_left (show max 0 d0+2-z≤Z by omega) (show 0≤5*q by omega)
+  have h₂ := mul_le_mul_of_nonneg_left hlow he'.le
+  nlinarith only [hlt,havg,h₁,h₂]
 
-set_option maxHeartbeats 1200000 in
-private theorem lookup_positive (s r α β c e k m X Y cap z d0 D Δ a b : ℤ)
-    (hr : 2 ≤ r) (hs : s=1 ∨ s=2) (hc : 0 ≤ c) (hc' : s=2 → α=1 → 1 ≤ c)
-    (ht : 0 < r-s+c) (hm : 0 ≤ m) (hab : a+b+m=e) (hk : k=min a b) (hk' : 0 < k)
-    (hG : cap=(r-s)*α*β+s*(s-1)-(r-s)*e) (hz : z=(r-s)*α*β+s*(s-1)-2*r*e)
-    (hd : d0=base r-2*(r-1)*e)
-    (hX : X=β+(α*β-e)/(r+s-1)) (hY : Y=α+(α*β-e)/(r+s-1))
-    (hD : 0 ≤ D) (hU : D+2*c*k+2 ≤ cap-2*(r-s+c)*m)
-    (hV : D+2*c*k+2 ≤ z-2*(r-s+c)*m+phi X e)
-    (hB : d0-(3*r-s-2)*k ≤ D+2*c*k)
-    (hΔ : 2*(r*(3*r-s)-(r-s+α)*(r-s+β)-e)+c*(2*s+1-c)+4*m ≤ 2*Δ)
-    (hJ : ∀ l : ℤ, 0 ≤ l → l*(2*Δ-(3*r-s+3*c)*(l+1)) ≤ D)
-    (h : checkE s r α β e = true) :
-    ∃ L : ℤ, L ≤ D+2*c*k ∧ endPoint s r α β c (r-s+c) e m X Y a b cap z d0 L = true := by
-  let K := 3*r-s-2
-  let k0 := max 1 ((d0-cap+2+K-1)/K)
-  let δ := r*(3*r-s)-(r-s+α)*(r-s+β)-e
-  let δ2 := 2*δ+c*(2*s+1-c)
-  let cap2 := min cap (z+phi X e)
-  let cmax := (cap2-2)/(2*k0)
-  have htm := mul_nonneg (show 0 ≤ 2*(r-s+c) by omega) hm
-  have hcap : D+2*c*k+2 ≤ cap2 := le_min (by omega) (by omega)
-  have hk0 : k0 ≤ k := by
-    refine max_le (by omega) ?_
-    apply (Int.ediv_le_iff_le_mul (show 0 < K by unfold K; omega)).2
-    unfold K
-    nlinarith only [hB,hU,htm]
-  have he : 2*k ≤ e := by omega
-  have hkm : 1 ≤ k0 := le_max_left _ _
-  have hb : c ≤ cmax := by
-    apply (Int.le_ediv_iff_mul_le (show 0 < 2*k0 by omega)).2
-    have h₁ := mul_nonneg hc (sub_nonneg.mpr hk0)
-    nlinarith only [h₁,hcap,hD]
-  have hΔ0 : δ2 ≤ 2*Δ := by unfold δ2 δ; omega
-  have hΔ1 : δ2+4*m ≤ 2*Δ := hΔ
-  have hun := uniform_lower s r c δ k k0 cmax D hc hb hk0 (by
-    intro l hl
-    exact (mul_le_mul_of_nonneg_left (sub_le_sub_right hΔ0 _) hl).trans (hJ l hl))
-  have hbound : ¬cap2 < uniformLower s r δ k0 cmax + 2 := by omega
-  have hmin : (if s=2 ∧ α=1 then (1:ℤ) else 0) ≤ c := by
-    split
-    · exact hc' (by omega) (by omega)
-    · exact hc
-  dsimp only [checkE] at h
-  rw [Bool.and_eq_true, ← hG, ← hz, ← hd, ← hX, ← hY] at h
-  have hp := h.2
-  rw [ite_eq_right (show ¬e < 2*k0 by omega), ite_eq_right hbound] at hp
-  have hcgood := lookup hp hmin hb
-  have ht0 := tangent_le _ _ _ _ hΔ0 hJ
-  have ht1 := tangent_le _ _ _ _ hΔ1 hJ
-  have hkGood := lookup_C s r α β c e k k0 cap z d0 δ cap2 X Y D hc hk0 he hcap ht0 hcgood
-  exact ⟨_, max_le hB (by omega), lookup_K s r α β c (r-s+c) e k m X Y cap z d0 δ2
-    (3*r-s+3*c) D a b ht hm hab hk hU hB ht0 ht1 hkGood⟩
-
-private theorem lookup_zero (s r α β e X D Z : ℤ)
-    (hX : X=β+(α*β-e)/(r+s-1)) (hD : 0 ≤ D)
-    (hcap : D+2 ≤ (r-s)*α*β+s*(s-1)-(r-s)*e)
-    (hB : base r-2*(r-1)*e ≤ D)
-    (hZ : D+2 ≤ (r-s)*α*β+s*(s-1)-2*r*e+Z)
-    (hdel : deletion 7 r e X (Z-D)) (h : checkE s r α β e = true) : False := by
-  dsimp only [checkE] at h
-  rw [Bool.and_eq_true, ← hX] at h
-  have hz := h.1
-  rw [Bool.or_eq_true] at hz
-  rcases hz with hz | hz
-  · have := of_decide_eq_true hz
-    omega
-  have := delOK_sound _ _ _ _ _ _ hdel hz
+-- Each extra edge increases all three caps by at least two.
+private theorem phi_add (x a m : ℤ) (hx : 1≤x) (ha : 0≤a) (hm : 0≤m) :
+    phi x a+2*m ≤ phi x (a+m) := by
+  have hm' : m≤m*m := by
+    rcases hm.eq_or_lt with h | h
+    · rw [← h]; simp
+    nlinarith only [mul_nonneg hm (show 0≤m-1 by omega)]
+  have ham := mul_nonneg ha hm
+  have h₁ : a*(a+1)+2*m≤(a+m)*(a+m+1) := by nlinarith only [hm',ham]
+  have h₂ : 2*x*a+2*m≤2*x*(a+m) := by
+    nlinarith only [mul_le_mul_of_nonneg_right hx hm]
+  have h₃ : x*a+a*a/x+2*m≤x*(a+m)+(a+m)*(a+m)/x := by
+    by_cases h : x=1
+    · rw [h,Int.ediv_one,Int.ediv_one]
+      nlinarith only [hm',ham]
+    have hd := Int.ediv_le_ediv (show 0<x by omega) (show a*a≤(a+m)*(a+m) by
+      nlinarith only [ham,sq_nonneg m])
+    nlinarith only [hd,mul_le_mul_of_nonneg_right (show 2≤x by omega) hm]
+  unfold phi
   omega
 
-private theorem endpoint_exception (r s α β e a b m c k D Z Δ : ℤ)
-    (hab : α+β=r+s) (hsum : a+b+m=e) (hk : k=min a b)
-    (hc : 0 ≤ c)
-    (hU : D+2*c*k+2 ≤ (r-s)*α*β+s*(s-1)-(r-s)*e-2*(r-s+c)*m)
-    (hZ : D+2*c*k+2 ≤ (r-s)*α*β+s*(s-1)-2*r*e-2*(r-s+c)*m+Z)
-    (hΔ : 2*(r*(3*r-s)-(r-s+α)*(r-s+β)-e)+c*(2*s+1-c)+4*m ≤ 2*Δ)
-    (hJ : ∀ l : ℤ, 0 ≤ l → l*(2*Δ-(3*r-s+3*c)*(l+1)) ≤ D)
-    (hex5 : s=2 → r=5 → α=3 → a=5 → b=1 → m=0 → c≤2 → Z≤28 ∨ 22≤D)
-    (hex8 : s=2 → r=8 → α=5 → a=6 → b=6 → m=0 → c=0 → Z≤79 ∨ 110≤D)
-    (h : (s=2 ∧ r=5 ∧ α=3 ∧ a=5 ∧ b=1 ∧ m=0 ∧ c≤2) ∨
-      (s=2 ∧ r=8 ∧ α=5 ∧ a=6 ∧ b=6 ∧ m=0 ∧ c=0)) : False := by
-  have ht := hJ 1 (by decide)
-  rcases h with ⟨rfl,rfl,rfl,rfl,rfl,rfl,hc'⟩ | ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
-  · obtain rfl : β = 4 := by omega
-    obtain rfl : e = 6 := by omega
-    obtain rfl : k = 1 := by omega
-    have hx := hex5 rfl rfl rfl rfl rfl rfl hc'
-    have hv := mul_nonneg hc (show 0 ≤ 2-c by omega)
-    rcases hx with hx | hx
-    · nlinarith only [hΔ,ht,hZ,hv,hx]
-    · nlinarith only [hU,hx,hc]
-  · obtain rfl : β = 5 := by omega
-    obtain rfl : e = 12 := by omega
-    have hx := hex8 rfl rfl rfl rfl rfl rfl rfl
-    rcases hx with hx | hx
-    · nlinarith only [hΔ,ht,hZ,hx]
-    · nlinarith only [hU,hx]
+private theorem side_upper (a b m e k X Y Z t : ℤ) (ha : 0≤a) (hb : 0≤b) (hm : 0≤m)
+    (hsum : a+b+m=e) (hk : k=min a b) (hX : 1≤X) (hY : 1≤Y) (ht : X+Y-1-t≤1)
+    (hZ : Z≤phi X a+phi Y b+2*(X+Y-1)*m) :
+    Z-2*t*m ≤ max (phi X k+phi Y (e-k)) (phi Y k+phi X (e-k)) := by
+  have h : Z-2*t*m≤phi X a+phi Y b+2*m := by
+    nlinarith only [hZ,mul_le_mul_of_nonneg_right ht hm]
+  rcases le_total a b with hab | hab
+  · apply le_trans _ (le_max_left ..)
+    rw [show k=a by omega,show e-a=b+m by omega]
+    have := phi_add Y b m hY hb hm
+    omega
+  · apply le_trans _ (le_max_right ..)
+    rw [show k=b by omega,show e-b=a+m by omega]
+    have := phi_add X a m hX ha hm
+    omega
+
+private theorem directed_lower (r s c α β a b k X Y d0 D : ℤ)
+    (hc : 0≤c) (hle : α≤β) (hYX : Y≤X) (hk : k=min a b) (hk' : 0≤k)
+    (hQ : d0-(3*r-s-2)*k≤D+2*c*k)
+    (hQ' : d0-min ((r-s+c+β-2)*a+phi X a) ((r-s+c+α-2)*b+phi Y b)≤D) :
+    d0-min (3*r-s-2) (r-s+β-2+2*X)*k ≤ D+2*c*k := by
+  have h₁ : min ((r-s+c+β-2)*a+phi X a) ((r-s+c+α-2)*b+phi Y b) ≤
+      (r-s+c+β-2+2*X)*k := by
+    rcases le_total a b with hab | hab
+    · apply le_trans (min_le_left ..)
+      rw [show a=k by omega]
+      have hu : phi X k≤2*X*k := (min_le_right ..).trans (min_le_left ..)
+      nlinarith only [hu]
+    · apply le_trans (min_le_right ..)
+      rw [show b=k by omega]
+      have hu : phi Y k≤2*Y*k := (min_le_right ..).trans (min_le_left ..)
+      nlinarith only [hu,mul_le_mul_of_nonneg_right hle hk',mul_le_mul_of_nonneg_right hYX hk']
+  have : d0-(r-s+β-2+2*X)*k≤D+2*c*k := by
+    nlinarith only [h₁,hQ',mul_nonneg hc hk']
+  rcases le_total (3*r-s-2) (r-s+β-2+2*X) with h | h
+  · rw [min_eq_left h]
+    exact hQ
+  rw [min_eq_right h]
+  exact this
+
+private theorem checkK_sound (s r β e X Y cap z d0 δ k c D : ℤ)
+    (hc : 0≤c) (hk : 0<k) (hD : 0≤D)
+    (hu : D+2*c*k+2≤cap)
+    (hv : D+2*c*k+2≤z+max (phi X k+phi Y (e-k)) (phi Y k+phi X (e-k)))
+    (hQ : d0-min (3*r-s-2) (r-s+β-2+2*X)*k≤D+2*c*k)
+    (ht : ∀ l : ℤ, 0≤l → l*(2*δ+c*(2*s+1-c)-(3*r-s+3*c)*(l+1))≤D)
+    (h : checkK s r β e X Y cap z d0 δ k = true) : False := by
+  let U := min cap (z+max (phi X k+phi Y (e-k)) (phi Y k+phi X (e-k)))
+  have hU : D+2*c*k+2≤U := le_min hu hv
+  have hck := mul_nonneg hc hk.le
+  have hb : c≤(U-2)/(2*k) := by
+    apply (Int.le_ediv_iff_mul_le (by omega : 0<2*k)).2
+    nlinarith only [hD,hU]
+  have hl := uniform_lower s r c δ k _ D hc hb ht
+  dsimp only [checkK] at h
+  rw [Bool.or_eq_true] at h
+  rcases h with h | h
+  · have := of_decide_eq_true h
+    unfold U at hU
+    have : 0≤2*c*k := by nlinarith only [hck]
+    omega
+  · have := of_decide_eq_true h
+    unfold U at hl hU
+    omega
 
 end FonDerFlaassV2.ShiftedFinite
 
@@ -231,65 +166,60 @@ namespace FonDerFlaassV2
 
 open ShiftedFinite
 
-set_option maxHeartbeats 1800000 in
-theorem shifted_finite_scalar (r s c α β a b m e k X Y H3 D Δ Z : ℤ)
-    (hr : 2 ≤ r) (hR : r ≤ 40) (hs : s=1 ∨ s=2)
-    (hc : 0 ≤ c) (hc' : s=2 → α=1 → 1 ≤ c) (ht : 0 < r-s+c)
-    (hα : 1 ≤ α) (hab : α+β=r+s) (hle : α ≤ β)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hm : 0 ≤ m)
-    (hsum : a+b+m=e) (he : e < α*β) (hk : k=min a b)
-    (hX : X=β+(α*β-e)/(r+s-1)) (hY : Y=α+(α*β-e)/(r+s-1))
-    (hD : 0 ≤ D)
-    (hH : H3+6*c*k ≤ 3*((r-s)*α*β+s*(s-1)-(r-s)*e-2*(r-s+c)*m))
-    (hH' : H3+6*c*k ≤ 3*((r-s)*α*β+s*(s-1)-2*r*e-2*(r-s+c)*m+Z))
-    (hZ : Z ≤ phi X e)
-    (hZ' : Z ≤ phi X a+phi Y b+2*(X+Y-1)*m)
-    (hQ : base r-2*(r-1)*e-(3*r-s-2)*k ≤ D+2*c*k)
-    (hQ' : base r-2*(r-1)*e-min (((r-s+c)+β-2)*a+phi X a)
-      (((r-s+c)+α-2)*b+phi Y b) ≤ D)
-    (hΔ : 2*(r*(3*r-s)-(r-s+α)*(r-s+β)-e)+c*(2*s+1-c)+4*m ≤ 2*Δ)
-    (hJ : ∀ l : ℤ, 0 ≤ l → l*(2*Δ-(3*r-s+3*c)*(l+1)) ≤ D)
-    (hdel : k=0 → deletion 7 r e X (Z-D))
-    (hex5 : s=2 → r=5 → α=3 → a=5 → b=1 → m=0 → c≤2 → Z≤28 ∨ 22≤D)
-    (hex8 : s=2 → r=8 → α=5 → a=6 → b=6 → m=0 → c=0 → Z≤79 ∨ 110≤D)
-    : H3 < 3*D+6 := by
-  have hcert := checked s r hs hr hR
-  by_contra! hbad
+/- Contradiction from the two upper bounds, the directed estimates,
+the integer tangent and a single neighborhood restriction when k = 0. -/
+set_option maxHeartbeats 1600000 in
+theorem shifted_finite_scalar (r s c α β a b m e k X Y D Δ Z : ℤ)
+    (hr : 2≤r) (hR : r≤14) (hs : s=0 ∨ s=1 ∨ s=2)
+    (hc : 0≤c) (hra : s≤c+α) (ht : 0<r-s+c)
+    (hα : 1≤α) (hab : α+β=r+s) (hle : α≤β)
+    (ha : 0≤a) (hb : 0≤b) (hm : 0≤m)
+    (hsum : a+b+m=e) (he : e<α*β) (hk : k=min a b)
+    (hX : X=max 1 (β-1)) (hY : Y=max 1 (α-1))
+    (hD : 0≤D)
+    (hH : D+2*c*k+2≤(r-s)*α*β+s*(s-1)-(r-s)*e)
+    (hH' : D+2*c*k+2≤(r-s)*α*β+s*(s-1)-2*r*e+Z-2*(r-s+c)*m)
+    (hZ : Z≤phi X e) (hZ' : Z≤phi X a+phi Y b+2*(X+Y-1)*m)
+    (hQ : base r-2*(r-1)*e-(3*r-s-2)*k≤D+2*c*k)
+    (hQ' : base r-2*(r-1)*e-min ((r-s+c+β-2)*a+phi X a)
+      ((r-s+c+α-2)*b+phi Y b)≤D)
+    (hΔ : 2*(r*(3*r-s)-(r-s+α)*(r-s+β)-e)+c*(2*s+1-c)+4*m≤2*Δ)
+    (hJ : ∀ l : ℤ, 0≤l → l*(2*Δ-(3*r-s+3*c)*(l+1))≤D)
+    (hn : k=0 → 0<e → ∃ q f : ℤ, 1≤q ∧ q≤X ∧ 0≤f ∧
+      5*q*Z≤2*e*(2*q^2+3*(e-f)) ∧ (2≤r-q → base (r-q)-2*(r-q-1)*f≤D)) : False := by
   let cap := (r-s)*α*β+s*(s-1)-(r-s)*e
   let z := (r-s)*α*β+s*(s-1)-2*r*e
   let d0 := base r-2*(r-1)*e
-  have htm := mul_nonneg (mul_nonneg (by decide : (0:ℤ) ≤ 2) ht.le) hm
-  have hU : D+2*c*k+2 ≤ cap-2*(r-s+c)*m := by
-    unfold cap
-    nlinarith only [hbad,hH]
-  have hV : D+2*c*k+2 ≤ z-2*(r-s+c)*m+Z := by
-    unfold z
-    nlinarith only [hbad,hH']
-  have hVr : D+2*c*k+2 ≤ z-2*(r-s+c)*m+phi X e := by
-    exact hV.trans (add_le_add_right hZ _)
-  have hcap : D+2*c*k+2 ≤ cap := hU.trans (sub_le_self _ htm)
-  have hk0 : 0 ≤ k := hk.symm ▸ le_min ha hb
-  have hke : 2*k ≤ e := by
-    rw [hk]
-    linarith only [hsum,hm,min_le_left a b,min_le_right a b]
-  have hrow := lookup_E s r α β e k D c hr hs hα hab hle he hk0 hke
-    hcap hQ hcert
-  rcases hk0.eq_or_lt with hzero | hpos
-  · rw [← hzero,mul_zero,add_zero] at hcap hV
-    rw [← hzero,mul_zero,mul_zero,sub_zero,add_zero] at hQ
-    exact lookup_zero s r α β e X D Z hX hD hcap hQ (hV.trans (add_le_add_left (sub_le_self _ htm) _)) (hdel hzero.symm) hrow
-  obtain ⟨L,hL,hend⟩ := lookup_positive s r α β c e k m X Y cap z d0 D Δ a b
-    hr hs hc hc' ht hm hsum hk hpos rfl rfl rfl hX hY hD hU hVr hQ hΔ hJ hrow
-  dsimp only [endPoint] at hend
-  rcases of_decide_eq_true hend with h | h
-  · have hVm : D+2*c*k+2 ≤ z+phi X a+phi Y b+2*(X+Y-1-(r-s+c))*m := by
-      nlinarith only [hV,hZ']
-    have hlow : d0-min (((r-s+c)+β-2)*a+phi X a)
-        (((r-s+c)+α-2)*b+phi Y b)+2*c*min a b ≤ D+2*c*k := by
-      rw [← hk]
-      exact add_le_add_left hQ' _
-    exact (not_lt_of_ge ((add_le_add_left (max_le hL hlow) 2).trans
-      (le_min hU (le_min hVm hVr)))) h
-  · exact endpoint_exception r s α β e a b m c k D Z Δ hab hsum hk hc hU hV hΔ hJ hex5 hex8 h
+  let K := 3*r-s-2
+  let δ := r*(3*r-s)-(r-s+α)*(r-s+β)-e
+  have hk0 : 0≤k := by omega
+  have hke : 2*k≤e := by omega
+  have hrow := lookup_E s r α β e k D c hr hs hα hab hle he hk0 hke hH hQ
+    (checked s r hs hr hR)
+  dsimp only [checkE] at hrow
+  rw [Bool.and_eq_true,← hX,← hY] at hrow
+  rcases hk0.eq_or_lt with hz | hkpos
+  · have htm := mul_nonneg (show 0≤2*(r-s+c) by omega) hm
+    rw [← hz,mul_zero,add_zero] at hH hH'
+    rw [← hz,mul_zero,mul_zero,sub_zero,add_zero] at hQ
+    exact independent_sound r e X cap z d0 D Z (max_le hD hQ) hH
+      (hH'.trans (sub_le_self _ htm)) hZ (hn hz.symm) hrow.1
+  clear hn
+  have hlo : max 1 ((d0-cap+2+K-1)/K)≤k := by
+    refine max_le (by omega) ?_
+    apply (Int.ediv_le_iff_le_mul (by unfold K; omega : 0<K)).2
+    unfold K d0 cap
+    nlinarith only [hQ,hH]
+  have hex := lookup hrow.2 hlo (show k≤e/2 by omega)
+  have hside := side_upper a b m e k X Y Z (r-s+c) ha hb hm hsum hk
+    (by rw [hX]; exact le_max_left ..) (by rw [hY]; exact le_max_left ..)
+    (by clear * - hr hs hα hle ht hra hab hc hX hY; omega) hZ'
+  have hdir := directed_lower r s c α β a b k X Y d0 D hc hle (by clear * - hX hY hle; omega) hk hk0 hQ hQ'
+  apply checkK_sound s r β e X Y cap z d0 δ k c D hc hkpos hD hH _ hdir _ hex
+  · unfold z
+    omega
+  · intro l hl
+    have hd : 2*δ+c*(2*s+1-c)≤2*Δ := by unfold δ; omega
+    exact (mul_le_mul_of_nonneg_left (sub_le_sub_right hd _) hl).trans (hJ l hl)
 
 end FonDerFlaassV2

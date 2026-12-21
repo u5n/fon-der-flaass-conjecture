@@ -27,7 +27,7 @@ private theorem maxCore_delta {G : V → V → Prop} (ho : oriented G)
     (mem_union_right _ hzC) (fun hu => disjoint_left.mp hc hu hzC)
 
 theorem zeroCore_integral_nonpos {G : V → V → Prop} (ho : oriented G)
-    (S : Finset V) (t s : ℤ) (ht : 0<t) (hs : s=1 ∨ s=2)
+    (S : Finset V) (t s : ℤ) (ht : 0<t) (hs : s=0 ∨ s=1 ∨ s=2)
     (hN : (S.card : ℤ)=3*t+2*s) (hno : ¬hasCore G S t) (hw : WeakCore G S t) :
     shiftedH3 G S t s≤0 := by
   obtain ⟨A,B,C,α,β,hu,hd,hc,hα,hab,hR,ha,hb,hC,hz,hmax⟩ := zeroCore_pieces t s hN hw
@@ -35,14 +35,15 @@ theorem zeroCore_integral_nonpos {G : V → V → Prop} (ho : oriented G)
   have hβ : 0≤β := by omega
   have hext := zeroCore_extend ho t hno hd hc (by omega) (by omega) hz
   have hE : 0≤shiftedExterior6 (adj G) A B C t α β := by
-    rcases hs with rfl | rfl
+    by_cases hs2 : s ≠ 2
     · have hdeg (z : V) (hzC : z∈C) : deg (adj G) C z≤t-0 := by
         have hh := irreflexive_deg_bound (adj_symm0 ho).1 C z hzC
         omega
       have hh := shiftedExterior_ordinary (adj_symm0 ho) A B C t α β 0 ht hα hβ
         hd ha hb le_rfl hdeg hext
       simpa using hh
-    · have hdelta := maxCore_delta ho t hno hd hc (by omega) (by omega) hz hmax
+    · have : s=2 := by omega
+      have hdelta := maxCore_delta ho t hno hd hc (by omega) (by omega) hz hmax
       exact (shiftedExterior_strict (adj_symm0 ho) A B C t α β ht hd ha hb
         hα hab hR (by omega) hdelta hext).1
   exact zeroCore_nonpos ho t s α β ht hno hd hc hα hβ hR ha hb hC hz hE
@@ -63,10 +64,12 @@ private theorem zeroCore_boundary_nonpos {G : V → V → Prop} (ho : oriented G
       (Or.inr (Or.inr hhalf)) hext
     exact zeroCore_nonpos ho t s α β ht hno hd hc hα hβ hR ha hb hC hz hE
 
+/-- First rational crossing for all shifts. At positive shift, equality
+also supplies a zero core in the original shadow. -/
 theorem shifted_noCore_reduction {G : V → V → Prop} (ho : oriented G)
-    (S : Finset V) (t s : ℤ) (ht : 0<t) (hs : s=1 ∨ s=2)
+    (S : Finset V) (t s : ℤ) (ht : 0<t) (hs : s=0 ∨ s=1 ∨ s=2)
     (hN : (S.card : ℤ)=3*t+2*s) (hno : ¬hasCore G S t) :
-    shiftedH3 G S t s≤0 ∧ (shiftedH3 G S t s=0 → WeakCore G S t) := by
+    shiftedH3 G S t s≤0 ∧ (shiftedH3 G S t s=0 → 0<s → WeakCore G S t) := by
   by_cases hneg : shiftedH3 G S t s<0
   · exact ⟨hneg.le,fun he => False.elim (by omega)⟩
   rcases no_core_boundary ho S t s ht hs hN hno (by omega) with
@@ -139,17 +142,21 @@ theorem zeroCore_integral_deficit {G : V → V → Prop} (ho : oriented G) (hcle
       hz hp hmix hm hfull hind
 
 theorem shifted_noCore_bound {G : V → V → Prop} (ho : oriented G) (hclean : clean G)
-    (S : Finset V) (t s : ℤ) (ht : 0<t) (hs : s=1 ∨ s=2)
+    (S : Finset V) (t s : ℤ) (ht : 0<t) (hs : s=0 ∨ s=1 ∨ s=2)
     (hN : (S.card : ℤ)=3*t+2*s) (hno : ¬hasCore G S t) :
     shiftedH3 G S t s+3*s*(s-1)<3*deficit G S (t+s)+6 := by
   obtain ⟨hle,hweak⟩ := shifted_noCore_reduction ho S t s ht hs hN hno
   have hD := deficit_nonneg G S (t+s)
-  rcases hs with rfl | rfl
-  · nlinarith only [hle,hD]
-  · by_cases hH : shiftedH3 G S t 2=0
-    · have hD2 := zeroCore_integral_deficit ho hclean S t ht (by omega) hno (hweak hH) hH
-      nlinarith only [hH,hD2]
-    · have hneg : shiftedH3 G S t 2<0 := by omega
-      nlinarith only [hneg,hD]
+  by_cases hs2 : s≠2
+  · have hz : s*(s-1) = 0 := by
+      rcases (show s=0 ∨ s=1 by omega) with rfl | rfl <;> decide
+    nlinarith only [hz,hle,hD]
+  have : s=2 := by omega
+  subst s
+  by_cases hH : shiftedH3 G S t 2=0
+  · have hD2 := zeroCore_integral_deficit ho hclean S t ht (by omega) hno (hweak hH (by decide)) hH
+    nlinarith only [hH,hD2]
+  · have hneg : shiftedH3 G S t 2<0 := by omega
+    nlinarith only [hneg,hD]
 
 end FonDerFlaassV2
