@@ -5,7 +5,7 @@
 
 - Title: Exact Fon-Der-Flaass Bounds at Every Order: Attainment, Stability, and Extremal Structure
 - Author: Haozun Huang (Independent Researcher, ORCID: https://orcid.org/0009-0001-3656-0400, Email: huanghaozun@alumni.hust.edu.cn)
-- Version: v2.1.1 (2026-12-17)
+- Version: v2.1.2 (2026-12-18)
 - Repository: https://github.com/u5n/fon-der-flaass-conjecture
 - Zenodo Concept DOI (resolves to latest version): https://doi.org/10.5281/zenodo.25297850
 - Hexagon Preprint: https://hexagonmath.org/2612.03388
@@ -23,8 +23,10 @@ Define the Fon-Der-Flaass K_4^(3)-free 3-uniform hypergraph and its complementar
 Historical sign/orientation convention note:
 - Fon-Der-Flaass (1988, Math. Notes 44, 781-783) defines the (3,4)-graph G_1988(Gamma) by including triples containing a vertex of in-degree 2 (condition T1) or at most one arc (condition T2). Thus G_1988(Gamma^op) = H(Gamma) = (V choose 3) \ FDF(Gamma), where Gamma^op reverses every arc.
 
-Scope boundary:
-- This work resolves the exact finite optimum for every N >= 0 over the entire Fon-Der-Flaass class of C4-free oriented graphs.
+Scope boundary and historical distinction (1988 exact vs. 2010 asymptotic):
+- On p. 546 of Fon-Der-Flaass (1988, Mat. Zametki 44:4, 546-550; Math. Notes 44:4, 781-783), Turan's conjecture is stated in its exact finite all-order form f(N) = phi(N) across all three residue classes N = 3n, 3n+1, 3n+2, and p. 550 asks whether his construction can produce a counterexample to it.
+- In 2010-2011 (arXiv:1008.4707, p. 4 & Footnote 1), Razborov renamed and recast this question in flag algebras as the asymptotic "Fon-der-Flaass conjecture" (density >= 4/9 - o(1)). Bettens (Nov 2026, doi:10.5281/zenodo.24508905) proved Razborov's asymptotic conjecture, which leaves an Omega(N^2) edge deficit below phi(N) for any 1/N constant C > 2/3 and does not resolve the exact finite bound |H(Gamma)| >= phi(N).
+- This work is the first to resolve the exact finite optimum |H(Gamma)| >= phi(N) for every N >= 0 over the entire Fon-Der-Flaass class of C4-free oriented graphs (and implies Razborov's asymptotic bound with sharp 1/N constant 2/3). See `docs/historical-note.md`.
 - The general 1941 Turan (3,4)-problem for arbitrary K_4^(3)-free 3-uniform hypergraphs remains open.
 
 ## 2. Main Theorems and Paper-to-Lean Map
@@ -101,6 +103,7 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
 - `paper/blueprint.md`: Full dependency graph and section-to-Lean map for all 131 modules
 - `Audit.lean`: Standalone zero-custom-predicate statement restatement and axiom audit
 - `verification.json` & `sources.json`: Machine-readable verification logs, SHA-256 digests, and module inventory
+- `docs/historical-note.md`: Primary-source textual archaeology of Fon-Der-Flaass (1988, Mat. Zametki 44:4, pp. 546-550) vs. Razborov's 2010-2011 asymptotic reformulation and why asymptotic density bounds do not resolve the exact finite problem
 - `docs/bettens-comparison.md`: Primary-source comparison with Bettens (2026, doi:10.5281/zenodo.24508905)
 
 ## 5. Canonical BibTeX

@@ -12,7 +12,7 @@ This note records factual primary-source checks of Flynn Bettens, *The Minimum A
 
 ## Proof methods and quantitative thresholds
 
-| Aspect | This repository (`v2.1.1`) | Bettens (2026, v1) |
+| Aspect | This repository (`v2.1.2`) | Bettens (2026, v1) |
 |---|---|---|
 | Main result | Exact minimum $\lvert\mathcal{H}(\Gamma)\rvert$ for every $N \ge 0$, with attainment | Sharp asymptotic density $4/9$ with finite error terms |
 | Density threshold for error $\varepsilon > 0$ | $N \ge 2 + \lceil 2 / (3\varepsilon) \rceil$ | Witnessed by `fdf_of_bridge`: $N_B(\varepsilon) = \lceil (\lvert K \rvert + 2{,}995{,}200 + 2)/\varepsilon \rceil + 12$ |
@@ -38,4 +38,4 @@ Across the 72 Lean files in `fdf-conjecture-proof-v1.zip`, `native_decide` appea
 | `S2Main.lean` | 19 (two goals via `<;>`), 28 | 2 | 3 |
 | **Total** | **20 lines** | **21** | **22** |
 
-This matches the 22 native evaluation axioms reported by Bettens (pp. 25–26). Both proofs rely on exact arithmetic for their finite checks; the difference is that the present repository evaluates every finite check strictly inside the Lean kernel (`decide +kernel`, zero `native_decide`) and establishes exact finite bounds and structural theorems at every order $N \ge 0$.
+This matches the 22 native evaluation axioms reported by Bettens (pp. 25–26). Both proofs rely on exact arithmetic for their finite checks; the difference is that the present repository evaluates every finite check strictly inside the Lean kernel (`decide +kernel`, zero `native_decide`) and establishes exact finite bounds and structural theorems at every order $N \ge 0$. For the primary-source history distinguishing the exact 1988 all-order problem from Razborov's 2010–2011 asymptotic formulation—and why an asymptotic density bound leaves an $\Omega(N^2)$ edge gap below $\varphi(N)$—see [`docs/historical-note.md`](historical-note.md).

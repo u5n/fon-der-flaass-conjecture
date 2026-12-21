@@ -8,9 +8,12 @@
 
 **Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
 
-This paper and its Lean 4 formalization determine the exact minimum size of a Fon-Der-Flaass $(3,4)$-graph at every order $N\ge 0$. Balanced cyclic tripartite orientations attain the minimum. The structural results include nonuniqueness, local stability, a sharp eight-row realizability classification of complete multipartite extremizers for $N\ge 7$, and labelled-triple-preserving balanced representation in at most two vertex transfers.
+This paper and its Lean 4 formalization **resolve the 38-year-old exact all-order problem of D. G. Fon-Der-Flaass (1988)** ([*Mat. Zametki* 44:4, pp. 546–550](https://www.mathnet.ru/rus/mzm4244); [*Math. Notes* 44:4, pp. 781–783](https://doi.org/10.1007/BF01158925)): we determine the exact minimum edge count $\varphi(N)$ of a Fon-Der-Flaass $(3,4)$-graph at **every order $N \ge 0$** across all three residue classes modulo $3$, unconditionally ruling out any counterexample—finite or asymptotic—to Turán's exact conjecture $f(N) = \varphi(N)$ within the Fon-Der-Flaass family. Balanced cyclic tripartite orientations attain the minimum at every order. The structural results include nonuniqueness, local stability, a sharp eight-row realizability classification of complete multipartite extremizers for $N \ge 7$, and labelled-triple-preserving balanced representation in at most two vertex transfers.
 
-[Paper](paper/fon-der-flaass-conjecture.pdf) · [Hexagon](https://hexagonmath.org/2612.03388) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [AI summary (`llms.txt`)](llms.txt) · [Citation](CITATION.cff)
+> [!IMPORTANT]
+> **Historical Clarification (1988 Exact Problem vs. 2010 Asymptotic Formulation):** On page 546 of his original 1988 paper, Fon-Der-Flaass stated Turán's conjecture strictly in its **exact finite all-order form** $f(N) = \varphi(N)$ (for $N = 3n, 3n+1, 3n+2$) and asked on page 550 whether his construction could produce a counterexample to it. In 2010–2011 ([`arXiv:1008.4707`](https://arxiv.org/abs/1008.4707), p. 4 & Footnote 1), Razborov renamed and recast this question in flag algebras as the **asymptotic** "Fon-der-Flaass conjecture" (edge density at least $`4/9 - o(1)`$). Bettens (Nov 2026, [`doi:10.5281/zenodo.24508905`](https://doi.org/10.5281/zenodo.24508905)) proved Razborov's asymptotic density conjecture, which leaves an $\Omega(N^2)$ edge gap below $\varphi(N)$ at every order $N$ (for any bound $4/9 - C/N$ with $C > 2/3$) and therefore does **not** settle the exact 1988 problem $\lvert\mathcal{H}(\Gamma)\rvert \ge \varphi(N)$. This repository gives the first proof of the exact all-order 1988 bound (and yields Razborov's asymptotic bound as an immediate corollary with the asymptotically sharp $1/N$ constant $2/3$). See the primary-source archive note: **[Historical Note (1988–2026)](docs/historical-note.md)**.
+
+[Paper](paper/fon-der-flaass-conjecture.pdf) · [Historical note (1988)](docs/historical-note.md) · [Bettens comparison](docs/bettens-comparison.md) · [Hexagon](https://hexagonmath.org/2612.03388) · [LaTeX](paper/main.tex) · [arXiv sources](arxiv-submission-v2.tar.gz) · [Module guide](docs/modules.md) · [Proof blueprint](paper/blueprint.md) · [AI summary (`llms.txt`)](llms.txt) · [Citation](CITATION.cff)
 
 The combinatorial proof uses no flag algebras or SDP certificates. The 131 Lean modules use kernel reduction for the finite comparisons. All 29 audited declarations depend on exactly `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -87,7 +90,7 @@ N \ge 2 + \left\lceil \frac{2}{3\varepsilon} \right\rceil.
 | Nov 2026 | [Bettens](https://zenodo.org/records/24508905) | $\frac{4}{9} - o(1)$ | Asymptotic | Oriented flag algebras, SDP, and Lean 4 |
 | **Dec 2026** | **Huang (this work)** | $\frac{4}{9} - \frac{2}{3(N-2)}$ for $N\ge3$ | [Exact finite counts and attainment for every order](#exact-bounds-and-attainment) | Combinatorial inequalities and Lean kernel reduction |
 
-See [`docs/bettens-comparison.md`](docs/bettens-comparison.md) for primary-source verification notes comparing Bettens (2026) and this formalization.
+See [`docs/historical-note.md`](docs/historical-note.md) for the primary-source textual history from Fon-Der-Flaass (1988) through Razborov (2010–2011) and why an asymptotic density bound cannot resolve the exact finite 1988 bound, and [`docs/bettens-comparison.md`](docs/bettens-comparison.md) for archival verification notes comparing Bettens (2026) and this formalization.
 
 ---
 
