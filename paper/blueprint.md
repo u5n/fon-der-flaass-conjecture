@@ -1,4 +1,4 @@
-# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.2.0`)
+# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.2.1`)
 
 This blueprint documents all **131 Lean 4 modules** under `lean/`:
 * **75 frozen v1.0.0 modules** (7,187 lines) under `lean/Conjectures/TuranHypergraphs/` settling orders divisible by three (preserved byte-for-byte from upstream commit [`7016e4f6e87b24c65607ad431047f56bdaade7a1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7016e4f6e87b24c65607ad431047f56bdaade7a1));

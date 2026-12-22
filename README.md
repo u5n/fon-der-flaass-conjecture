@@ -151,6 +151,6 @@ Use the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25297850) for the pa
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.2.0. Preprint and Lean 4 formalization}
+  note         = {Version 2.2.1. Preprint and Lean 4 formalization}
 }
 ```

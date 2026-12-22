@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.2.1 · 2026-12-22
+
+### Refined asymptotic comparison (independent blow-ups and certificate margins)
+
+* **Manuscript (`paper/main.tex` §§1, 10.2; 29 pages):** Replaced the unoptimized finitary threshold comparison against Bettens (2026) with a direct analysis of uniform independent blow-ups $\Gamma[k]$, showing $|\mathrm{FDF}(\Gamma[k])| = k^3|\mathrm{FDF}(\Gamma)| + Mk\binom{k}{2}$ and the resulting universal finite inequality $2|\mathrm{FDF}(\Gamma)| + M \le \frac{5}{27}N^3$ (matching $B_{3n}$ for $M \ge 3n^2 - 1$ while leaving a residual $N^2/3 - M + O(N)$ in sparser/non-divisible regimes), alongside a comparison with Proposition 9.2 and Theorem 1.1. Rebuilt deterministic 29-page PDF (`0` warnings, `0` overfull/underfull boxes) and isolated `arxiv-submission-v2.tar.gz` with byte-for-byte match.
+* **Historical and comparison notes (`docs/historical-note.md`, `docs/bettens-comparison.md`, `README.md`, `llms.txt`):** Removed overstated universal $\Omega(N^2)$-gap wording; documented the three progressively sharper blow-up density constants ($5/3$, $10/9$, $(1+\sqrt{21})/6$) and the unformalized derivation from unused margins in Bettens's archived order-six and 207-piece bridge certificates ($2F \le \frac{5}{27}N^3 - \frac{1}{3}N^2 + 42N$, recovering the sharp $2/(3N)$ leading density constant up to an $O(N)$ finite triple-count allowance). Zero Lean source files were modified.
+
 ## v2.2.0 · 2026-12-22
 
 ### Unified all-order proof ($s \in \lbrace 0, 1, 2 \rbrace$, $r \ge 15$ analytic) and 29-page manuscript

@@ -1,4 +1,4 @@
-# Reading the All-Order Proof (`v2.2.0`)
+# Reading the All-Order Proof (`v2.2.1`)
 
 The **56 modules** in [`lean/FonDerFlaassV2/`](../lean/FonDerFlaassV2/) provide a single unified proof across all three residue classes $N \bmod 3$ (reusing only the Ferrers nesting and clone symmetrization theorems from the frozen 75-module v1.0.0 proof in [`lean/Conjectures/`](../lean/Conjectures/)). The frozen [entry point](../lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean) remains preserved byte-for-byte for historical provenance. [`Main.lean`](../lean/FonDerFlaassV2/Main.lean) collects the unified all-order results, [`Results.lean`](../Results.lean) prints their types, and [`Audit.lean`](../Audit.lean) independently restates the bounds and reports axioms for 29 selected declarations (32 together with [`Corollaries.lean`](../Corollaries.lean)).
 
