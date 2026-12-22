@@ -11,8 +11,8 @@ Two distinct mathematical statements have circulated in the literature under rel
 
 This historical shift explains the exact relationship between the two independent 2026 formalizations:
 
-* **Bettens (24 November 2026, [`doi:10.5281/zenodo.24508905`](https://doi.org/10.5281/zenodo.24508905))** proved **Razborov's 2010–2011 asymptotic conjecture** ($`\lvert E(G(\Gamma)) \rvert / \binom{n}{3} \ge \frac{4}{9} - o(1)`$), ruling out *asymptotic* counterexamples with edge density strictly below $4/9$. As shown in [Section 3](#3-why-an-asymptotic-density-bound-cannot-settle-the-exact-1988-problem), any asymptotic density bound $\frac{4}{9} - o(1)$ — and even any quantitative bound $\frac{4}{9} - \frac{C}{n}$ with $C > \frac{2}{3}$ — leaves an unclosed deficit of $\Theta(n^2)$ edges below $\varphi(n)$ at every order $n$ and therefore does **not** settle the exact all-order 1988 problem $\lvert E(G(\Gamma)) \rvert \ge \varphi(n)$.
-* **This repository (Huang, December 2026, [`doi:10.5281/zenodo.25297850`](https://doi.org/10.5281/zenodo.25297850))** proves the **exact finite bound** $\lvert E(G(\Gamma)) \rvert \ge \varphi(n)$ (with attainment) at **every integer order $n \ge 0$** across all three residue classes on page 546 of Fon-Der-Flaass (1988). It is the first proof to settle the 38-year-old exact all-order problem — unconditionally ruling out both finite and asymptotic counterexamples to $f(n) = \varphi(n)$ in the Fon-Der-Flaass class — and yields Razborov's asymptotic conjecture as an immediate corollary with the asymptotically sharp $1/n$ error constant $\frac{2}{3}$.
+* **Bettens (24 November 2026, [`doi:10.5281/zenodo.24508905`](https://doi.org/10.5281/zenodo.24508905))** proved **Razborov's 2010–2011 asymptotic conjecture** ($`\lvert E(G(\Gamma)) \rvert / \binom{n}{3} \ge \frac{4}{9} - o(1)`$), ruling out *asymptotic* counterexamples with edge density strictly below $4/9$. Applying that asymptotic theorem to uniform independent blow-ups yields the finite inequality $`2\lvert\mathrm{FDF}(\Gamma)\rvert + M \le \frac{5}{27}N^3`$ at every order $N$ (where $M$ is the arc count), which already implies the exact bound at $N = 3k$ when $M \ge 3k^2 - 1$ while leaving an explicit residual in sparser or non-divisible regimes; retaining the strict margins in Bettens's certificates reduces the universal allowance to $O(N)$ triples ([Section 3](#3-finite-consequences-of-the-asymptotic-theorem-and-residual-gaps) and [`docs/bettens-comparison.md`](bettens-comparison.md)).
+* **This repository (Huang, December 2026, [`doi:10.5281/zenodo.25297850`](https://doi.org/10.5281/zenodo.25297850))** determines the **exact finite bound** $\lvert E(G(\Gamma)) \rvert \ge \varphi(n)$ (with attainment) at **every integer order $n \ge 0$** across all three residue classes on page 546 of Fon-Der-Flaass (1988), establishes finite stability and extremal classification results (including sharp one- and two-triple obstructions), and provides a unified combinatorial proof formalized in Lean 4.
 
 > [!NOTE]
 > **Scope boundary:** Both results apply strictly to the Fon-Der-Flaass class of $(3,4)$-graphs arising from $\vec{C}_4$-free oriented graphs. Turán's general 1941 $(3,4)$-problem for arbitrary $3$-uniform hypergraphs remains open.
@@ -83,7 +83,7 @@ Faithful English translation:
 
 > **3. Concluding remark.** Let $\Gamma$ be an oriented graph of order $n$ and let the numbers $a_i, b_i$ be defined as in Section 1. They satisfy $\sum_{i=1}^{n}(2a_i + b_i) = n(n-1)$. Under this condition, the minimum of $\sum_{i=1}^{n} (\binom{a_i}{2} + \frac{1}{3}\binom{b_i}{2})$ from Lemma 1 is attained at $a_i = \frac{2}{7}n - \frac{3}{14}$, $b_i = \frac{3}{7}n - \frac{4}{7}$, and grows with $n$ like $\frac{1}{14}n^3$ (explicitly $`\frac{1}{14}n^3 - \frac{5}{14}n^2 + \frac{47}{168}n`$). The function $\varphi(n)$, on the other hand, grows like $\frac{2}{27}n^3 > \frac{1}{14}n^3$. **It remains unclear whether this gap is sufficient for constructing along this path a counterexample to Turán's conjecture.**
 
-Because "Turán's conjecture" (*гипотеза Турана*) is defined explicitly on **page 546** as the **exact finite equality $f(n) = \varphi(n)$ for all $n$**, any finite $\vec{C}_4$-free oriented graph $\Gamma$ of any order $n$ with $\lvert E(G(\Gamma)) \rvert < \varphi(n)$ would constitute a counterexample constructed along this path. Consequently, settling Fon-Der-Flaass's original question in full requires proving
+Because "Turán's conjecture" (*гипотеза Турана*) is defined explicitly on **page 546** as the **exact finite equality $f(n) = \varphi(n)$ for all $n$**, any finite $\vec{C}_4$-free oriented graph $\Gamma$ of any order $n$ with $\lvert E(G(\Gamma)) \rvert < \varphi(n)$ would constitute a counterexample constructed along this path. Consequently, ruling out all finite and asymptotic counterexamples to Turán's conjecture along this path requires proving
 
 ```math
 \lvert E(G(\Gamma)) \rvert \ge \varphi(n) \qquad \text{for every integer } n \ge 0 \text{ and every } \vec{C}_4\text{-free oriented graph } \Gamma \text{ on } n \text{ vertices.}
@@ -106,7 +106,7 @@ Because "Turán's conjecture" (*гипотеза Турана*) is defined expli
 
 ---
 
-## 3. Why an Asymptotic Density Bound Cannot Settle the Exact 1988 Problem
+## 3. Finite Consequences of the Asymptotic Theorem and Residual Gaps
 
 The exact piecewise polynomial $\varphi(N)$ from Fon-Der-Flaass (1988, p. 546) expands across the three residue classes modulo $3$ as follows:
 
@@ -124,21 +124,58 @@ In all three residue classes,
 \frac{\varphi(N)}{\binom{N}{3}} = \frac{4}{9} - \frac{2}{3N} + O(N^{-2}).
 ```
 
-This exact expansion exposes three independent mathematical reasons why an asymptotic density theorem such as Bettens (2026) cannot resolve the exact 1988 inequality $\lvert E(G(\Gamma)) \rvert \ge \varphi(N)$:
+Let $F = \lvert\mathrm{FDF}(\Gamma)\rvert$, let $M$ be the number of arcs of $\Gamma$, and let $B_N = 2(\binom{N}{3} - \varphi(N))$.
 
-1. **A permanent $\Theta(N^2)$ edge gap below $\varphi(N)$ at every large order $N$.**
-   Suppose a finitary asymptotic argument proves a density bound $\lvert E(G(\Gamma)) \rvert / \binom{N}{3} \ge \frac{4}{9} - \frac{C}{N}$ for some constant $C > 0$. Multiplying by $\binom{N}{3} = \frac{1}{6}N^3 - \frac{1}{2}N^2 + \frac{1}{3}N$ and subtracting from $\varphi(N)$ yields, in all three residue classes,
+### Uniform independent blow-ups
 
-   ```math
-   \varphi(N) - \left(\frac{4}{9} - \frac{C}{N}\right)\binom{N}{3}
-   = \left(\frac{C}{6} - \frac{1}{9}\right) N^2 + O(N).
-   ```
+Because the class of $\vec{C}_4$-free oriented graphs is closed under independent blow-ups (pullbacks), any asymptotic density theorem $\limsup \lvert\mathrm{FDF}\rvert / \binom{m}{3} \le 5/9$ has an exact finite consequence at every order $N$. Replace each vertex of $\Gamma$ by $k$ independent twins, preserving every arc between corresponding classes. The resulting graph $\Gamma[k]$ remains induced-$`\vec{C}_4`$-free. Triples using three original vertices contribute $k^3 F$, and each original arc $u \to v$ contributes $k\binom{k}{2}$ additional triples using two copies of its tail $u$ and one copy of its head $v$ (forming an in-star in $\mathrm{FDF}$, whereas two copies of the head yield out-degree $2$ and are excluded). Hence
 
-   Whenever $C > \frac{2}{3}$, the leading coefficient $\frac{C}{6} - \frac{1}{9}$ is **strictly positive**. In Bettens's Lean witness (`FdF/Assembly.lean`, see [`docs/bettens-comparison.md`](bettens-comparison.md)), the explicit $1/N$ constant is $C = \lvert K \rvert + 2{,}995{,}200 + 2 \approx 2.68 \times 10^9$ — and even if $C$ were reduced to $1$, the bound would still sit $\frac{1}{18}N^2 + O(N)$ edges **below** $\varphi(N)$. Consequently, an asymptotic density theorem does not even imply $\lvert E(G(\Gamma)) \rvert \ge \varphi(N)$ for large $N$: any sequence of $\vec{C}_4$-free oriented graphs with $\lvert E(G(\Gamma_N)) \rvert = \varphi(N) - cN^2$ ($c > 0$) has asymptotic edge density $\frac{4}{9} - o(1)$, is indistinguishable from an extremizer in the limit algebra $`\mathrm{Hom}^+(\mathcal{A}_0[T_{\mathrm{FDF}}], \mathbb{R})`$, and yet would be a counterexample to Turán's exact conjecture $f(N) = \varphi(N)$ at every order $N$.
-2. **No coverage of finite orders.**
-   Because flag algebras operate on convergent graph sequences ($N \to \infty$), an asymptotic proof provides no exact edge-count bound at any fixed finite order $N$ below an astronomical threshold $N_{\mathrm{B}}(\varepsilon)$. Even an asymptotic exact-stability theorem valid for $N \ge N_0$ would still leave all orders $N < N_0$ open as potential finite counterexamples to $f(N) = \varphi(N)$.
-3. **Sensitivity to single-triple integrality and structural obstructions.**
-   Proving $\lvert E(G(\Gamma)) \rvert \ge \varphi(N)$ at every $N \ge 0$ requires controlling exact discrete parity, out-degree dispersion, and single-triple losses — phenomena invisible at the $o(N^3)$ scale of flag-algebra limits. For example, among the ten algebraically admissible complete tripartite shadows for $N \ge 7$, our exact classification ([`MultipartiteRealizability.lean`](../lean/FonDerFlaassV2/MultipartiteRealizability.lean)) shows that the two excluded shadows $(1,1,-2)$ and $(2,-2,-2)$ miss the exact bound $\varphi(N)$ by precisely **one triple** and **two triples**, respectively — an $O(1)$-edge obstruction on $N$ vertices that vanishes completely in asymptotic density.
+```math
+\lvert\mathrm{FDF}(\Gamma[k])\rvert = k^3 F + M k \binom{k}{2}.
+```
+
+Applying Bettens's asymptotic theorem to $\Gamma[k]$ and letting $k \to \infty$ gives the universal finite inequality
+
+```math
+2F + M \le \frac{5}{27} N^3
+```
+
+at every order $N \ge 0$ (the same weighted Lagrangian appears in Phan's 2025 treatment of the $7/16$ bound). Setting $\Delta = \lfloor N^2/3 \rfloor - M$, the signed difference between this upper bound on $2F$ and the exact target $B_N$ is
+
+```math
+\frac{5}{27}N^3 - M - B_N = \begin{cases}
+\Delta, & N \equiv 0 \pmod{3}, \\
+\Delta + (6N - 1)/27, & N \equiv 1 \pmod{3}, \\
+\Delta + (6N + 1)/27, & N \equiv 2 \pmod{3}.
+\end{cases}
+```
+
+Because both $2F$ and $B_N$ are even integers, a residual strictly below $2$ suffices to imply $2F \le B_N$. Thus:
+
+* **At $N = 3k$ in the dense regime ($M \ge 3k^2 - 1$):** the uniform blow-up inequality already implies the exact upper bound $2F \le B_{3k}$ (while our Proposition 9.2 proves $2F \le B_N$ across all three residue classes for $M \ge \lfloor N^2/3 \rfloor$ without assuming $\vec{C}_4$-freeness and characterizes equality).
+* **In non-divisible dense orders ($N = 3k+1, 3k+2$ at $M = \lfloor N^2/3 \rfloor$):** the uniform blow-up inequality leaves a linear allowance of $\lfloor (6N \mp 1)/54 \rfloor$ triples.
+* **In sparser shadows ($M < N^2/3$):** the scalar comparison $2F + M \le \frac{5}{27}N^3$ leaves an allowance of $\frac{1}{3}N^2 - M + O(N)$ in doubled counts (for example, $N^2/12 + O(N)$ in doubled counts at $M = N^2/4$).
+
+### Direct density comparisons and certificate margins
+
+For a fixed density lower bound $\lvert E(G(\Gamma)) \rvert / \binom{N}{3} \ge \frac{4}{9} - \frac{C}{N}$ applied directly at order $N$, multiplying by $\binom{N}{3}$ and subtracting from $\varphi(N)$ yields
+
+```math
+\varphi(N) - \left(\frac{4}{9} - \frac{C}{N}\right)\binom{N}{3}
+= \left(\frac{C}{6} - \frac{1}{9}\right) N^2 + O(N),
+```
+
+which falls quadratically below $\varphi(N)$ whenever $C > 2/3$. That calculation applies strictly to a fixed direct estimate of that form: blow-ups and stronger intermediate inequalities yield substantially sharper finite consequences. In particular, as derived in [`docs/bettens-comparison.md`](bettens-comparison.md), retaining the strict margins already present in Bettens's archived order-six and 207-piece bridge certificates yields
+
+```math
+2F \le \frac{5}{27}N^3 - \frac{1}{3}N^2 + 42N
+```
+
+for every order $N$, which already recovers the optimal leading density correction $2/(3N)$ while leaving a linear $O(N)$ allowance in the finite triple count.
+
+### What the exact theorem and structural results add
+
+Our Theorem 1.1 establishes the exact integer inequality $\lvert E(G(\Gamma)) \rvert \ge \varphi(N)$ at every order $N \ge 0$ across all three residue classes, together with attainment by balanced cyclic orientations. The structural theorems in Section 9 further classify equality in the dense and complete-multipartite regimes—including sharp single-triple and two-triple obstructions on the excluded complete tripartite shadows $(1,1,-2)$ and $(2,-2,-2)$—via a unified combinatorial proof formalized in Lean 4 without flag algebras or SDP certificates.
 
 ---
 
@@ -147,8 +184,8 @@ This exact expansion exposes three independent mathematical reasons why an asymp
 | Problem statement | Source | What it rules out | Status and resolution |
 |---|---|---|---|
 | **Turán's general $(3,4)$-problem** ($f(N) = \varphi(N)$ for all $N$; $`\pi_{\min}(I_4^3) = 4/9`$) | Turán (1941, 1961) | Counterexamples among *all* $(3,4)$-graphs | **Open** |
-| **Razborov's asymptotic Fon-Der-Flaass conjecture** ($`\pi_{\mathrm{FDF}}(\rho_3) \ge 4/9`$, i.e., density at least $`\frac{4}{9} - o(1)`$) | Razborov (2010 `arXiv:1008.4707`, Conjecture 2; 2011) | Asymptotic FDF counterexamples with density $< 4/9$ | **Resolved** by Bettens (Nov 2026, flag-algebra SDP + Lean 4); also an immediate corollary of Huang (Dec 2026) with sharp $1/N$ constant $2/3$ |
-| **Original 1988 exact Fon-Der-Flaass problem** ($\lvert E(G(\Gamma)) \rvert \ge \varphi(N)$ for every $N \ge 0$, across $3k, 3k+1, 3k+2$) | Fon-Der-Flaass (1988, *Mat. Zametki* 44:4, pp. 546 & 550) | **All** counterexamples — finite or asymptotic — to Turán's exact conjecture $f(N) = \varphi(N)$ in the FDF class | **Resolved for the first time by this work** (Huang, Dec 2026, exact all-order combinatorial proof + zero-`native_decide` Lean 4 formalization); *not* implied by Bettens (Nov 2026) |
+| **Razborov's asymptotic Fon-Der-Flaass conjecture** ($`\pi_{\mathrm{FDF}}(\rho_3) \ge 4/9`$, i.e., density at least $`\frac{4}{9} - o(1)`$) | Razborov (2010 `arXiv:1008.4707`, Conjecture 2; 2011) | Asymptotic FDF counterexamples with density $< 4/9$ (and implies $2F + M \le \frac{5}{27}N^3$ via uniform blow-ups) | **Proved** by Bettens (Nov 2026, flag-algebra SDP + Lean 4); also recovered as an immediate corollary of Huang (Dec 2026) |
+| **Original 1988 exact Fon-Der-Flaass problem** ($\lvert E(G(\Gamma)) \rvert \ge \varphi(N)$ for every $N \ge 0$, across $3k, 3k+1, 3k+2$) | Fon-Der-Flaass (1988, *Mat. Zametki* 44:4, pp. 546 & 550) | **All** counterexamples — finite or asymptotic — to Turán's exact conjecture $f(N) = \varphi(N)$ in the FDF class | **Exact all-order bound, attainment, and finite structural classification proved** by Huang (Dec 2026, unified combinatorial proof + zero-`native_decide` Lean 4 formalization) |
 
 ---
 

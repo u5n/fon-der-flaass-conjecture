@@ -349,9 +349,9 @@
   },
   "paper": {
     "pages": 29,
-    "pdf_sha256": "02f7e07600294ea8d96eeb724764396ca100c1bb56423d9ce7975e74c81e7958",
+    "pdf_sha256": "825bad1e15feffde67d8432d24966b2abded44551cf2e412eb833542754a7356",
     "sources": {
-      "main.tex": "5145e36c5095a423da0c10c11a30d16e29761877f30b4f69bad7561f79877b92",
+      "main.tex": "4ed8d3416d7d984e4702cac349f03dc33c96836525cf6072773852450fa78a21",
       "references.bib": "e3c8fbc0b1f5e71445ef014c5686ceff9f3beae9b20b5d6b8b8554882aad9cf1"
     },
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
@@ -360,11 +360,11 @@
     "source_date_epoch": 1797897600,
     "arxiv": {
       "path": "arxiv-submission-v2.tar.gz",
-      "sha256": "c68492d63b9e0ba81aa101192484c09e0b878673790b7a7dbe495d497dd320df",
+      "sha256": "41526b068135e82919c62dbebc27535e51fcec60abcce5d165d3c56c728550d4",
       "files": {
         "main.tex": {
-          "bytes": 113388,
-          "sha256": "5145e36c5095a423da0c10c11a30d16e29761877f30b4f69bad7561f79877b92"
+          "bytes": 113770,
+          "sha256": "4ed8d3416d7d984e4702cac349f03dc33c96836525cf6072773852450fa78a21"
         },
         "main.bbl": {
           "bytes": 2440,

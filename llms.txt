@@ -25,8 +25,8 @@ Historical sign/orientation convention note:
 
 Scope boundary and historical distinction (1988 exact vs. 2010 asymptotic):
 - On p. 546 of Fon-Der-Flaass (1988, Mat. Zametki 44:4, 546-550; Math. Notes 44:4, 781-783), Turan's conjecture is stated in its exact finite all-order form f(N) = phi(N) across all three residue classes N = 3n, 3n+1, 3n+2, and p. 550 asks whether his construction can produce a counterexample to it.
-- In 2010-2011 (arXiv:1008.4707, p. 4 & Footnote 1), Razborov renamed and recast this question in flag algebras as the asymptotic "Fon-der-Flaass conjecture" (density >= 4/9 - o(1)). Bettens (Nov 2026, doi:10.5281/zenodo.24508905) proved Razborov's asymptotic conjecture, which leaves an Omega(N^2) edge deficit below phi(N) for any 1/N constant C > 2/3 and does not resolve the exact finite bound |H(Gamma)| >= phi(N).
-- This work is the first to resolve the exact finite optimum |H(Gamma)| >= phi(N) for every N >= 0 over the entire Fon-Der-Flaass class of C4-free oriented graphs (and implies Razborov's asymptotic bound with sharp 1/N constant 2/3). See `docs/historical-note.md`.
+- In 2010-2011 (arXiv:1008.4707, p. 4 & Footnote 1, Conjecture 2), Razborov formulated the asymptotic "Fon-der-Flaass conjecture" (density >= 4/9 - o(1)), which Bettens (Nov 2026, doi:10.5281/zenodo.24508905) proved. Applying Bettens's asymptotic theorem to uniform independent blow-ups implies the finite inequality 2|FDF(Gamma)| + M <= 5*N^3/27 (where M is the arc count); at N = 3n the signed difference from B_N is 3*n^2 - M before integer rounding, and retaining the margins in Bettens's certificates reduces the universal finite-count allowance to O(N).
+- This work (Huang, Dec 2026) determines the exact integer optimum |H(Gamma)| >= phi(N) for every N >= 0 with attainment, proves finite stability and extremal classification results, and gives a unified combinatorial proof formalized in Lean 4. See `docs/historical-note.md` and `docs/bettens-comparison.md`.
 - The general 1941 Turan (3,4)-problem for arbitrary K_4^(3)-free 3-uniform hypergraphs remains open.
 
 ## 2. Main Theorems and Paper-to-Lean Map
@@ -103,7 +103,7 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
 - `paper/blueprint.md`: Full dependency graph and section-to-Lean map for all 131 modules
 - `Audit.lean`: Standalone zero-custom-predicate statement restatement and axiom audit
 - `verification.json` & `sources.json`: Machine-readable verification logs, SHA-256 digests, and module inventory
-- `docs/historical-note.md`: Primary-source textual archaeology of Fon-Der-Flaass (1988, Mat. Zametki 44:4, pp. 546-550) vs. Razborov's 2010-2011 asymptotic reformulation and why asymptotic density bounds do not resolve the exact finite problem
+- `docs/historical-note.md`: Primary-source textual history of Fon-Der-Flaass (1988, Mat. Zametki 44:4, pp. 546-550), Razborov's 2010-2011 asymptotic reformulation, and the finite implications of independent blow-ups
 - `docs/bettens-comparison.md`: Primary-source comparison with Bettens (2026, doi:10.5281/zenodo.24508905)
 
 ## 5. Canonical BibTeX
