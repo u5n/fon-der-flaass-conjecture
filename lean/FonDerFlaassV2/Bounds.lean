@@ -10,6 +10,23 @@ namespace FonDerFlaassV2
 def FDF (N : ℕ) (G : Fin N → Fin N → Prop) : Finset (Finset (Fin N)) :=
   Fdf.globalFDF G univ
 
+/-- On three distinct vertices the defining conditions are three adjacency
+tests and three exclusions of a pair of outgoing arcs. -/
+theorem globalGood_triple_iff {V : Type} [DecidableEq V] {G : V → V → Prop}
+    (ho : Fdf.oriented G)
+    {x y z : V} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
+    Fdf.globalGood G {x, y, z} ↔
+    (Fdf.adj G x y ∨ Fdf.adj G x z) ∧ (Fdf.adj G y x ∨ Fdf.adj G y z) ∧
+    (Fdf.adj G z x ∨ Fdf.adj G z y) ∧
+    ¬ (G x y ∧ G x z) ∧ ¬ (G y x ∧ G y z) ∧ ¬ (G z x ∧ G z y) := by
+  simp [Fdf.globalGood, Fdf.adj, ho.1, hxy, hxz, hyz, Ne.symm hxy, Ne.symm hxz,
+    Ne.symm hyz]
+  constructor
+  · rintro ⟨⟨p1, p2, p3⟩, ⟨q1, _⟩, ⟨q2, _⟩, q3, _⟩
+    exact ⟨p1, p2, p3, q1, q2, q3⟩
+  · rintro ⟨p1, p2, p3, q1, q2, q3⟩
+    exact ⟨⟨p1, p2, p3⟩, ⟨q1, fun h k => q1 k h⟩, ⟨q2, fun h k => q2 k h⟩, q3, fun h k => q3 k h⟩
+
 def fdfExactBound2 (N : ℕ) : ℕ :=
   let n := N / 3
   match N % 3 with

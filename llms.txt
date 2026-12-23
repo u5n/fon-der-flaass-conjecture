@@ -92,7 +92,7 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
 - Modules: 131 total (75 frozen v1.0.0 modules under `lean/Conjectures/` + 56 v2 modules under `lean/FonDerFlaassV2/`; 0 warnings in all v2 modules)
 - Method: Unified all-order combinatorial inequalities across all three residue classes s in {0, 1, 2} (analytic closure for r >= 15; Lean kernel reduction `decide +kernel` for the 39 pairs 2 <= r <= 14, zero manual exceptions); NO flag algebras, NO SDP certificates, NO `native_decide`, NO `sorry`/`admit`/`axiom`/`unsafe`/`partial`
 - Audited declarations (`--trust=0`): 32 total (29 in `Audit.lean` + 3 in `Corollaries.lean`), all depending strictly on `[propext, Classical.choice, Quot.sound]`
-- Independent kernel replay: 44 exported targets (10,664 theorem records) accepted by `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,817 declarations)
+- Independent kernel replay: 44 exported targets (10,605 theorem records) accepted by `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,759 declarations)
 
 ## 4. Key Files to Read
 

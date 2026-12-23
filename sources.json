@@ -10,8 +10,8 @@
   },
   "v2_extension": {
     "modules": 56,
-    "lines": 11888,
-    "bytes": 563068
+    "lines": 11402,
+    "bytes": 532824
   },
   "total_modules": 131,
   "mathlib_imports": [
@@ -872,9 +872,9 @@
     {
       "path": "lean/FonDerFlaassV2/BalancedRepresentation.lean",
       "group": "v2_extension",
-      "lines": 1895,
-      "bytes": 98779,
-      "sha256": "9bbba736665917202c0589c88f7a155b342c18a6bfe9d713ae848763b11f89ee",
+      "lines": 1503,
+      "bytes": 76757,
+      "sha256": "b72cb49be0f63ca6484df1aaa5bc4982f64c95381345e7fbb47640f291801950",
       "imports": [
         "FonDerFlaassV2.MultipartiteRealizability"
       ]
@@ -882,9 +882,9 @@
     {
       "path": "lean/FonDerFlaassV2/Bounds.lean",
       "group": "v2_extension",
-      "lines": 68,
-      "bytes": 2047,
-      "sha256": "2238c2031b4e8b7ee8f8b737efa6d7fb10bc89f5cb9d92a97fe3f0ba2861662e",
+      "lines": 85,
+      "bytes": 2964,
+      "sha256": "f6f85148557cdce2f2eeca866b9350420d4828662240c9835458d5ad7a9d6de8",
       "imports": [
         "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.GlobalCount"
       ]
@@ -955,9 +955,9 @@
     {
       "path": "lean/FonDerFlaassV2/Cover.lean",
       "group": "v2_extension",
-      "lines": 97,
-      "bytes": 4538,
-      "sha256": "77cf6e55c15c00b0308b5cb152fc876a1c6e61427d2172dfcf38e23a1d222602",
+      "lines": 74,
+      "bytes": 3491,
+      "sha256": "1f67a93b5be3df1ddb6a6723b886ee603140b0fd684f40abd3fe08de8278fcec",
       "imports": [
         "FonDerFlaassV2.Complement"
       ]
@@ -1060,9 +1060,9 @@
     {
       "path": "lean/FonDerFlaassV2/MultipartiteClassification.lean",
       "group": "v2_extension",
-      "lines": 526,
-      "bytes": 26225,
-      "sha256": "b2c651f352368a732e9bfaa8c9cd7e3b02b870e31bdb035e6d4694ecf16c839f",
+      "lines": 525,
+      "bytes": 26189,
+      "sha256": "55c0f75e2ef2e6be11f7f07a80267971e753ac439615a285d90b47d30e4d3743",
       "imports": [
         "FonDerFlaassV2.ShiftedDeficit",
         "FonDerFlaassV2.Nesting",
@@ -1073,9 +1073,9 @@
     {
       "path": "lean/FonDerFlaassV2/MultipartiteRealizability.lean",
       "group": "v2_extension",
-      "lines": 1521,
-      "bytes": 82694,
-      "sha256": "f65193f73f041c2344f40dfd69e933cd3f805099438769f5d7d68375e905edbc",
+      "lines": 1399,
+      "bytes": 72744,
+      "sha256": "d794ee912cce67f95af6533fd81008eab01d2aa234dae907f57c41ad220f06ef",
       "imports": [
         "FonDerFlaassV2.MultipartiteClassification",
         "Mathlib.Logic.Equiv.Fin.Basic"
@@ -1109,9 +1109,9 @@
     {
       "path": "lean/FonDerFlaassV2/Nonuniqueness.lean",
       "group": "v2_extension",
-      "lines": 375,
-      "bytes": 18110,
-      "sha256": "356f6f2ec15a4a972ac43dcd45b9fc489e174c49b9213fad69a3bd4477bcae33",
+      "lines": 370,
+      "bytes": 17816,
+      "sha256": "886f54b32356454e1fedb0667747c5189b87ea999292ee68f1d5af84cf1eb597",
       "imports": [
         "FonDerFlaassV2.Construction"
       ]
@@ -1144,9 +1144,9 @@
     {
       "path": "lean/FonDerFlaassV2/ShiftedCheck.lean",
       "group": "v2_extension",
-      "lines": 66,
-      "bytes": 2404,
-      "sha256": "8b418e972d89a728658cfcbbe6e2de3e171710d0e58dc8807be6b6b88bb39ccf",
+      "lines": 90,
+      "bytes": 3470,
+      "sha256": "4c400f0753deedbb54c2ce21adbe9d8a39878d2b1eedeeffab055ceb4e0eb509",
       "imports": [
         "Conjectures.TuranHypergraphs.TargetFonDerFlaassConjecture.Basic"
       ]
@@ -1215,9 +1215,9 @@
     {
       "path": "lean/FonDerFlaassV2/ShiftedFinite.lean",
       "group": "v2_extension",
-      "lines": 225,
-      "bytes": 9947,
-      "sha256": "4d915a5b192cc9535ec9b7d1eaf86fa3cf888514bef073405fe89d74a8bb59c9",
+      "lines": 242,
+      "bytes": 11099,
+      "sha256": "d37fc1a92743a005f87a4c5e9c46039965cba9630b34ff552ae3da55200ba623",
       "imports": [
         "FonDerFlaassV2.ShiftedNumbers"
       ]
@@ -1250,9 +1250,9 @@
     {
       "path": "lean/FonDerFlaassV2/ShiftedMiddle.lean",
       "group": "v2_extension",
-      "lines": 101,
-      "bytes": 4457,
-      "sha256": "31c32ec361dd48687141e62428b63f4851443c5c0f7aa95ce3eb177558595807",
+      "lines": 100,
+      "bytes": 4421,
+      "sha256": "1bd9755b48a1bbf52ce9bcb64cb71389c6ebff9113310cde6374a5f75174355d",
       "imports": [
         "FonDerFlaassV2.ShiftedFinite",
         "FonDerFlaassV2.ShiftedDeletion",
@@ -1290,11 +1290,10 @@
       "path": "lean/FonDerFlaassV2/ShiftedNumbers.lean",
       "group": "v2_extension",
       "lines": 14,
-      "bytes": 467,
-      "sha256": "1f157d2c974dd311b963890e3b558192d89931ed88a84c26fd82ecd05943d0b5",
+      "bytes": 473,
+      "sha256": "a355e871322b448f1a0f03fe1be7e7c508f8c530695f5274354d7f6a33724e20",
       "imports": [
-        "FonDerFlaassV2.ShiftedCheck",
-        "Mathlib.Tactic.IntervalCases"
+        "FonDerFlaassV2.ShiftedCheck"
       ]
     },
     {

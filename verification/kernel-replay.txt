@@ -2,7 +2,7 @@ Lean kernel replay for the all-order Fon-Der-Flaass proof
 
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Project Lean sources SHA-256  5e919a55b85f50db1e059d9129898a34c7326f86af5b7eea8d38d9886260b02b
+Project Lean sources SHA-256  048a98e16f2d404b024e7bdcc34b1d509a6627c59afa1a2435c25088099042a2
 
 Run these commands in the project root with the pinned dependencies.
 The export uses byte-preserving stdout redirection in a POSIX shell.
@@ -57,22 +57,22 @@ lake env leanexport Audit Corollaries -- \
   FonDerFlaassV2.turan34ExactLowerBound_mul3_add2 \
   FonDerFlaassV2.transferVertex_FDF_eq > .lake/proof.ndjson
 
-Started 2026-12-21T20:28:49+00:00    Elapsed 33.96 s    Exit 0
+Started 2026-12-23T10:40:26+00:00    Elapsed 11.61 s    Exit 0
 Export format 3.1.0
-Export bytes  176378403
-Export SHA-256  a34f3994ee3364b7da833e543fe96e32256e32631149a1b2854cf2dccf230745
-All 44 targets appear among 10664 theorem records.
+Export bytes  168969048
+Export SHA-256  b1543b6e8252bfc1add4076dd518ca2b1990e5d5f1c46455c6fe5aa5f50c4b9f
+All 44 targets appear among 10605 theorem records.
 The complete list of axiom records is propext, Quot.sound, Classical.choice.
 
 leanchecker --from-export .lake/proof.ndjson
-Started 2026-12-21T20:29:34+00:00    Elapsed 147.8 s    Exit 0
+Started 2026-12-23T10:40:37+00:00    Elapsed 59.65 s    Exit 0
 Lean default kernel accepts the solution
 
 leanchecker-paranoid --from-export .lake/proof.ndjson
-Started 2026-12-21T20:32:02+00:00    Elapsed 168.89 s    Exit 0
+Started 2026-12-23T10:40:37+00:00    Elapsed 68.92 s    Exit 0
 Lean default kernel accepts the solution
 
 con-ron --verified .lake/proof.ndjson
-Started 2026-12-21T20:34:51+00:00    Elapsed 36.81 s    Exit 0
+Started 2026-12-23T10:40:37+00:00    Elapsed 22.37 s    Exit 0
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: accepted 14817 declarations (--verified)
+con-ron: accepted 14759 declarations (--verified)

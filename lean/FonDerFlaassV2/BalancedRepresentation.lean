@@ -194,22 +194,27 @@ theorem transferVertex_classes {G : Fin N → Fin N → Prop} {X Y Z : Finset (F
       have hc := congrArg (fun S => v ∈ S) (ht.2.2.2.2.2 u huZ)
       simpa [coordClass] using hc
 
+/-- The incoming neighbours of an eligible vertex form exactly the class `Z`. -/
+private theorem TransferEligible.incoming_iff {G : Fin N → Fin N → Prop}
+    {X Y Z : Finset (Fin N)} {x u : Fin N}
+    (he : TransferEligible G X Y Z x) (ho : oriented G) : G u x ↔ u ∈ Z := by
+  obtain ⟨ht, hx, hY, hZ⟩ := he
+  refine ⟨fun hux => ?_, hZ u⟩
+  have hm : u ∈ X ∪ Y ∪ Z := ht.1 ▸ mem_univ u
+  rcases mem_union.mp hm with h | h
+  · rcases mem_union.mp h with h | h
+    · exact (ht.indepA h hx (.inl hux)).elim
+    · exact (ho.2 _ _ (hY u h) hux).elim
+  exact h
+
 private theorem transferVertex_no_c4_at_x {G : Fin N → Fin N → Prop} {X Y Z : Finset (Fin N)}
     {x b d : Fin N} (ho : oriented G) (he : TransferEligible G X Y Z x)
     (hxb : x ≠ b) (hxd : x ≠ d)
     (g1 : transferVertex G X x x b) (g4 : transferVertex G X x d x)
     (nbd : ¬transferVertex G X x b d) (ndb : ¬transferVertex G X x d b) : False := by
-  have ⟨ht, hxX, hxY, _⟩ := he
   simp only [transferVertex, ite_true] at g1
   simp only [transferVertex, hxd.symm, ite_false, ite_true] at g4
-  have hdZ : d ∈ Z := by
-    have hdU : d ∈ X ∪ Y ∪ Z := by rw [← ht.1]; exact mem_univ d
-    rcases mem_union.mp hdU with hdXY | hdZ
-    · rcases mem_union.mp hdXY with hdX | hdY
-      · exact False.elim (ht.indepA hdX hxX (.inl g4))
-      · exact False.elim (ho.2 x d (hxY d hdY) g4)
-    · exact hdZ
-  have hadj : adj G b d := ht.adjAC g1.1 hdZ
+  have hadj := he.1.adjAC g1.1 ((he.incoming_iff ho).mp g4)
   rcases hadj with hbd | hdb
   · exact nbd (by simp [transferVertex, hxb.symm, hxd.symm, hbd])
   · exact ndb (by simp [transferVertex, hxb.symm, hxd.symm, hdb])
@@ -229,440 +234,55 @@ theorem transferVertex_clean {G : Fin N → Fin N → Prop} {X Y Z : Finset (Fin
   simp only [transferVertex, ha, hb, hc', hd, ite_false] at g1 g2 g3 g4 n1 n2 n3 n4
   exact hc ⟨a, b, c, d, hab, hac, had, hbc, hbd, hcd, g1, g2, g3, g4, n1, n2, n3, n4⟩
 
-/-- The single-vertex transfer move preserves the *entire labelled triple set*
-`FDF N G` (not merely its cardinality). -/
+/-- At `x` the transfer exchanges outgoing arcs with nonedges. All incoming
+arcs and the relation between the other two vertices stay fixed. -/
+private theorem transferVertex_triple {G : Fin N → Fin N → Prop}
+    {X Y Z : Finset (Fin N)} {x u v : Fin N}
+    (ho : oriented G) (he : TransferEligible G X Y Z x)
+    (hxu : x ≠ u) (hxv : x ≠ v) (huv : u ≠ v) :
+    globalGood (transferVertex G X x) {x, u, v} ↔ globalGood G {x, u, v} := by
+  have part (w : Fin N) : w ∈ X ↔ ¬ adj G x w := by
+    rw [← he.1.2.2.2.1 x he.2.1]
+    simp [coordClass]
+  have same : adj G u v ∨ (G u x ↔ G v x) := by
+    refine or_iff_not_imp_left.mpr fun h => ?_
+    rw [he.incoming_iff ho, he.incoming_iff ho]
+    constructor
+    · intro hu
+      rw [← he.1.2.2.2.2.2 u hu]
+      exact mem_filter.mpr ⟨mem_univ _, h⟩
+    · intro hv
+      rw [← he.1.2.2.2.2.2 v hv]
+      exact mem_filter.mpr ⟨mem_univ _, fun h' => h h'.symm⟩
+  have hu := ho.2 x u
+  have hv := ho.2 x v
+  rw [globalGood_triple_iff (transferVertex_oriented ho he) hxu hxv huv,
+    globalGood_triple_iff ho hxu hxv huv]
+  simp only [adj, transferVertex, hxu.symm, hxv.symm, ite_false, ite_true,
+    ne_eq, not_false_eq_true, and_true, part] at same ⊢
+  grind only
+
+/-- A transfer preserves every labelled triple. -/
 theorem transferVertex_FDF_eq {G : Fin N → Fin N → Prop} {X Y Z : Finset (Fin N)} {x : Fin N}
     (ho : oriented G) (he : TransferEligible G X Y Z x) :
     FDF N (transferVertex G X x) = FDF N G := by
-  have ⟨ht, hxX, hxY, hZx⟩ := he
-  have hpart : ∀ w : Fin N, w ∈ X ∨ w ∈ Y ∨ w ∈ Z := by
-    intro w
-    have hw : w ∈ X ∪ Y ∪ Z := by rw [← ht.1]; exact mem_univ w
-    rcases mem_union.mp hw with hXY | hZ
-    · rcases mem_union.mp hXY with hX | hY
-      · exact Or.inl hX
-      · exact Or.inr (Or.inl hY)
-    · exact Or.inr (Or.inr hZ)
-  let G' := transferVertex G X x
-  have ho' := transferVertex_oriented ho he
-  -- Helper: test `globalGood` on a triple `{x, u, v}`
-  have htriple : ∀ u v : Fin N, x ≠ u → x ≠ v → u ≠ v →
-      (globalGood G' {x, u, v} ↔ globalGood G {x, u, v}) := by
-    intro u v hxu hxv huv
-    have hux : u ≠ x := hxu.symm
-    have hvx : v ≠ x := hxv.symm
-    have hvu : v ≠ u := huv.symm
-    have hG'_uv : G' u v ↔ G u v := by simp [G', transferVertex, hux, hvx]
-    have hG'_vu : G' v u ↔ G v u := by simp [G', transferVertex, hux, hvx]
-    have hG'_ux : G' u x ↔ G u x := by simp [G', transferVertex, hux]
-    have hG'_vx : G' v x ↔ G v x := by simp [G', transferVertex, hvx]
-    have hG'_xu : G' x u ↔ u ∈ X := by simp [G', transferVertex, hux]
-    have hG'_xv : G' x v ↔ v ∈ X := by simp [G', transferVertex, hvx]
-    -- Determine all 6 arc booleans in `G` and `G'` by parts of `u` and `v`
-    have hno_xx : ∀ (R : Fin N → Fin N → Prop), oriented R → ∀ w, ¬R w w := fun _ hR => hR.1
-    rcases hpart u with huX | huY | huZ <;> rcases hpart v with hvX | hvY | hvZ
-    · -- `u, v ∈ X`: excluded in both (isolated in `G`, out-degree 2 at `x` in `G'`)
-      have h1 : ¬G x u := fun h => ht.indepA hxX huX (.inl h)
-      have h2 : ¬G u x := fun h => ht.indepA huX hxX (.inl h)
-      have h3 : ¬G x v := fun h => ht.indepA hxX hvX (.inl h)
-      have h4 : ¬G v x := fun h => ht.indepA hvX hxX (.inl h)
-      constructor
-      · intro hg; exact absurd (hg.2 x (by simp) u (by simp) v (by simp)
-          (hG'_xu.mpr huX) (hG'_xv.mpr hvX)) huv
-      · intro hg
-        obtain ⟨w, hw, hxw | hwx⟩ := hg.1 x (by simp)
-        simp only [mem_insert, mem_singleton] at hw
-        rcases hw with rfl | rfl | rfl
-        · exact False.elim (ho.1 _ hxw)
-        · exact False.elim (h1 hxw)
-        · exact False.elim (h3 hxw)
-        simp only [mem_insert, mem_singleton] at hw
-        rcases hw with rfl | rfl | rfl
-        · exact False.elim (ho.1 _ hwx)
-        · exact False.elim (h2 hwx)
-        · exact False.elim (h4 hwx)
-    · -- `u ∈ X, v ∈ Y`: included in both (in-star or directed path)
-      have h1 : ¬G x u := fun h => ht.indepA hxX huX (.inl h)
-      have h2 : ¬G u x := fun h => ht.indepA huX hxX (.inl h)
-      have h3 : G x v := hxY v hvY
-      have h4 : ¬G v x := ho.2 x v h3
-      have h5 : G' x u := hG'_xu.mpr huX
-      have h6 : ¬G' u x := fun h => h2 (hG'_ux.mp h)
-      have h7 : ¬G' x v := fun h => disjoint_left.mp ht.2.1 (hG'_xv.mp h) hvY
-      have h8 : ¬G' v x := fun h => h4 (hG'_vx.mp h)
-      have hadj : G u v ∨ G v u := ht.adjAB huX hvY
-      constructor <;> intro _
-      · refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-        · simp only [mem_insert, mem_singleton] at hw
-          rcases hw with rfl | rfl | rfl
-          · exact ⟨v, by simp, Or.inl h3⟩
-          · rcases hadj with h | h
-            · exact ⟨v, by simp, Or.inl h⟩
-            · exact ⟨v, by simp, Or.inr h⟩
-          · exact ⟨x, by simp, Or.inr h3⟩
-        · simp only [mem_insert, mem_singleton] at ha hb hc
-          rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-            rcases hc with rfl | rfl | rfl <;>
-            first | rfl | exact False.elim (ho.1 _ hab) | exact False.elim (ho.1 _ hac) |
-              exact False.elim (h1 hab) | exact False.elim (h1 hac) |
-              exact False.elim (h2 hab) | exact False.elim (h2 hac) |
-              exact False.elim (h4 hab) | exact False.elim (h4 hac)
-      · refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-        · simp only [mem_insert, mem_singleton] at hw
-          rcases hw with rfl | rfl | rfl
-          · exact ⟨u, by simp, Or.inl h5⟩
-          · exact ⟨x, by simp, Or.inr h5⟩
-          · rcases hadj with h | h
-            · exact ⟨u, by simp, Or.inr (hG'_uv.mpr h)⟩
-            · exact ⟨u, by simp, Or.inl (hG'_vu.mpr h)⟩
-        · simp only [mem_insert, mem_singleton] at ha hb hc
-          rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-            rcases hc with rfl | rfl | rfl <;>
-            first | rfl | exact False.elim (ho'.1 _ hab) | exact False.elim (ho'.1 _ hac) |
-              exact False.elim (h6 hab) | exact False.elim (h6 hac) |
-              exact False.elim (h7 hab) | exact False.elim (h7 hac) |
-              exact False.elim (h8 hab) | exact False.elim (h8 hac)
-    · -- `u ∈ X, v ∈ Z`: both equivalent to `G u v`
-      have h1 : ¬G x u := fun h => ht.indepA hxX huX (.inl h)
-      have h2 : ¬G u x := fun h => ht.indepA huX hxX (.inl h)
-      have h4 : G v x := hZx v hvZ
-      have h3 : ¬G x v := ho.2 v x h4
-      have h5 : G' x u := hG'_xu.mpr huX
-      have h6 : ¬G' u x := fun h => h2 (hG'_ux.mp h)
-      have h7 : ¬G' x v := fun h => disjoint_left.mp ht.2.2.1 (mem_union_left Y (hG'_xv.mp h)) hvZ
-      have h8 : G' v x := hG'_vx.mpr h4
-      have hadj : G u v ∨ G v u := ht.adjAC huX hvZ
-      have hiff1 : globalGood G' {x, u, v} ↔ G u v := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxu (hg.2 v (by simp) x (by simp) u (by simp) h8 (hG'_vu.mpr h)))
-        · intro huv_g
-          have hvu_ng : ¬G' v u := fun h => ho.2 u v huv_g (hG'_vu.mp h)
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨u, by simp, Or.inl h5⟩
-            · exact ⟨x, by simp, Or.inr h5⟩
-            · exact ⟨x, by simp, Or.inl h8⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho'.1 _ hab) | exact False.elim (ho'.1 _ hac) |
-                exact False.elim (h6 hab) | exact False.elim (h6 hac) |
-                exact False.elim (h7 hab) | exact False.elim (h7 hac) |
-                exact False.elim (hvu_ng hab) | exact False.elim (hvu_ng hac)
-      have hiff2 : globalGood G {x, u, v} ↔ G u v := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxu (hg.2 v (by simp) x (by simp) u (by simp) h4 h))
-        · intro huv_g
-          have hvu_ng : ¬G v u := ho.2 u v huv_g
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨v, by simp, Or.inr h4⟩
-            · exact ⟨v, by simp, Or.inl huv_g⟩
-            · exact ⟨x, by simp, Or.inl h4⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho.1 _ hab) | exact False.elim (ho.1 _ hac) |
-                exact False.elim (h1 hab) | exact False.elim (h1 hac) |
-                exact False.elim (h2 hab) | exact False.elim (h2 hac) |
-                exact False.elim (hvu_ng hab) | exact False.elim (hvu_ng hac)
-      exact hiff1.trans hiff2.symm
-    · -- `u ∈ Y, v ∈ X`: symmetric to `u ∈ X, v ∈ Y`
-      have h1 : G x u := hxY u huY
-      have h2 : ¬G u x := ho.2 x u h1
-      have h3 : ¬G x v := fun h => ht.indepA hxX hvX (.inl h)
-      have h4 : ¬G v x := fun h => ht.indepA hvX hxX (.inl h)
-      have h5 : ¬G' x u := fun h => disjoint_left.mp ht.2.1 (hG'_xu.mp h) huY
-      have h6 : ¬G' u x := fun h => h2 (hG'_ux.mp h)
-      have h7 : G' x v := hG'_xv.mpr hvX
-      have h8 : ¬G' v x := fun h => h4 (hG'_vx.mp h)
-      have hadj : G v u ∨ G u v := ht.adjAB hvX huY
-      constructor <;> intro _
-      · refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-        · simp only [mem_insert, mem_singleton] at hw
-          rcases hw with rfl | rfl | rfl
-          · exact ⟨u, by simp, Or.inl h1⟩
-          · exact ⟨x, by simp, Or.inr h1⟩
-          · rcases hadj with h | h
-            · exact ⟨u, by simp, Or.inl h⟩
-            · exact ⟨u, by simp, Or.inr h⟩
-        · simp only [mem_insert, mem_singleton] at ha hb hc
-          rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-            rcases hc with rfl | rfl | rfl <;>
-            first | rfl | exact False.elim (ho.1 _ hab) | exact False.elim (ho.1 _ hac) |
-              exact False.elim (h2 hab) | exact False.elim (h2 hac) |
-              exact False.elim (h3 hab) | exact False.elim (h3 hac) |
-              exact False.elim (h4 hab) | exact False.elim (h4 hac)
-      · refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-        · simp only [mem_insert, mem_singleton] at hw
-          rcases hw with rfl | rfl | rfl
-          · exact ⟨v, by simp, Or.inl h7⟩
-          · rcases hadj with h | h
-            · exact ⟨v, by simp, Or.inr (hG'_vu.mpr h)⟩
-            · exact ⟨v, by simp, Or.inl (hG'_uv.mpr h)⟩
-          · exact ⟨x, by simp, Or.inr h7⟩
-        · simp only [mem_insert, mem_singleton] at ha hb hc
-          rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-            rcases hc with rfl | rfl | rfl <;>
-            first | rfl | exact False.elim (ho'.1 _ hab) | exact False.elim (ho'.1 _ hac) |
-              exact False.elim (h5 hab) | exact False.elim (h5 hac) |
-              exact False.elim (h6 hab) | exact False.elim (h6 hac) |
-              exact False.elim (h8 hab) | exact False.elim (h8 hac)
-    · -- `u, v ∈ Y`: excluded in both (out-degree 2 at `x` in `G`, isolated in `G'`)
-      have h1 : G x u := hxY u huY
-      have h2 : G x v := hxY v hvY
-      have h5 : ¬G' x u := fun h => disjoint_left.mp ht.2.1 (hG'_xu.mp h) huY
-      have h6 : ¬G' u x := fun h => ho.2 x u h1 (hG'_ux.mp h)
-      have h7 : ¬G' x v := fun h => disjoint_left.mp ht.2.1 (hG'_xv.mp h) hvY
-      have h8 : ¬G' v x := fun h => ho.2 x v h2 (hG'_vx.mp h)
-      constructor
-      · intro hg
-        obtain ⟨w, hw, hxw | hwx⟩ := hg.1 x (by simp)
-        simp only [mem_insert, mem_singleton] at hw
-        rcases hw with rfl | rfl | rfl
-        · exact False.elim (ho'.1 _ hxw)
-        · exact False.elim (h5 hxw)
-        · exact False.elim (h7 hxw)
-        simp only [mem_insert, mem_singleton] at hw
-        rcases hw with rfl | rfl | rfl
-        · exact False.elim (ho'.1 _ hwx)
-        · exact False.elim (h6 hwx)
-        · exact False.elim (h8 hwx)
-      · intro hg; exact absurd (hg.2 x (by simp) u (by simp) v (by simp) h1 h2) huv
-    · -- `u ∈ Y, v ∈ Z`: both equivalent to `G u v`
-      have h1 : G x u := hxY u huY
-      have h2 : ¬G u x := ho.2 x u h1
-      have h4 : G v x := hZx v hvZ
-      have h3 : ¬G x v := ho.2 v x h4
-      have h5 : ¬G' x u := fun h => disjoint_left.mp ht.2.1 (hG'_xu.mp h) huY
-      have h6 : ¬G' u x := fun h => h2 (hG'_ux.mp h)
-      have h7 : ¬G' x v := fun h => disjoint_left.mp ht.2.2.1 (mem_union_left Y (hG'_xv.mp h)) hvZ
-      have h8 : G' v x := hG'_vx.mpr h4
-      have hadj : G u v ∨ G v u := ht.adjBC huY hvZ
-      have hiff1 : globalGood G' {x, u, v} ↔ G u v := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxu (hg.2 v (by simp) x (by simp) u (by simp) h8 (hG'_vu.mpr h)))
-        · intro huv_g
-          have hvu_ng : ¬G' v u := fun h => ho.2 u v huv_g (hG'_vu.mp h)
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨v, by simp, Or.inr h8⟩
-            · exact ⟨v, by simp, Or.inl (hG'_uv.mpr huv_g)⟩
-            · exact ⟨x, by simp, Or.inl h8⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho'.1 _ hab) | exact False.elim (ho'.1 _ hac) |
-                exact False.elim (h5 hab) | exact False.elim (h5 hac) |
-                exact False.elim (h6 hab) | exact False.elim (h6 hac) |
-                exact False.elim (hvu_ng hab) | exact False.elim (hvu_ng hac)
-      have hiff2 : globalGood G {x, u, v} ↔ G u v := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxu (hg.2 v (by simp) x (by simp) u (by simp) h4 h))
-        · intro huv_g
-          have hvu_ng : ¬G v u := ho.2 u v huv_g
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨u, by simp, Or.inl h1⟩
-            · exact ⟨x, by simp, Or.inr h1⟩
-            · exact ⟨x, by simp, Or.inl h4⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho.1 _ hab) | exact False.elim (ho.1 _ hac) |
-                exact False.elim (h2 hab) | exact False.elim (h2 hac) |
-                exact False.elim (h3 hab) | exact False.elim (h3 hac) |
-                exact False.elim (hvu_ng hab) | exact False.elim (hvu_ng hac)
-      exact hiff1.trans hiff2.symm
-    · -- `u ∈ Z, v ∈ X`: both equivalent to `G v u`
-      have h2 : G u x := hZx u huZ
-      have h1 : ¬G x u := ho.2 u x h2
-      have h3 : ¬G x v := fun h => ht.indepA hxX hvX (.inl h)
-      have h4 : ¬G v x := fun h => ht.indepA hvX hxX (.inl h)
-      have h5 : ¬G' x u := fun h => disjoint_left.mp ht.2.2.1 (mem_union_left Y (hG'_xu.mp h)) huZ
-      have h6 : G' u x := hG'_ux.mpr h2
-      have h7 : G' x v := hG'_xv.mpr hvX
-      have h8 : ¬G' v x := fun h => h4 (hG'_vx.mp h)
-      have hadj : G v u ∨ G u v := ht.adjAC hvX huZ
-      have hiff1 : globalGood G' {x, u, v} ↔ G v u := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxv (hg.2 u (by simp) x (by simp) v (by simp) h6 (hG'_uv.mpr h)))
-        · intro hvu_g
-          have huv_ng : ¬G' u v := fun h => ho.2 v u hvu_g (hG'_uv.mp h)
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨v, by simp, Or.inl h7⟩
-            · exact ⟨x, by simp, Or.inl h6⟩
-            · exact ⟨x, by simp, Or.inr h7⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho'.1 _ hab) | exact False.elim (ho'.1 _ hac) |
-                exact False.elim (h5 hab) | exact False.elim (h5 hac) |
-                exact False.elim (h8 hab) | exact False.elim (h8 hac) |
-                exact False.elim (huv_ng hab) | exact False.elim (huv_ng hac)
-      have hiff2 : globalGood G {x, u, v} ↔ G v u := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxv (hg.2 u (by simp) x (by simp) v (by simp) h2 h))
-        · intro hvu_g
-          have huv_ng : ¬G u v := ho.2 v u hvu_g
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨u, by simp, Or.inr h2⟩
-            · exact ⟨x, by simp, Or.inl h2⟩
-            · exact ⟨u, by simp, Or.inl hvu_g⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho.1 _ hab) | exact False.elim (ho.1 _ hac) |
-                exact False.elim (h1 hab) | exact False.elim (h1 hac) |
-                exact False.elim (h4 hab) | exact False.elim (h4 hac) |
-                exact False.elim (huv_ng hab) | exact False.elim (huv_ng hac)
-      exact hiff1.trans hiff2.symm
-    · -- `u ∈ Z, v ∈ Y`: both equivalent to `G v u`
-      have h2 : G u x := hZx u huZ
-      have h1 : ¬G x u := ho.2 u x h2
-      have h3 : G x v := hxY v hvY
-      have h4 : ¬G v x := ho.2 x v h3
-      have h5 : ¬G' x u := fun h => disjoint_left.mp ht.2.2.1 (mem_union_left Y (hG'_xu.mp h)) huZ
-      have h6 : G' u x := hG'_ux.mpr h2
-      have h7 : ¬G' x v := fun h => disjoint_left.mp ht.2.1 (hG'_xv.mp h) hvY
-      have h8 : ¬G' v x := fun h => h4 (hG'_vx.mp h)
-      have hadj : G v u ∨ G u v := ht.adjBC hvY huZ
-      have hiff1 : globalGood G' {x, u, v} ↔ G v u := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxv (hg.2 u (by simp) x (by simp) v (by simp) h6 (hG'_uv.mpr h)))
-        · intro hvu_g
-          have huv_ng : ¬G' u v := fun h => ho.2 v u hvu_g (hG'_uv.mp h)
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨u, by simp, Or.inr h6⟩
-            · exact ⟨x, by simp, Or.inl h6⟩
-            · exact ⟨u, by simp, Or.inl (hG'_vu.mpr hvu_g)⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho'.1 _ hab) | exact False.elim (ho'.1 _ hac) |
-                exact False.elim (h5 hab) | exact False.elim (h5 hac) |
-                exact False.elim (h8 hab) | exact False.elim (h8 hac) |
-                exact False.elim (huv_ng hab) | exact False.elim (huv_ng hac)
-      have hiff2 : globalGood G {x, u, v} ↔ G v u := by
-        constructor
-        · intro hg
-          rcases hadj with h | h
-          · exact h
-          · exact False.elim (hxv (hg.2 u (by simp) x (by simp) v (by simp) h2 h))
-        · intro hvu_g
-          have huv_ng : ¬G u v := ho.2 v u hvu_g
-          refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-          · simp only [mem_insert, mem_singleton] at hw
-            rcases hw with rfl | rfl | rfl
-            · exact ⟨v, by simp, Or.inl h3⟩
-            · exact ⟨x, by simp, Or.inl h2⟩
-            · exact ⟨x, by simp, Or.inr h3⟩
-          · simp only [mem_insert, mem_singleton] at ha hb hc
-            rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-              rcases hc with rfl | rfl | rfl <;>
-              first | rfl | exact False.elim (ho.1 _ hab) | exact False.elim (ho.1 _ hac) |
-                exact False.elim (h1 hab) | exact False.elim (h1 hac) |
-                exact False.elim (h4 hab) | exact False.elim (h4 hac) |
-                exact False.elim (huv_ng hab) | exact False.elim (huv_ng hac)
-      exact hiff1.trans hiff2.symm
-    · -- `u, v ∈ Z`: in-star at `x` in both `G` and `G'`
-      have h2 : G u x := hZx u huZ
-      have h1 : ¬G x u := ho.2 u x h2
-      have h4 : G v x := hZx v hvZ
-      have h3 : ¬G x v := ho.2 v x h4
-      have huv_n : ¬G u v := fun h => ht.indepC huZ hvZ (.inl h)
-      have hvu_n : ¬G v u := fun h => ht.indepC hvZ huZ (.inl h)
-      have h5 : ¬G' x u := fun h => disjoint_left.mp ht.2.2.1 (mem_union_left Y (hG'_xu.mp h)) huZ
-      have h6 : G' u x := hG'_ux.mpr h2
-      have h7 : ¬G' x v := fun h => disjoint_left.mp ht.2.2.1 (mem_union_left Y (hG'_xv.mp h)) hvZ
-      have h8 : G' v x := hG'_vx.mpr h4
-      have huv_n' : ¬G' u v := fun h => huv_n (hG'_uv.mp h)
-      have hvu_n' : ¬G' v u := fun h => hvu_n (hG'_vu.mp h)
-      constructor <;> intro _
-      · refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-        · simp only [mem_insert, mem_singleton] at hw
-          rcases hw with rfl | rfl | rfl
-          · exact ⟨u, by simp, Or.inr h2⟩
-          · exact ⟨x, by simp, Or.inl h2⟩
-          · exact ⟨x, by simp, Or.inl h4⟩
-        · simp only [mem_insert, mem_singleton] at ha hb hc
-          rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-            rcases hc with rfl | rfl | rfl <;>
-            first | rfl | exact False.elim (ho.1 _ hab) | exact False.elim (ho.1 _ hac) |
-              exact False.elim (h1 hab) | exact False.elim (h1 hac) |
-              exact False.elim (huv_n hab) | exact False.elim (huv_n hac) |
-              exact False.elim (hvu_n hab) | exact False.elim (hvu_n hac)
-      · refine ⟨fun w hw => ?_, fun a ha b hb c hc hab hac => ?_⟩
-        · simp only [mem_insert, mem_singleton] at hw
-          rcases hw with rfl | rfl | rfl
-          · exact ⟨u, by simp, Or.inr h6⟩
-          · exact ⟨x, by simp, Or.inl h6⟩
-          · exact ⟨x, by simp, Or.inl h8⟩
-        · simp only [mem_insert, mem_singleton] at ha hb hc
-          rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
-            rcases hc with rfl | rfl | rfl <;>
-            first | rfl | exact False.elim (ho'.1 _ hab) | exact False.elim (ho'.1 _ hac) |
-              exact False.elim (h5 hab) | exact False.elim (h5 hac) |
-              exact False.elim (huv_n' hab) | exact False.elim (huv_n' hac) |
-              exact False.elim (hvu_n' hab) | exact False.elim (hvu_n' hac)
-  -- Compare membership in `FDF` for every 3-element subset `e`
   ext e
   simp only [FDF, globalFDF, mem_filter, mem_powersetCard, subset_univ, true_and]
   refine and_congr_right fun hcard => ?_
   by_cases hxe : x ∈ e
-  · obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := card_eq_three.mp hcard
-    simp only [mem_insert, mem_singleton] at hxe
-    rcases hxe with rfl | rfl | rfl
-    · exact htriple b c hab hac hbc
-    · rw [show ({a, x, c} : Finset (Fin N)) = {x, a, c} by ext w; simp; tauto]
-      exact htriple a c hab.symm hbc hac
-    · rw [show ({a, b, x} : Finset (Fin N)) = {x, a, b} by ext w; simp; tauto]
-      exact htriple a b hac.symm hbc.symm hab
-  · have heq : ∀ u ∈ e, ∀ v ∈ e, G' u v ↔ G u v := fun u hu v hv => by
-      have hux : u ≠ x := fun h => hxe (h ▸ hu)
-      have hvx : v ≠ x := fun h => hxe (h ▸ hv)
-      simp [G', transferVertex, hux, hvx]
+  · have hpair : (e.erase x).card = 2 := by rw [card_erase_of_mem hxe, hcard]
+    obtain ⟨u, v, huv, heq⟩ := card_eq_two.mp hpair
+    have hne : x ∉ ({u, v} : Finset (Fin N)) := heq ▸ notMem_erase x e
+    simp only [mem_insert, mem_singleton, not_or] at hne
+    rw [← insert_erase hxe, heq]
+    exact transferVertex_triple ho he hne.1 hne.2 huv
+  · have hne (u : Fin N) (hu : u ∈ e) : u ≠ x := fun h => hxe (h ▸ hu)
     unfold globalGood
-    constructor
-    · rintro ⟨h1, h2⟩
-      exact ⟨fun u hu => let ⟨v, hv, h⟩ := h1 u hu; ⟨v, hv, h.elim (fun g => .inl ((heq u hu v hv).mp g))
-              (fun g => .inr ((heq v hv u hu).mp g))⟩,
-             fun u hu v hv w hw g1 g2 => h2 u hu v hv w hw ((heq u hu v hv).mpr g1) ((heq u hu w hw).mpr g2)⟩
-    · rintro ⟨h1, h2⟩
-      exact ⟨fun u hu => let ⟨v, hv, h⟩ := h1 u hu; ⟨v, hv, h.elim (fun g => .inl ((heq u hu v hv).mpr g))
-              (fun g => .inr ((heq v hv u hu).mpr g))⟩,
-             fun u hu v hv w hw g1 g2 => h2 u hu v hv w hw ((heq u hu v hv).mp g1) ((heq u hu w hw).mp g2)⟩
+    apply and_congr
+    · refine forall_congr' fun u => forall_congr' fun hu =>
+        exists_congr fun v => and_congr_right fun hv => ?_
+      simp [transferVertex, hne u hu, hne v hv]
+    · simp +contextual [transferVertex, hne]
 
 /-! ### Converting balanced `TripartiteClasses` to `Balanced` and `Tripartite` -/
 
@@ -1172,18 +792,6 @@ def ferrersConj {n : ℕ} (lam : Fin n → ℕ) (j : Fin n) : ℕ :=
 weakly decreasing row-length sequence `lam : Fin n → ℕ`. -/
 def IsSelfConjFerrers (n : ℕ) (lam : Fin n → ℕ) : Prop :=
   Antitone lam ∧ (∀ i : Fin n, lam i ≤ n) ∧ ∀ i : Fin n, ferrersConj lam i = lam i
-
-private theorem card_fin_filter_lt {n m : ℕ} (hm : m ≤ n) :
-    ((univ : Finset (Fin n)).filter fun k => k.val < m).card = m := by
-  have heq : (univ.filter fun k : Fin n => k.val < m) =
-      (univ : Finset (Fin m)).map
-        ⟨fun k => ⟨k.val, lt_of_lt_of_le k.isLt hm⟩, fun _ _ h => Fin.ext (by simpa using h)⟩ := by
-    ext k
-    simp only [mem_filter, mem_univ, true_and, mem_map]
-    constructor
-    · intro hk; exact ⟨⟨k.val, hk⟩, Fin.ext rfl⟩
-    · rintro ⟨j, rfl⟩; exact j.isLt
-  rw [heq, card_map, card_univ, Fintype.card_fin]
 
 private theorem card_fin_filter_le {n : ℕ} (i : Fin n) :
     ((univ : Finset (Fin n)).filter fun k => k.val ≤ i.val).card = i.val + 1 := by

@@ -32,7 +32,6 @@ private theorem finite_side_phi {G : V → V → Prop} (ho : oriented G)
     rw [coreJ_deg_right (adj G) hd hu] at h
     exact le_trans (le_add_of_nonneg_right (deg_nonneg _ _ _)) h
 
-set_option maxHeartbeats 1600000 in
 theorem shiftedBest_finite {G : V → V → Prop} (ho : oriented G) (hclean : clean G)
     {A B C : Finset V} (hd : Disjoint A B) (hc : Disjoint (A∪B) C)
     (r s c α β : ℤ) (hr : 2≤r) (hR : r≤14) (hs : s=0 ∨ s=1 ∨ s=2)

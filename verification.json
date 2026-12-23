@@ -1,14 +1,14 @@
 {
-  "version": "2.2.1",
-  "utc": "2026-12-21T20:35:30+00:00",
+  "version": "2.2.1+lean-opt",
+  "utc": "2026-12-23T10:41:57+00:00",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "modules": 131,
   "frozen_modules": 75,
   "v2_modules": 56,
   "total_lean_files": 134,
-  "total_lines": 19446,
-  "total_bytes": 882635,
+  "total_lines": 18960,
+  "total_bytes": 852391,
   "external_conjecture_imports": 0,
   "forbidden_tokens": {
     "sorry": 0,
@@ -49,7 +49,7 @@
     }
   },
   "local_verification": {
-    "lean_sources_sha256": "5e919a55b85f50db1e059d9129898a34c7326f86af5b7eea8d38d9886260b02b",
+    "lean_sources_sha256": "048a98e16f2d404b024e7bdcc34b1d509a6627c59afa1a2435c25088099042a2",
     "source_hashes": {
       "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
       "lake-manifest.json": "417bd1396920d57f7b887c0716a110ab4cab2e66302f5f5537136009168628d0",
@@ -62,24 +62,26 @@
       {
         "command": "lake build",
         "exit_code": 0,
-        "started_utc": "2026-12-21T20:21:32+00:00",
-        "elapsed_seconds": 353.62,
+        "started_utc": "2026-12-23T10:35:28+00:00",
+        "elapsed_seconds": 279.34,
         "log": "verification/lake-build.txt",
-        "log_sha256": "aed13814cb3813f5939b408ae8b8fe66d8aa7aaa76ed9f881316bb019c426422"
+        "log_sha256": "e375851d8c9cad1ca36bdb7fd469244c79312ca5621db273a1ae1d003a5f28c9",
+        "untrimmed_log_sha256": "96c38abfad7930d664e22d0e079ec1b4bdd0137e9ba2c285e4a74a73a244827a",
+        "log_format": "UTF-8 with LF endings. Trailing spaces removed from two diagnostic headings."
       },
       {
         "command": "lake env lean --trust=0 Audit.lean",
         "exit_code": 0,
-        "started_utc": "2026-12-21T20:27:26+00:00",
-        "elapsed_seconds": 30.21,
+        "started_utc": "2026-12-23T10:40:07+00:00",
+        "elapsed_seconds": 9.96,
         "log": "verification/audit-trust0.txt",
         "log_sha256": "73bf653d0005c5756283857801c43cca676ffd39bae4f1ab0c5b771b23155b99"
       },
       {
         "command": "lake env lean --trust=0 --stdin (Corollaries)",
         "exit_code": 0,
-        "started_utc": "2026-12-21T20:27:56+00:00",
-        "elapsed_seconds": 20.72,
+        "started_utc": "2026-12-23T10:40:07+00:00",
+        "elapsed_seconds": 9.74,
         "log": "verification/corollaries-trust0.txt",
         "log_sha256": "bc3320a9029359a7b0554f557849a50f8ed91c03deff72f6d58a9824b16b0bc6"
       }
@@ -91,17 +93,18 @@
       "project_modules_rebuilt": 131,
       "jobs": 2478,
       "frozen_warnings": 55,
-      "v2_warnings": 0
+      "v2_warnings": 0,
+      "lean_num_threads": 4
     },
     "guard_negative_cases_rejected": 16,
     "kernel_replay": {
       "record": "verification/kernel-replay.txt",
-      "record_sha256": "ffa095331743e5a83a486360951be942660252339e3f53a4c006bb688b2f5572",
+      "record_sha256": "4e591f2eeaef626cb82eb221fdf3bda033f78be9a611b5d30181451817731bc6",
       "format": "3.1.0",
-      "export_bytes": 176378403,
-      "export_sha256": "a34f3994ee3364b7da833e543fe96e32256e32631149a1b2854cf2dccf230745",
+      "export_bytes": 168969048,
+      "export_sha256": "b1543b6e8252bfc1add4076dd518ca2b1990e5d5f1c46455c6fe5aa5f50c4b9f",
       "export_exit_code": 0,
-      "theorem_records": 10664,
+      "theorem_records": 10605,
       "audited_declarations": 32,
       "additional_declarations": 12,
       "axioms": [
@@ -112,26 +115,84 @@
       "runs": [
         {
           "command": "leanchecker --from-export .lake/proof.ndjson",
-          "started_utc": "2026-12-21T20:29:34+00:00",
-          "elapsed_seconds": 147.8,
+          "started_utc": "2026-12-23T10:40:37+00:00",
+          "elapsed_seconds": 59.65,
           "exit_code": 0,
           "output": "Lean default kernel accepts the solution"
         },
         {
           "command": "leanchecker-paranoid --from-export .lake/proof.ndjson",
-          "started_utc": "2026-12-21T20:32:02+00:00",
-          "elapsed_seconds": 168.89,
+          "started_utc": "2026-12-23T10:40:37+00:00",
+          "elapsed_seconds": 68.92,
           "exit_code": 0,
           "output": "Lean default kernel accepts the solution"
         },
         {
           "command": "con-ron --verified .lake/proof.ndjson",
-          "started_utc": "2026-12-21T20:34:51+00:00",
-          "elapsed_seconds": 36.81,
+          "started_utc": "2026-12-23T10:40:37+00:00",
+          "elapsed_seconds": 22.37,
           "exit_code": 0,
-          "output": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 14817 declarations (--verified)"
+          "output": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 14759 declarations (--verified)"
         }
       ]
+    },
+    "optimization": {
+      "base_commit": "0e6bb49e74f890a1c7eb84634c726508e9dc8714",
+      "base_lean_sources_sha256": "5e919a55b85f50db1e059d9129898a34c7326f86af5b7eea8d38d9886260b02b",
+      "base_export_sha256": "a34f3994ee3364b7da833e543fe96e32256e32631149a1b2854cf2dccf230745",
+      "source_state": "Unreleased working tree on v2.2.1",
+      "unchanged_exported_theorem_types": 44,
+      "unchanged_core_definitions": [
+        "Fdf.adj",
+        "Fdf.clean",
+        "Fdf.globalFDF",
+        "Fdf.globalGood",
+        "Fdf.oriented",
+        "FonDerFlaassV2.FDF",
+        "FonDerFlaassV2.IsSelfConjFerrers",
+        "FonDerFlaassV2.TransferEligible",
+        "FonDerFlaassV2.TripartiteClasses",
+        "FonDerFlaassV2.complement",
+        "FonDerFlaassV2.fdfExactBound",
+        "FonDerFlaassV2.fdfExactBound2",
+        "FonDerFlaassV2.transferVertex",
+        "FonDerFlaassV2.turan34ExactLowerBound"
+      ],
+      "export_comparison": "Compare terms after resolving expression indices, names and universe levels in the two Lean exports. Include binder names, binder kinds and universe parameters.",
+      "finite_checks": {
+        "pairs": 39,
+        "rows": 1373,
+        "original": 10844,
+        "remaining": 379
+      },
+      "finite_checks_method": "Independent enumeration of the old and new positive k ranges in checkE. The Lean proof validates each interval test.",
+      "heartbeat_measurement": "Lean 4.36.0 with -j1 -DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072. Import Mathlib.Util.CountHeartbeats in temporary copies and sum #count_heartbeats in for each theorem and definition in the ten edited modules. Counts include new helper declarations.",
+      "before": {
+        "BalancedRepresentation": 147939,
+        "Bounds": 1919,
+        "Cover": 324525,
+        "MultipartiteClassification": 55170,
+        "MultipartiteRealizability": 302753,
+        "Nonuniqueness": 12892,
+        "ShiftedCheck": 1551,
+        "ShiftedFinite": 36974,
+        "ShiftedMiddle": 19911,
+        "ShiftedNumbers": 158158
+      },
+      "after": {
+        "BalancedRepresentation": 97499,
+        "Bounds": 4050,
+        "Cover": 16302,
+        "MultipartiteClassification": 55171,
+        "MultipartiteRealizability": 181738,
+        "Nonuniqueness": 10792,
+        "ShiftedCheck": 2142,
+        "ShiftedFinite": 40971,
+        "ShiftedMiddle": 19912,
+        "ShiftedNumbers": 26270
+      },
+      "before_total": 1061792,
+      "after_total": 454847
     }
   },
   "axioms": {

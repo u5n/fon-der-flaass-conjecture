@@ -14,8 +14,29 @@ def base (r : ℤ) : ℤ := r*(r-1)*(2*r-1)/3
 
 def phi (x f : ℤ) : ℤ := min (f*(f+1)) (min (2*x*f) (x*f+f*f/x))
 
+/-- Test consecutive integer offsets without allocating a list. -/
+def allCount (lo : ℤ) (test : ℤ → Bool) : ℕ → Bool
+  | 0 => true
+  | n + 1 => test (lo + n) && allCount lo test n
+
+/-- Check the closed interval, including the empty case `hi < lo`. -/
 def allFrom (lo hi : ℤ) (test : ℤ → Bool) : Bool :=
-  (List.range (hi+1-lo).toNat).all fun i => test (lo+i)
+  allCount lo test (hi + 1 - lo).toNat
+
+private theorem lookup_count {lo : ℤ} {test : ℤ → Bool} {m i : ℕ}
+    (h : allCount lo test m = true) (hi : i < m) : test (lo + i) = true := by
+  induction m with
+  | zero => omega
+  | succ m ih =>
+    rw [allCount, Bool.and_eq_true] at h
+    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with hlt | rfl
+    · exact ih h.2 hlt
+    · exact h.1
+
+theorem lookup {lo hi x : ℤ} {test : ℤ → Bool}
+    (h : allFrom lo hi test = true) (hlo : lo ≤ x) (hhi : x ≤ hi) : test x = true := by
+  have hp := lookup_count (i := (x - lo).toNat) h (by omega)
+  rwa [show lo + ((x - lo).toNat : ℤ) = x by omega] at hp
 
 /-- Deleting a single open neighborhood of size q leaves at least f errors
 by Ferrers. The weighted average of degree squares and edges covered by
@@ -49,12 +70,15 @@ def checkE (s r α β e : ℤ) : Bool :=
   let z := G-2*r*e
   let d0 := base r-2*(r-1)*e
   let K := 3*r-s-2
-  let k0 := max 1 ((d0-cap+2+K-1)/K)
   let X := max 1 (β-1)
   let Y := max 1 (α-1)
   let δ := r*(3*r-s)-(r-s+α)*(r-s+β)-e
+  -- Bound the whole positive-k range before testing individual splits.
+  let U := min cap (z + phi X e)
+  let k0 := max 1 ((d0 - U + 2 + K - 1) / K)
   independent r e X cap z d0 &&
-    allFrom k0 (e/2) (checkK s r β e X Y cap z d0 δ)
+    (decide (U < 2 ∨ U < uniformLower s r δ k0 ((U - 2) / (2 * k0)) + 2) ||
+      allFrom k0 (e / 2) (checkK s r β e X Y cap z d0 δ))
 
 def checkR (s r : ℤ) : Bool :=
   allFrom 1 ((r+s)/2) fun α =>

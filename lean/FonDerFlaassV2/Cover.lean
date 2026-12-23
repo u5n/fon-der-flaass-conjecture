@@ -6,53 +6,30 @@ noncomputable section
 
 namespace FonDerFlaassV2
 
-private theorem arc_cases {V : Type} {G : V → V → Prop} (ho : oriented G) (u v : V) :
-    (G u v ∧ ¬ G v u) ∨ (¬ G u v ∧ G v u) ∨ (¬ G u v ∧ ¬ G v u) := by
-  by_cases h : G u v
-  · exact Or.inl ⟨h, ho.2 u v h⟩
-  · by_cases k : G v u
-    · exact Or.inr (Or.inl ⟨h, k⟩)
-    · exact Or.inr (Or.inr ⟨h, k⟩)
-
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 800000 in
+/-- If every triple were good, the six possible cyclic orders would all be
+forbidden, yet the degree and non-isolation tests force one of them. -/
 theorem not_four_good {V : Type} {G : V → V → Prop}
     (ho : oriented G) (hc : clean G) (a b c d : V)
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
     (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
     (h1 : globalGood G {a,b,c}) (h2 : globalGood G {a,b,d})
     (h3 : globalGood G {a,c,d}) (h4 : globalGood G {b,c,d}) : False := by
-  have p1 := globalLocal_eq G ho a b c
-  have p2 := globalLocal_eq G ho a b d
-  have p3 := globalLocal_eq G ho a c d
-  have p4 := globalLocal_eq G ho b c d
-  rw [show bit (globalGoodOrd G a b c) = 1 from ite_eq_left ⟨hab,hac,hbc,h1⟩] at p1
-  rw [show bit (globalGoodOrd G a b d) = 1 from ite_eq_left ⟨hab,had,hbd,h2⟩] at p2
-  rw [show bit (globalGoodOrd G a c d) = 1 from ite_eq_left ⟨hac,had,hcd,h3⟩] at p3
-  rw [show bit (globalGoodOrd G b c d) = 1 from ite_eq_left ⟨hbc,hbd,hcd,h4⟩] at p4
-  clear h1 h2 h3 h4
-  rcases arc_cases ho a b with ⟨e1, e2⟩ | ⟨e1, e2⟩ | ⟨e1, e2⟩ <;>
-    rcases arc_cases ho a c with ⟨e3, e4⟩ | ⟨e3, e4⟩ | ⟨e3, e4⟩ <;>
-    rcases arc_cases ho b c with ⟨e7, e8⟩ | ⟨e7, e8⟩ | ⟨e7, e8⟩
-  all_goals norm_num [adj, bit, e1, e2, e3, e4, e7, e8, hab, hac, hbc] at p1
-  all_goals
-    rcases arc_cases ho a d with ⟨e5, e6⟩ | ⟨e5, e6⟩ | ⟨e5, e6⟩ <;>
-    rcases arc_cases ho b d with ⟨e9, e10⟩ | ⟨e9, e10⟩ | ⟨e9, e10⟩ <;>
-    rcases arc_cases ho c d with ⟨e11, e12⟩ | ⟨e11, e12⟩ | ⟨e11, e12⟩
-  all_goals norm_num [adj, bit, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10,
-    e11, e12, hab, hac, had, hbc, hbd, hcd] at p2
-  all_goals norm_num [adj, bit, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10,
-    e11, e12, hab, hac, had, hbc, hbd, hcd] at p3
-  all_goals norm_num [adj, bit, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10,
-    e11, e12, hab, hac, had, hbc, hbd, hcd] at p4
-  all_goals
-    first
-    | exact hc ⟨a,b,c,d, by tauto⟩
-    | exact hc ⟨a,b,d,c, by tauto⟩
-    | exact hc ⟨a,c,b,d, by tauto⟩
-    | exact hc ⟨a,c,d,b, by tauto⟩
-    | exact hc ⟨a,d,b,c, by tauto⟩
-    | exact hc ⟨a,d,c,b, by tauto⟩
+  have noCycle {w x y z : V} (hwx : w ≠ x) (hwy : w ≠ y) (hwz : w ≠ z)
+      (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
+      ¬ (G w x ∧ G x y ∧ G y z ∧ G z w ∧ ¬ G w y ∧ ¬ G y w ∧ ¬ G x z ∧ ¬ G z x) :=
+    fun edges => hc ⟨w, x, y, z, hwx, hwy, hwz, hxy, hxz, hyz, edges⟩
+  have abcd := noCycle hab hac had hbc hbd hcd
+  have abdc := noCycle hab had hac hbd hbc hcd.symm
+  have acbd := noCycle hac hab had hbc.symm hcd hbd
+  have acdb := noCycle hac had hab hcd hbc.symm hbd.symm
+  have adbc := noCycle had hab hac hbd.symm hcd.symm hbc
+  have adcb := noCycle had hac hab hcd.symm hbd.symm hbc.symm
+  rw [globalGood_triple_iff ho hab hac hbc] at h1
+  rw [globalGood_triple_iff ho hab had hbd] at h2
+  rw [globalGood_triple_iff ho hac had hcd] at h3
+  rw [globalGood_triple_iff ho hbc hbd hcd] at h4
+  simp only [adj] at h1 h2 h3 h4
+  rcases h1 with ⟨(h | h) | (h | h), rest⟩ <;> grind only
 
 private theorem triple_in_complement {N : ℕ} (G : Fin N → Fin N → Prop)
     (a b c : Fin N) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)

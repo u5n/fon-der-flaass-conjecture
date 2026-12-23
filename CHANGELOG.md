@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* Share the three-vertex criterion across the covering, nonuniqueness and transfer proofs. A transfer now uses the incoming class of the moved vertex to preserve labelled triples.
+* Check all 39 finite parameter pairs by kernel reduction. A common tangent bound eliminates entire intervals of positive splits before the remaining splits are checked individually.
+* Use one column count and one sum over a final segment for both excluded Ferrers rows. All 56 all-order modules now use the default heartbeat and recursion limits.
+
 ## v2.2.1 · 2026-12-22
 
 ### Refined asymptotic comparison (independent blow-ups and certificate margins)

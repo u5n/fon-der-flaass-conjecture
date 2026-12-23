@@ -128,7 +128,7 @@ lake env lean --trust=0 Audit.lean
 python3 verification/check.py --reports verification/audit-trust0.txt verification/corollaries-trust0.txt
 ```
 
-The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,817 declarations) for the 32 audited declarations and 12 additional results (10,664 theorem records).
+The [kernel replay record](verification/kernel-replay.txt) gives the export command, the digest of the proof data, and the results of `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel checker `con-ron --verified` (14,759 declarations) for the 32 audited declarations and 12 additional results (10,605 theorem records).
 
 ---
 

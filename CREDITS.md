@@ -15,7 +15,18 @@ This repository preserves all **75 original Lean 4 source modules** (7,187 lines
 
 ## Version 2.0.0–2.2.0 unified all-order extension
 
-The **56 modules** under `lean/FonDerFlaassV2/` establish the exact bound and attainment at every order $N \ge 0$ through a single unified all-order pipeline covering all three residue classes $s \in \lbrace 0, 1, 2 \rbrace$ (`unified_core_bound`, `fdf_exact_all_N`, with analytic large-core closure from $r \ge 15$ and 39 kernel-checked finite pairs for $2 \le r \le 14$), while leaving the 75 frozen v1.0.0 modules completely untouched. The quantitative density estimate applies from $N=3$, nonuniqueness from $N=4$ for orientations and $N=9$ for triple systems, the sharp eight-row realizability classification and labelled-triple-preserving balanced representation (in at most two explicit `TransferStep` moves, sharp across all directions on $K_{4,2,1}$) from $N=7$, and the self-conjugate Ferrers characterization and exact $2^n$ count on $K_{n,n,n}$ for every $n \ge 0$. Version `v2.2.0` unifies the logic across all residue classes, streamlines the manuscript to 29 pages after an independent adversarial referee audit, and refreshes the [local verification record](verification.json) covering the clean build, all 32 axiom reports, and [multi-kernel replay](verification/kernel-replay.txt) of 44 exported targets (`leanchecker`, `leanchecker-paranoid`, and `con-ron --verified` on 14,817 declarations).
+The **56 modules** under `lean/FonDerFlaassV2/` establish the exact bound and attainment at every order $N \ge 0$ through a single unified all-order pipeline covering all three residue classes $s \in \lbrace 0, 1, 2 \rbrace$ (`unified_core_bound`, `fdf_exact_all_N`, with analytic large-core closure from $r \ge 15$ and 39 kernel-checked finite pairs for $2 \le r \le 14$), while leaving the 75 frozen v1.0.0 modules completely untouched. The quantitative density estimate applies from $N=3$, nonuniqueness from $N=4$ for orientations and $N=9$ for triple systems, the sharp eight-row realizability classification and labelled-triple-preserving balanced representation (in at most two explicit `TransferStep` moves, sharp across all directions on $K_{4,2,1}$) from $N=7$, and the self-conjugate Ferrers characterization and exact $2^n$ count on $K_{n,n,n}$ for every $n \ge 0$. The [local verification record](verification.json) covers the current build, all 32 axiom reports and the [kernel replay](verification/kernel-replay.txt) of 44 exported targets.
+
+## Lean Pool optimizations
+
+[Lean Pool PR #1456](https://github.com/LeanPool/lean-pool/pull/1456), opened by
+`Vilin97`, ported the v2.1.2 development. The current proof adapts its
+[integer interval traversal](https://github.com/LeanPool/lean-pool/blob/9461046e394d550d8b7c9b7228c3efccd5951271/LeanPool/FonDerFlaass/AllOrders/ShiftedCheck.lean)
+and [lookup proof](https://github.com/LeanPool/lean-pool/blob/9461046e394d550d8b7c9b7228c3efccd5951271/LeanPool/FonDerFlaass/AllOrders/ShiftedFinite.lean)
+under Apache-2.0. The four-vertex argument follows the port's use of local
+triple conditions. The shared triple equivalence, the test for a whole range
+of positive splits and the common Ferrers penalty calculation are described
+in the [module guide](docs/modules.md).
 
 ## AI assistance disclosure
 

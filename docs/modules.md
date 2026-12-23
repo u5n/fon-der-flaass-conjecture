@@ -1,4 +1,4 @@
-# Reading the All-Order Proof (`v2.2.1`)
+# Reading the All-Order Proof
 
 The **56 modules** in [`lean/FonDerFlaassV2/`](../lean/FonDerFlaassV2/) provide a single unified proof across all three residue classes $N \bmod 3$ (reusing only the Ferrers nesting and clone symmetrization theorems from the frozen 75-module v1.0.0 proof in [`lean/Conjectures/`](../lean/Conjectures/)). The frozen [entry point](../lean/Conjectures/TuranHypergraphs/TargetFonDerFlaassConjecture.lean) remains preserved byte-for-byte for historical provenance. [`Main.lean`](../lean/FonDerFlaassV2/Main.lean) collects the unified all-order results, [`Results.lean`](../Results.lean) prints their types, and [`Audit.lean`](../Audit.lean) independently restates the bounds and reports axioms for 29 selected declarations (32 together with [`Corollaries.lean`](../Corollaries.lean)).
 
@@ -16,6 +16,8 @@ Each summand of $D$ is nonnegative because its two factors are consecutive integ
 [`AllOrders.lean`](../lean/FonDerFlaassV2/AllOrders.lean) applies `unified_core_bound` uniformly with $(t, s) = (n, 0)$ for $N = 3n \ge 3$, $(n, 1)$ for $N = 3n + 2 \ge 5$, and $(n - 1, 2)$ for $N = 3n + 1 \ge 7$. Orders $N \in \lbrace 0, 1, 2 \rbrace$ are trivial, and [`Cover.lean`](../lean/FonDerFlaassV2/Cover.lean) handles $N = 4$.
 
 ## Shared estimates
+
+For three distinct vertices, `globalGood_triple_iff` in [Bounds.lean](../lean/FonDerFlaassV2/Bounds.lean) tests whether each vertex has a neighbour and at most one outgoing arc. [Cover.lean](../lean/FonDerFlaassV2/Cover.lean) applies the test to all four triples and excludes the six possible directed cyclic orders. [Nonuniqueness.lean](../lean/FonDerFlaassV2/Nonuniqueness.lean) uses it for twins. In [BalancedRepresentation.lean](../lean/FonDerFlaassV2/BalancedRepresentation.lean), a transfer exchanges outgoing arcs and missing pairs at the moved vertex. Its incoming neighbours form exactly the third part, so nonadjacent vertices agree on whether they point to it. This observation lets `transferVertex_triple` settle all triples containing that vertex with the same test.
 
 * [`Construction.lean`](../lean/FonDerFlaassV2/Construction.lean) defines `balancedSplit` and proves `cyclicCount2_balanced`. The cyclic optimality and nonuniqueness proofs reuse this construction and count.
 * [`ShiftedCore.lean`](../lean/FonDerFlaassV2/ShiftedCore.lean) proves both the nonpositive and strict estimates in `shiftedH3_flat_bounds`. [`FlatBoundary.lean`](../lean/FonDerFlaassV2/FlatBoundary.lean) uses the strict estimate at equality.
@@ -42,6 +44,10 @@ For disjoint vertex sets $A, B$, let $e$ count internal shadow edges and missing
 | $2 \le r \le 14$, both sides $\ge r$ | [`ShiftedMiddle.lean`](../lean/FonDerFlaassV2/ShiftedMiddle.lean) combines [`ShiftedPhi.lean`](../lean/FonDerFlaassV2/ShiftedPhi.lean), the one-neighborhood averaging lemma in [`ShiftedDeletion.lean`](../lean/FonDerFlaassV2/ShiftedDeletion.lean) (`shifted_neighborhood`), and kernel-checked integer inequalities in [`ShiftedCheck.lean`](../lean/FonDerFlaassV2/ShiftedCheck.lean), [`ShiftedNumbers.lean`](../lean/FonDerFlaassV2/ShiftedNumbers.lean) (`decide +kernel`, 39 $(s,r)$ pairs across all $s \in \lbrace 0, 1, 2 \rbrace$, 0 manual exceptions), and [`ShiftedFinite.lean`](../lean/FonDerFlaassV2/ShiftedFinite.lean). |
 | $r \ge 15$, both sides $\ge r$ | [`ShiftedLarge.lean`](../lean/FonDerFlaassV2/ShiftedLarge.lean) closes all larger $r$ analytically across all $s \in \lbrace 0, 1, 2 \rbrace$ via the $-Rk/2$ side saving and cubic chord identity in [`ShiftedScalar.lean`](../lean/FonDerFlaassV2/ShiftedScalar.lean). |
 
+### Finite intervals
+
+For a fixed $(s,r,\alpha,\beta,e)$ the independent case $k=0$ is separate. For $k>0$, both upper estimates give $D+2ck+2\le U$, where $U=\min(\mathrm{cap},z+\phi(X,e))$ is independent of $k$. The directed lower estimate gives a first possible split $k_0\ge 1$. Since $c\ge 0$, the same upper bound holds with $k_0$ in place of $k$. The lemma `tangent_test` therefore gives a necessary condition at $k_0$ for every split in the interval. When this fails, `checkE` skips the whole interval. Otherwise, `checkK` checks each remaining split. The lemma `lookup` transfers a successful Boolean check to any member of a closed integer interval, including either endpoint.
+
 ### When no positive core exists
 
 [`ShiftedNoCore.lean`](../lean/FonDerFlaassV2/ShiftedNoCore.lean) proves `shifted_noCore_bound` uniformly for all $s \in \lbrace 0, 1, 2 \rbrace$, establishing $H_3 \le 0$ and showing that equality at $s \in \lbrace 1, 2 \rbrace$ supplies a zero-score core in the original graph via [`NoCoreBoundary.lean`](../lean/FonDerFlaassV2/NoCoreBoundary.lean):
@@ -56,6 +62,8 @@ For disjoint vertex sets $A, B$, let $e$ count internal shadow edges and missing
 [`ShiftedRepair.lean`](../lean/FonDerFlaassV2/ShiftedRepair.lean), [`ShiftedOrdinary.lean`](../lean/FonDerFlaassV2/ShiftedOrdinary.lean), [`ShiftedDistance.lean`](../lean/FonDerFlaassV2/ShiftedDistance.lean), [`ShiftedSame.lean`](../lean/FonDerFlaassV2/ShiftedSame.lean), [`ShiftedPair.lean`](../lean/FonDerFlaassV2/ShiftedPair.lean), [`ShiftedPay.lean`](../lean/FonDerFlaassV2/ShiftedPay.lean), [`ShiftedShortPair.lean`](../lean/FonDerFlaassV2/ShiftedShortPair.lean), [`ShiftedShortFlow.lean`](../lean/FonDerFlaassV2/ShiftedShortFlow.lean), and [`ShiftedTiny.lean`](../lean/FonDerFlaassV2/ShiftedTiny.lean) (direct algebraic sign proof for $1 \le t \le 3$) prove the exact core repair formula and exterior discharging inequalities.
 
 ## Attainment, stability, nonuniqueness, and structural classification
+
+For the two excluded rows, `column_card` counts a Ferrers column by identifying its initial segment. In each part of Constructions III and IV, the degrees $h$ and $h-1$ contribute zero to the deficit, and each vertex in the remaining final segment has degree $h+1$ or $h-2$ and contributes two. The common lemma `tail_penalty` gives total deficits four and six, respectively.
 
 * [`Construction.lean`](../lean/FonDerFlaassV2/Construction.lean) and [`ConstructionOptimal.lean`](../lean/FonDerFlaassV2/ConstructionOptimal.lean): balanced cyclic attainment for every $N \ge 0$ (`fdf_exact_sharp_all_N`) and direct blow-up optimality among arbitrary part sizes $(a, b, c)$ (`cyclic_upper_bound`).
 * [`Complement.lean`](../lean/FonDerFlaassV2/Complement.lean) and [`Asymptotic.lean`](../lean/FonDerFlaassV2/Asymptotic.lean): complementary Turán $(3,4)$-graph counts (`turan34_exact_all_N`) and explicit density bound $4/9 - 2/(3(N-2))$ (`turan34_asymptotic_all_N`).

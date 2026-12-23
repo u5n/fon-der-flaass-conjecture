@@ -10,14 +10,6 @@ the missing edges and the exterior size are eliminated algebraically.
 
 namespace FonDerFlaassV2.ShiftedFinite
 
-private theorem lookup {lo hi x : ℤ} {test : ℤ → Bool}
-    (h : allFrom lo hi test = true) (hlo : lo ≤ x) (hhi : x ≤ hi) :
-    test x = true := by
-  have hmem : (x-lo).toNat ∈ List.range (hi+1-lo).toNat := List.mem_range.mpr (by omega)
-  have hp := List.all_eq_true.mp h (x-lo).toNat hmem
-  rw [show lo + ((x-lo).toNat : ℤ) = x by omega] at hp
-  exact hp
-
 private theorem min_quadratic (c b l w : ℤ) (hc : 0 ≤ c) (hb : c ≤ b) (hl : 0 ≤ l) :
     min 0 (b*(w-l*b)) ≤ c*(w-l*c) := by
   by_cases h : 0 ≤ w-l*c
@@ -135,6 +127,20 @@ private theorem directed_lower (r s c α β a b k X Y d0 D : ℤ)
   rw [min_eq_right h]
   exact this
 
+/-- Any feasible split passes the tangent test. This also applies to a
+smaller positive split when the same upper bound is valid for the whole row. -/
+private theorem tangent_test (s r δ k c D U : ℤ) (hc : 0 ≤ c) (hk : 0 < k) (hD : 0 ≤ D)
+    (hU : D + 2*c*k + 2 ≤ U)
+    (ht : ∀ l : ℤ, 0 ≤ l → l*(2*δ+c*(2*s+1-c)-(3*r-s+3*c)*(l+1)) ≤ D) :
+    2 ≤ U ∧ uniformLower s r δ k ((U - 2) / (2 * k)) + 2 ≤ U := by
+  have hb : c ≤ (U - 2) / (2 * k) := by
+    apply (Int.le_ediv_iff_mul_le (by omega : 0 < 2 * k)).2
+    linarith only [hD, hU]
+  have hl := uniform_lower s r c δ k _ D hc hb ht
+  constructor
+  · linarith only [hD, hU, mul_nonneg hc hk.le]
+  · linarith only [hl, hU]
+
 private theorem checkK_sound (s r β e X Y cap z d0 δ k c D : ℤ)
     (hc : 0≤c) (hk : 0<k) (hD : 0≤D)
     (hu : D+2*c*k+2≤cap)
@@ -144,21 +150,15 @@ private theorem checkK_sound (s r β e X Y cap z d0 δ k c D : ℤ)
     (h : checkK s r β e X Y cap z d0 δ k = true) : False := by
   let U := min cap (z+max (phi X k+phi Y (e-k)) (phi Y k+phi X (e-k)))
   have hU : D+2*c*k+2≤U := le_min hu hv
-  have hck := mul_nonneg hc hk.le
-  have hb : c≤(U-2)/(2*k) := by
-    apply (Int.le_ediv_iff_mul_le (by omega : 0<2*k)).2
-    nlinarith only [hD,hU]
-  have hl := uniform_lower s r c δ k _ D hc hb ht
+  have ⟨h₂, hl⟩ := tangent_test s r δ k c D U hc hk hD hU ht
   dsimp only [checkK] at h
   rw [Bool.or_eq_true] at h
   rcases h with h | h
-  · have := of_decide_eq_true h
-    unfold U at hU
-    have : 0≤2*c*k := by nlinarith only [hck]
-    omega
-  · have := of_decide_eq_true h
-    unfold U at hl hU
-    omega
+  · have hb : max 0 (d0 - min (3*r-s-2) (r-s+β-2+2*X)*k) + 2 ≤ U := by
+      rw [← le_sub_iff_add_le]
+      exact max_le (by omega) (hQ.trans (le_sub_iff_add_le.mpr hU))
+    exact (not_lt_of_ge hb) (of_decide_eq_true h)
+  · exact (not_lt_of_ge hl) (of_decide_eq_true h)
 
 end FonDerFlaassV2.ShiftedFinite
 
@@ -168,7 +168,6 @@ open ShiftedFinite
 
 /- Contradiction from the two upper bounds, the directed estimates,
 the integer tangent and a single neighborhood restriction when k = 0. -/
-set_option maxHeartbeats 1600000 in
 theorem shifted_finite_scalar (r s c α β a b m e k X Y D Δ Z : ℤ)
     (hr : 2≤r) (hR : r≤14) (hs : s=0 ∨ s=1 ∨ s=2)
     (hc : 0≤c) (hra : s≤c+α) (ht : 0<r-s+c)
@@ -205,21 +204,39 @@ theorem shifted_finite_scalar (r s c α β a b m e k X Y D Δ Z : ℤ)
     exact independent_sound r e X cap z d0 D Z (max_le hD hQ) hH
       (hH'.trans (sub_le_self _ htm)) hZ (hn hz.symm) hrow.1
   clear hn
-  have hlo : max 1 ((d0-cap+2+K-1)/K)≤k := by
+  -- The unsplit error bound applies to every k. Lowering k to k0 can only
+  -- decrease the left side, so one tangent test can discharge the entire row.
+  let U := min cap (z + phi X e)
+  let k0 := max 1 ((d0 - U + 2 + K - 1) / K)
+  have hU : D + 2*c*k + 2 ≤ U := by
+    refine le_min hH ?_
+    have htm := mul_nonneg (show 0 ≤ 2*(r-s+c) by omega) hm
+    unfold z
+    linarith only [hH', htm, hZ]
+  have hlo : k0 ≤ k := by
     refine max_le (by omega) ?_
-    apply (Int.ediv_le_iff_le_mul (by unfold K; omega : 0<K)).2
-    unfold K d0 cap
-    nlinarith only [hQ,hH]
-  have hex := lookup hrow.2 hlo (show k≤e/2 by omega)
+    apply (Int.ediv_le_iff_le_mul (by unfold K; omega : 0 < K)).2
+    unfold K d0
+    linarith only [hQ, hU]
+  have htangent (l : ℤ) (hl : 0 ≤ l) :
+      l*(2*δ+c*(2*s+1-c)-(3*r-s+3*c)*(l+1)) ≤ D := by
+    have hd : 2*δ+c*(2*s+1-c) ≤ 2*Δ := by unfold δ; omega
+    exact (mul_le_mul_of_nonneg_left (sub_le_sub_right hd _) hl).trans (hJ l hl)
+  have hpos := hrow.2
+  rw [Bool.or_eq_true] at hpos
+  rcases hpos with h | h
+  · have hU0 : D + 2*c*k0 + 2 ≤ U := by
+      linarith only [hU, mul_le_mul_of_nonneg_left hlo hc]
+    have hk0' : 0 < k0 := lt_of_lt_of_le (by decide : (0:ℤ) < 1) (le_max_left ..)
+    have ⟨h₂, hl⟩ := tangent_test s r δ k0 c D U hc hk0' hD hU0 htangent
+    exact (of_decide_eq_true h).elim (not_lt_of_ge h₂) (not_lt_of_ge hl)
+  have hex := lookup h hlo (show k ≤ e/2 by omega)
   have hside := side_upper a b m e k X Y Z (r-s+c) ha hb hm hsum hk
     (by rw [hX]; exact le_max_left ..) (by rw [hY]; exact le_max_left ..)
     (by clear * - hr hs hα hle ht hra hab hc hX hY; omega) hZ'
   have hdir := directed_lower r s c α β a b k X Y d0 D hc hle (by clear * - hX hY hle; omega) hk hk0 hQ hQ'
-  apply checkK_sound s r β e X Y cap z d0 δ k c D hc hkpos hD hH _ hdir _ hex
-  · unfold z
-    omega
-  · intro l hl
-    have hd : 2*δ+c*(2*s+1-c)≤2*Δ := by unfold δ; omega
-    exact (mul_le_mul_of_nonneg_left (sub_le_sub_right hd _) hl).trans (hJ l hl)
+  apply checkK_sound s r β e X Y cap z d0 δ k c D hc hkpos hD hH _ hdir htangent hex
+  unfold z
+  omega
 
 end FonDerFlaassV2

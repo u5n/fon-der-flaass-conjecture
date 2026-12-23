@@ -196,13 +196,8 @@ private theorem triple_mem {G : Fin N → Fin N → Prop} (ho : oriented G)
     {x, y, z} ∈ FDF N G ↔
     (adj G x y ∨ adj G x z) ∧ (adj G y x ∨ adj G y z) ∧ (adj G z x ∨ adj G z y) ∧
     ¬ (G x y ∧ G x z) ∧ ¬ (G y x ∧ G y z) ∧ ¬ (G z x ∧ G z y) := by
-  simp [FDF, globalFDF, globalGood, adj, ho.1, hxy, hxz, hyz, Ne.symm hxy, Ne.symm hxz,
-    Ne.symm hyz, card_insert_of_notMem]
-  constructor
-  · rintro ⟨⟨p1, p2, p3⟩, ⟨q1, _⟩, ⟨q2, _⟩, q3, _⟩
-    exact ⟨p1, p2, p3, q1, q2, q3⟩
-  · rintro ⟨p1, p2, p3, q1, q2, q3⟩
-    exact ⟨⟨p1, p2, p3⟩, ⟨q1, fun h k => q1 k h⟩, ⟨q2, fun h k => q2 k h⟩, q3, fun h k => q3 k h⟩
+  rw [← globalGood_triple_iff ho hxy hxz hyz]
+  simp [FDF, globalFDF, hxy, hxz, hyz, card_insert_of_notMem]
 
 private theorem graph_twins {G : Fin N → Fin N → Prop} (ho : oriented G)
     {u v : Fin N} (hne : u ≠ v) (hout : ∀ w, G u w = G v w) (hin : ∀ w, G w u = G w v) :

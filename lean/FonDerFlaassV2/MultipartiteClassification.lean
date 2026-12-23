@@ -303,7 +303,6 @@ private theorem tail_small (n t r x y c D : ℤ) (hn : 3 ≤ n) (ht : 0 ≤ t �
       (show 0 < c - (z - y) by omega)]) (show 0 < x by omega)
   linarith only [h7, h6, h, ht2, hd]
 
-set_option maxHeartbeats 1200000 in
 private theorem equality_pattern (n t r x y c H D : ℤ) (hn : 3 ≤ n) (ht : 0 ≤ t ∧ t ≤ 2)
     (he : x + y = r + t) (hc : c = n - r) (hc0 : 0 ≤ c) (hab : y ≤ x) (hb : 1 ≤ n - t + y)
     (hd : 0 ≤ D) (hq : 2 ≤ r → r * (r - 1) * (2 * r - 1) ≤ 3 * D)
