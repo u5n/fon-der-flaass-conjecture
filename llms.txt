@@ -5,7 +5,7 @@
 
 - Title: Exact Fon-Der-Flaass Bounds at Every Order: Attainment, Stability, and Extremal Structure
 - Author: Haozun Huang (Independent Researcher, ORCID: https://orcid.org/0009-0001-3656-0400, Email: huanghaozun@alumni.hust.edu.cn)
-- Version: v2.2.1 (2026-12-22)
+- Version: v2.2.2 (2026-12-23)
 - Repository: https://github.com/u5n/fon-der-flaass-conjecture
 - Zenodo Concept DOI (resolves to latest version): https://doi.org/10.5281/zenodo.25297850
 - Hexagon Preprint: https://hexagonmath.org/2612.03388
@@ -96,8 +96,8 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
 
 ## 4. Key Files to Read
 
-- `paper/main.tex`: Complete 29-page amsart LaTeX source (prefer reading this over PDF for exact formulas and proofs)
-- `paper/fon-der-flaass-conjecture.pdf`: Compiled 29-page paper PDF
+- `paper/main.tex`: Complete 24-page amsart LaTeX source (prefer reading this over PDF for exact formulas and proofs)
+- `paper/fon-der-flaass-conjecture.pdf`: Compiled 24-page paper PDF
 - `paper/references.bib`: Verified BibTeX references
 - `docs/modules.md`: Narrative architecture guide to all 56 v2 Lean modules
 - `paper/blueprint.md`: Full dependency graph and section-to-Lean map for all 131 modules
@@ -117,6 +117,6 @@ The frozen v1 divisible-order theorem lives in `lean/Conjectures/TuranHypergraph
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.2.1. Preprint and Lean 4 formalization}
+  note         = {Version 2.2.2. Preprint and Lean 4 formalization}
 }
 ```

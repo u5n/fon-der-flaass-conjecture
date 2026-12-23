@@ -12,7 +12,7 @@ This note records factual primary-source checks of Flynn Bettens, *The Minimum A
 
 ## Proof methods and quantitative thresholds
 
-| Aspect | This repository (`v2.2.1`) | Bettens (2026, v1) |
+| Aspect | This repository (`v2.2.2`) | Bettens (2026, v1) |
 |---|---|---|
 | Main result | Exact minimum $\lvert\mathcal{H}(\Gamma)\rvert$ for every $N \ge 0$, with attainment | Sharp asymptotic density $4/9$ with finite error terms |
 | Sufficient threshold explicitly witnessed by the respective formalization | $N \ge 2 + \lceil 2 / (3\varepsilon) \rceil$ | Witnessed by `fdf_of_bridge`: $N_B(\varepsilon) = \lceil (\lvert K \rvert + 2{,}995{,}200 + 2)/\varepsilon \rceil + 12$ |

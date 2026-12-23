@@ -1,6 +1,6 @@
 {
-  "version": "2.2.1+lean-opt",
-  "utc": "2026-12-23T10:41:57+00:00",
+  "version": "2.2.2",
+  "utc": "2026-12-23T11:26:30+00:00",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "modules": 131,
@@ -140,7 +140,7 @@
       "base_commit": "0e6bb49e74f890a1c7eb84634c726508e9dc8714",
       "base_lean_sources_sha256": "5e919a55b85f50db1e059d9129898a34c7326f86af5b7eea8d38d9886260b02b",
       "base_export_sha256": "a34f3994ee3364b7da833e543fe96e32256e32631149a1b2854cf2dccf230745",
-      "source_state": "Unreleased working tree on v2.2.1",
+      "source_state": "Lean sources at 0fc442192866fc9dfea5e41af8306925f3bd1519",
       "unchanged_exported_theorem_types": 44,
       "unchanged_core_definitions": [
         "Fdf.adj",
@@ -163,7 +163,9 @@
         "pairs": 39,
         "rows": 1373,
         "original": 10844,
-        "remaining": 379
+        "remaining": 379,
+        "candidate_positive_splits": 8985,
+        "second_tangent": 74
       },
       "finite_checks_method": "Independent enumeration of the old and new positive k ranges in checkE. The Lean proof validates each interval test.",
       "heartbeat_measurement": "Lean 4.36.0 with -j1 -DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false --tstack=131072. Import Mathlib.Util.CountHeartbeats in temporary copies and sum #count_heartbeats in for each theorem and definition in the ten edited modules. Counts include new helper declarations.",
@@ -409,23 +411,23 @@
     ]
   },
   "paper": {
-    "pages": 29,
-    "pdf_sha256": "825bad1e15feffde67d8432d24966b2abded44551cf2e412eb833542754a7356",
+    "pages": 24,
+    "pdf_sha256": "2f94f052f10da27fcf1265548b12777c34925a337824aac4e0c7207a9774e5a1",
     "sources": {
-      "main.tex": "4ed8d3416d7d984e4702cac349f03dc33c96836525cf6072773852450fa78a21",
+      "main.tex": "b51d1078fcfb273bdb0b1ddc0c15f13a9af91ed79e0080934b3e1d37114ba1eb",
       "references.bib": "e3c8fbc0b1f5e71445ef014c5686ceff9f3beae9b20b5d6b8b8554882aad9cf1"
     },
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
     "bibtex": "BibTeX 0.99e (TeX Live 2026)",
     "bibliography_items": 9,
-    "source_date_epoch": 1797897600,
+    "source_date_epoch": 1797984000,
     "arxiv": {
       "path": "arxiv-submission-v2.tar.gz",
-      "sha256": "41526b068135e82919c62dbebc27535e51fcec60abcce5d165d3c56c728550d4",
+      "sha256": "53d600c04a909897c96041506cb8fe05a44ca049fa96f0e3b88e46d98c304267",
       "files": {
         "main.tex": {
-          "bytes": 113770,
-          "sha256": "4ed8d3416d7d984e4702cac349f03dc33c96836525cf6072773852450fa78a21"
+          "bytes": 90463,
+          "sha256": "b51d1078fcfb273bdb0b1ddc0c15f13a9af91ed79e0080934b3e1d37114ba1eb"
         },
         "main.bbl": {
           "bytes": 2440,
@@ -440,6 +442,68 @@
         "overfull": 0,
         "underfull": 0,
         "unresolved_references": 0
+      }
+    },
+    "force_source_date": 1,
+    "timezone": "UTC",
+    "checks": {
+      "base_commit": "0fc442192866fc9dfea5e41af8306925f3bd1519",
+      "unchanged_theorem_lemma_proposition_corollary_statements": 28,
+      "same_label_numbers": 109,
+      "tables": 4,
+      "figures": 1,
+      "unchanged_bbl": true,
+      "lean_table_4_declarations_resolved_under_trust_0": 30,
+      "internal_certificate": {
+        "declaration": "FonDerFlaassV2.ShiftedFinite.checked",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "table_2": {
+        "cross_check": "Independent Python enumeration and temporary Lean kernel reductions checked the entries by shift. The count summaries are separate from the bound proof.",
+        "pairs": 39,
+        "rows": 1373,
+        "independent_neighborhood": 12,
+        "candidate_positive_splits": 8985,
+        "individually_checked": 379,
+        "second_tangent": 74
+      },
+      "table_3": {
+        "scope": "Separate numerical check of the four construction formulas including their degrees, dispersion and loss for 3 <= h <= 200.",
+        "checked_rows": 1980
+      },
+      "render": {
+        "tool": "pdftoppm -r 300 -png",
+        "page_bytes": {
+          "1": 597130,
+          "2": 628096,
+          "3": 640487,
+          "4": 603222,
+          "5": 657659,
+          "6": 690066,
+          "7": 697277,
+          "8": 817225,
+          "9": 764636,
+          "10": 826455,
+          "11": 790070,
+          "12": 640766,
+          "13": 543711,
+          "14": 672913,
+          "15": 727931,
+          "16": 694848,
+          "17": 630020,
+          "18": 586776,
+          "19": 721771,
+          "20": 570906,
+          "21": 796045,
+          "22": 817198,
+          "23": 619933,
+          "24": 676383
+        },
+        "max_page_bytes": 826455,
+        "limit_bytes": 8388608
       }
     }
   }

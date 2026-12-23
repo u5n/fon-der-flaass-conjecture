@@ -40,7 +40,7 @@
 \email{huanghaozun@alumni.hust.edu.cn}
 \renewcommand{\urladdrname}{\textit{ORCID}}
 \urladdr{\url{https://orcid.org/0009-0001-3656-0400}}
-\date{December 22, 2026}
+\date{December 23, 2026}
 \subjclass[2020]{Primary 05C65, 05C35; Secondary 05C20, 68V20}
 \keywords{Tur\'an $(3,4)$-problem, Fon-Der-Flaass construction, oriented graphs, extremal hypergraphs, stability, Lean 4}
 \hypersetup{pdfauthor={Haozun Huang},pdftitle={Exact Fon-Der-Flaass Bounds at Every Order: Attainment, Stability, and Extremal Structure}}
@@ -52,24 +52,24 @@ We determine the exact minimum number of edges in a Fon-Der-Flaass $(3,4)$-graph
 \[
   n(n-1)(2n-1),\qquad n^2(2n-1),\qquad n^2(2n+1).
 \]
-Balanced cyclic tripartite orientations attain these bounds at every order. The proof separates an undirected odd-triple functional from an out-degree dispersion penalty. We control the former by optimizing and repairing a nearly complete bipartite core and discharging the exterior, and the latter by a Ferrers nesting bound and directed symmetrization; graphs without a positive core are handled by a rational weight transfer. We also establish nonuniqueness of extremal orientations ($N\ge4$) and extremal $3$-graphs ($N\ge9$), local quadratic shadow rigidity, and a complete classification of extremizers with complete multipartite shadow, showing that every such extremizer of order at least seven admits a balanced tripartite representation preserving its labelled triple system. All main bounds and structural theorems are formalized and verified in Lean~4.
+Balanced cyclic tripartite orientations attain all three values. We express twice the difference between the complementary edge count and its proposed maximum as a shadow functional minus an out-degree penalty. We bound these terms by repairing a bipartite core, discharging its exterior and using Ferrers nesting and directed symmetrization. A rational weight transfer handles shadows without a positive core. We prove nonuniqueness for orientations ($N\ge4$) and triple systems ($N\ge9$), local quadratic stability, and a classification for complete multipartite shadows. For $N\ge7$ each such extremizer has a balanced tripartite representation preserving every labelled triple. We formalize the main bounds and structural results in Lean~4.
 \end{abstract}
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-Tur\'an's $(3,4)$-problem \cite{Turan1941,Turan1961} asks for the minimum number $f(N)$ of edges in a $3$-uniform hypergraph on $N$ vertices in which every four vertices span at least one edge; such a hypergraph is called a \emph{$(3,4)$-graph}. Passing to complements yields the equivalent problem of maximizing the number of triples in a $K_4^{(3)}$-free $3$-graph. Tur\'an conjectured that $f(N)$ equals the three-residue polynomial $\varphi(N)$ appearing in Theorem~\ref{thm:exact} below (in particular, asymptotic density~$4/9$ \cite{Keevash2011}), and at $N=3n$ the constructions of Kostochka \cite{Kostochka1982} and Brown \cite{Brown1983} exhibit exponentially many nonisomorphic hypergraphs attaining this count. Here we determine the exact finite optimum and describe the extremal structure throughout the class of $(3,4)$-graphs introduced by Fon-Der-Flaass \cite{FonDerFlaass1988}. The general Tur\'an problem for arbitrary $(3,4)$-graphs remains open.
+A \emph{$(3,4)$-graph} is a $3$-uniform hypergraph in which every four vertices span an edge. Tur\'an \cite{Turan1941,Turan1961} conjectured that the minimum number $f(N)$ of edges on $N$ vertices is the function $\varphi(N)$ in Theorem~\ref{thm:exact}, of asymptotic density $4/9$ \cite{Keevash2011}. At $N=3n$, Kostochka \cite{Kostochka1982} and Brown \cite{Brown1983} constructed exponentially many nonisomorphic examples with this count. We prove the exact formula for the class introduced by Fon-Der-Flaass \cite{FonDerFlaass1988}. The unrestricted problem remains open.
 
-An \emph{oriented graph} $\Gamma=(V,E')$ has no loops and at most one directed arc on each unordered pair of vertices. We call $\Gamma$ \emph{induced-$\Cfour$-free} (or simply \emph{$\Cfour$-free}) if it contains no four distinct vertices $a,b,c,d$ with arcs $a\to b\to c\to d\to a$ and no arcs between $\{a,c\}$ or $\{b,d\}$. Define the complementary $3$-uniform hypergraphs on $V$ by
+An \emph{oriented graph} $\Gamma$ on $V$ has no loops and at most one arc per unordered pair. We call it \emph{$\Cfour$-free} if it has no induced directed four-cycle, that is, a cycle $a\to b\to c\to d\to a$ on distinct vertices with both diagonals absent. Define
 \begin{equation}\label{eq:fdf-def}
   \FDF(\Gamma)=\left\{e\in\binom V3 \ \middle|\
   \begin{array}{l}\Gamma[e]\text{ has no isolated vertex}\\
   \text{and no vertex of out-degree two}\end{array}\right\},
   \qquad \cH(\Gamma)=\binom V3\setminus\FDF(\Gamma).
 \end{equation}
-If all four triples of a $4$-set $X\subseteq V$ belonged to $\FDF(\Gamma)$, then every vertex of $\Gamma[X]$ would have total degree at least~$2$ and out-degree at most~$1$; this forces four arcs, total degree~$2$, and out-degree~$1$ at every vertex, hence an induced $\Cfour$. Thus $\cH(\Gamma)$ is a $(3,4)$-graph (and $\FDF(\Gamma)$ is $K_4^{(3)}$-free) whenever $\Gamma$ is $\Cfour$-free; the same four-vertex observation shows $|\FDF(\Gamma)|\le3$ at $N=4$. In \cite{FonDerFlaass1988}, condition~(T1) uses in-degree~$2$ instead of out-degree~$2$, so $\cH(\Gamma)$ coincides with the $(3,4)$-graph of \cite{FonDerFlaass1988} applied to the arc-reversed orientation $\Gamma^{\mathrm{op}}$.
+If all four triples on a $4$-set belonged to $\FDF$, every vertex there would have total degree at least two and out-degree at most one. Summing forces equality throughout, giving an induced $\Cfour$. Thus $\cH(\Gamma)$ is a $(3,4)$-graph whenever $\Gamma$ is $\Cfour$-free. It agrees with the construction of \cite{FonDerFlaass1988} on the reversed orientation, since condition~(T1) there uses in-degree two.
 
-Fon-Der-Flaass \cite{FonDerFlaass1988} (Russian original, pp.~546--550, especially Theorem~2 and the concluding remark) stated Tur\'an's conjecture in its exact finite form $f(N)=\varphi(N)$, proved that all Tur\'an, Brown, and Kostochka constructions arise as $\cH(\Gamma)$ (characterizing equality on balanced complete tripartite shadows at $N=3n$), established an elementary lower bound growing as $\frac{1}{14}N^3$ (asymptotic density $3/7$), and asked whether the gap to $\varphi(N)\sim\frac{2}{27}N^3$ suffices to yield a counterexample to Tur\'an's conjecture through this construction. Razborov \cite[Footnote~1 and Conjecture~2]{Razborov2011} recast the question in flag algebras as the asymptotic density conjecture $\pi_{\mathrm{FDF}}(\rho_3)\ge4/9$ (which he named the Fon-der-Flaass conjecture), proved $7/16$ unconditionally, and obtained $4/9$ for complete multipartite shadows and for dense shadows. Phan \cite{Phan2025} gave an elementary proof of the $7/16$ bound. Recently, Bettens \cite{Bettens2026} proved the asymptotic $4/9-o(1)$ conjecture for the full class via oriented flag algebras and exact semidefinite certificates. Applying Bettens's asymptotic theorem to independent blow-ups yields the finite inequality $2|\FDF(\Gamma)|+M\le 5N^3/27$, where $M$ is the number of arcs (Section~\ref{sec:formal}); at $N=3n$ this already implies the desired upper bound whenever $M\ge 3n^2$, while leaving a residual of $3n^2-M$ in the doubled count when $M<3n^2$. Our main theorem determines the exact integer optimum at every finite order $N\ge0$.
+Fon-Der-Flaass \cite[pp.~546--550]{FonDerFlaass1988} exhibited the Tur\'an, Brown and Kostochka examples in this class, characterized equality on balanced complete tripartite shadows at $N=3n$ and proved an asymptotic lower bound of $3/7$. He asked whether the construction could disprove $f(N)=\varphi(N)$. Razborov \cite[Footnote~1 and Conjecture~2]{Razborov2011} formulated the asymptotic $4/9$ conjecture, proved $7/16$ in general and obtained $4/9$ for complete multipartite and dense shadows. Phan \cite{Phan2025} gave an elementary proof of $7/16$. Bettens \cite{Bettens2026} proved the full asymptotic conjecture. Section~\ref{sec:formal} explains the finite bound obtained from his theorem by independent blow-ups.
 
 \begin{theorem}[Exact bound at every order]\label{thm:exact}
 Let $N\ge0$, set $n=\lfloor N/3\rfloor$, and let $\Gamma$ be a $\Cfour$-free oriented graph on $N$ vertices. Then
@@ -90,11 +90,11 @@ Both bounds are attained at every order $N\ge0$.
 \end{theorem}
 
 \begin{proof}[Attainment]
-Partition $V$ into three independent sets $X,Y,Z$ of balanced sizes $a=\lfloor(N+2)/3\rfloor$, $b=\lfloor(N+1)/3\rfloor$, $c=\lfloor N/3\rfloor$, and orient all cross pairs cyclically as $X\to Y\to Z\to X$. Every directed cycle has length divisible by~$3$, so the orientation is $\Cfour$-free. A triple in $\FDF$ either meets all three parts or takes two vertices from one part and one from its cyclic successor, giving
+Partition $V$ into independent sets $X,Y,Z$ of sizes $a=\lfloor(N+2)/3\rfloor$, $b=\lfloor(N+1)/3\rfloor$, $c=\lfloor N/3\rfloor$. Orient $X\to Y\to Z\to X$. Every directed cycle has length divisible by three. A triple in $\FDF$ meets all three parts or has two vertices in one part and one in its successor. Thus
 \[
   |\FDF| = abc + \binom a2 b + \binom b2 c + \binom c2 a.
 \]
-Direct substitution yields $B_N/2$ in each residue class and confirms that $B_N$ is even for all $N\ge0$. In particular, once Theorem~\ref{thm:exact} is proved, balanced part sizes maximize $|\FDF|$ among all cyclic tripartite blow-ups of a given order.
+Substitution gives $B_N/2$ in each case, so $B_N$ is even. The upper bound will therefore also prove optimality among cyclic blow-ups with arbitrary part sizes.
 \end{proof}
 
 \begin{corollary}[Quantitative density]\label{cor:any-N}
@@ -108,30 +108,27 @@ The first inequality is attained whenever $3\mid N$, so the leading $1/N$ coeffi
 \end{corollary}
 
 \begin{proof}
-Checking the three residue classes shows $27B_N\le N^2(5N-9)$ for all $N\ge3$, with equality whenever $3\mid N$. Subtracting from $54\binom N3=9N(N-1)(N-2)$ and dividing by $54\binom N3$ yields the first inequality; since $6N-10<6(N-1)$, the second inequality and the $\varepsilon$-threshold follow immediately.
+Substitution gives $27B_N\le N^2(5N-9)$, with equality for $3\mid N$. Apply \eqref{eq:exact} and divide by $\binom N3$ for the first bound. For the second use $6N-10<6(N-1)$.
 \end{proof}
 
 \subsection*{Overview of the proof}
-The identity in Section~\ref{sec:reduction} reduces Theorem~\ref{thm:exact} to comparing an undirected shadow functional $H(\Gamma)$ with an out-degree dispersion $D_h(\Gamma)$. Sections~\ref{sec:core} and~\ref{sec:outer} control $H(\Gamma)$ by repairing an optimal bipartite core and discharging the exterior. If no positive core exists, a rational weight transfer settles the inequality in Section~\ref{sec:nocore}. Otherwise, the Ferrers bound of Section~\ref{sec:ferrers} and its extension by directed symmetrization in Section~\ref{sec:clone} supply lower bounds on $D_h(\Gamma)$. Section~\ref{sec:closure} closes the comparison uniformly across all three residue classes, analytically for $r\ge15$ and by a finite integer verification for $2\le r\le14$. Sections~\ref{sec:extremizers} and~\ref{sec:formal} study extremal structure, stability, and the Lean~4 formalization.
-
+Section~\ref{sec:reduction} reduces the problem to comparing a shadow functional $H$ with an out-degree penalty $D_h$. Sections~\ref{sec:core}--\ref{sec:nocore} bound $H$ by repairing a bipartite core or transferring vertex weights. Sections~\ref{sec:ferrers}--\ref{sec:clone} bound $D_h$ by Ferrers nesting and symmetrization. Section~\ref{sec:closure} combines the bounds, analytically for $r\ge15$ and by finite checks for $2\le r\le14$. Section~\ref{sec:extremizers} treats equality and stability.
 
 \section{An Identity for the Triple Count}\label{sec:reduction}
 
-Let $\Gamma$ be an oriented graph on a finite vertex set $V$ of size $N\ge0$, with underlying simple shadow graph $G$. Write $u\to v$ for a directed arc of $\Gamma$ and $u\sim v$ for an edge of $G$. For $S\subseteq V$ and $u\in V$, let $o_S(u)$ and $d_S(u)$ be the out-degree of $u$ into $S$ and the shadow degree of $u$ into $S$, abbreviating $o_u=o_V(u)$ and $d_u=d_V(u)$. Let $M=\sum_{u\in V} o_u = e(G)$ be the number of arcs and $T=T(G)$ the number of triangles in $G$. For any simple graph $R$ on a finite set $S$, write $e(R)$ for its edge count, $T(R)$ for its triangle count, and $O_R(S)$ (or $O(S)$ when $R=G[S]$) for the number of unordered triples in $\binom S3$ spanning an odd number ($1$ or~$3$) of edges of $R$.
-
-Associate to every integer $N\ge0$ the global parameters
+Let $G$ be the simple graph underlying $\Gamma$, called its \emph{shadow}. Write $u\to v$ for an arc and $u\sim v$ for a shadow edge. Write $o_S(u),d_S(u)$ for the out-degree and shadow degree into $S$, abbreviated to $o_u,d_u$ for $S=V$. For a graph $R$ on $S$, let $e(R),T(R),O_R(S)$ count its edges, triangles and triples spanning an odd number of edges. Put $M=e(G)=\sum_u o_u$, $T=T(G)$ and $O(S)=O_{G[S]}(S)$. Set
 \begin{equation}\label{eq:global-params}
   h\coloneqq \lceil N/3\rceil,\qquad
   s\coloneqq 3h-N\in\{0,1,2\},\qquad
   t\coloneqq N-2h=h-s,
 \end{equation}
-so that $N=3t+2s=2h+t$, and $t\ge1$ for all $N\notin\{0,1,2,4\}$ (in particular $N=3$ has $t=1,s=0$). Define the \emph{out-degree dispersion} centered at~$h$ and the \emph{shadow functionals} by
+so $N=3t+2s=2h+t$. Define the \emph{out-degree dispersion} and the \emph{shadow functionals} by
 \begin{align}
   D_h(\Gamma) &\coloneqq \sum_{v\in V}(h-o_v)(h-o_v-1), \label{eq:def-D}\\
   H_0(\Gamma) &\coloneqq tM - O(V) - t^2(N-t), \qquad
   H(\Gamma) \coloneqq H_0(\Gamma) + s(s-1). \label{eq:def-H}
 \end{align}
-We often abbreviate $D=D_h(\Gamma)$. Notice that $H=H_0$ when $s\in\{0,1\}$, and $H=H_0+2$ when $s=2$.
+We abbreviate $D=D_h(\Gamma)$.
 
 \begin{lemma}[Odd-triple identity]\label{lem:odd-id}
 For every simple graph $R$ on a finite vertex set $S$,
@@ -141,11 +138,7 @@ For every simple graph $R$ on a finite vertex set $S$,
 \end{lemma}
 
 \begin{proof}
-A triple spanning $j\in\{0,1,2,3\}$ edges has oddness indicator $j-2\binom j2+4\binom j3$. Summing over $\binom S3$ gives
-\[
-  O_R(S) = (|S|-2)e(R) - 2\sum_{v\in S}\binom{d_R(v)}{2} + 4T(R),
-\]
-which rearranges to \eqref{eq:odd-id} via $\sum_v d_R(v)=2e(R)$.
+For a triple spanning $j$ edges the parity indicator is $j-2\binom j2+4\binom j3$. Summing gives $(|S|-2)e(R)-2\sum_v\binom{d_R(v)}2+4T(R)$, which simplifies to \eqref{eq:odd-id}.
 \end{proof}
 
 \begin{proposition}[Global reduction]\label{prop:global-red}
@@ -158,31 +151,19 @@ Moreover, $D_h(\Gamma)$ is a nonnegative even integer and $H(\Gamma)-D_h(\Gamma)
 \end{proposition}
 
 \begin{proof}
-For each unordered triple $X\in\binom V3$ spanning $m_X=e(G[X])\in\{0,1,2,3\}$ shadow edges, checking the four values of $m_X$ confirms
-\[
-  \ind{m_X\ge2} = \frac{m_X - \ind{m_X\text{ odd}}}{2}.
-\]
-The triples with no isolated vertex are precisely those with $m_X\ge2$, and among them a triple has a vertex of out-degree~$2$ if and only if it is counted (necessarily once) in $\sum_{v\in V}\binom{o_v}{2}$. Summing $2\ind{m_X\ge2}$ over $\binom V3$ and subtracting $2\sum_v\binom{o_v}{2}$ gives
-\[
-  2|\FDF(\Gamma)| = (N-2)M - O(V) - 2\sum_{v\in V}\binom{o_v}{2}.
-\]
-On the other hand, expanding $(h-o_v)(h-o_v-1)=h(h-1)-2(h-1)o_v+2\binom{o_v}{2}$ over $v\in V$ yields
-\[
-  D_h(\Gamma) = Nh(h-1) - 2(h-1)M + 2\sum_{v\in V}\binom{o_v}{2}.
-\]
-Adding the two identities cancels $2\sum_v\binom{o_v}{2}$ and gives \eqref{eq:fdf-D-odd}, since $(N-2)-2(h-1)=N-2h=t$. Checking the three residue classes directly verifies
-\[
-  B_N = Nh(h-1) + t^2(N-t) - s(s-1)
-\]
-for every $N\ge0$, and subtracting this from \eqref{eq:fdf-D-odd} yields \eqref{eq:fdf-H-D}. Since $h-o_v\in\mathbb{Z}$, each summand of $D_h(\Gamma)$ is nonnegative and even; since $B_N$ is even, $H(\Gamma)-D_h(\Gamma)$ is even, so $H\le D_h$ is equivalent to $H<D_h+2$.
+A triple with $m$ edges has no isolated vertex precisely when $m\ge2$, and $2\ind{m\ge2}=m-\ind{m\text{ odd}}$. Among these triples, each excluded by \eqref{eq:fdf-def} has a unique vertex of out-degree two. Counting and expanding \eqref{eq:def-D} gives
+\begin{align*}
+  2|\FDF(\Gamma)|&=(N-2)M-O(V)-2\sum_v\binom{o_v}{2},\\
+  D&=Nh(h-1)-2(h-1)M+2\sum_v\binom{o_v}{2}.
+\end{align*}
+Adding gives \eqref{eq:fdf-D-odd}. In each residue class $B_N=Nh(h-1)+t^2(N-t)-s(s-1)$, giving \eqref{eq:fdf-H-D}. Now $B_N$ is even and each summand of $D$ is a product of consecutive integers.
 \end{proof}
 
-Orders $N\in\{0,1,2\}$ have no triples ($B_N=0$) and $N=4$ satisfies $|\FDF(\Gamma)|\le3=B_4/2$ by the four-vertex observation in Section~\ref{sec:intro}. In proving Theorem~\ref{thm:exact}, we therefore assume $t\ge1$ and $N=3t+2s$ with $s\in\{0,1,2\}$.
-
+For $N\le2$ there are no triples. For $N=4$, Section~\ref{sec:intro} gives $|\FDF|\le3=B_4/2$. All remaining orders have $t\ge1$.
 
 \section{Bipartite Cores and Repair}\label{sec:core}
 
-We now study the undirected functional $H_0(G)=tM-O(V)-t^2(N-t)$. Nothing in Sections~\ref{sec:core} and~\ref{sec:outer} uses the orientation or $\Cfour$-freeness, and the identities require only $N=3t+2s$ with integers $t\ge1$ and $s\ge0$ (so they apply verbatim to the rationally split graphs of Section~\ref{sec:nocore}, where $t$ and $s$ scale by a common integer factor).
+Sections~\ref{sec:core} and~\ref{sec:outer} concern only the shadow $G$. We allow any integers $t\ge1$, $s\ge0$ with $N=3t+2s$, since Section~\ref{sec:nocore} scales both parameters by a common denominator.
 
 \subsection{Core selection and local error-degree caps}
 Call a pair $(A,B)$ of disjoint subsets of $V$ \emph{admissible} if $|A|,|B|\ge t$. Write $U\coloneqq A\cup B$, $C\coloneqq V\setminus U$, and set
@@ -190,19 +171,11 @@ Call a pair $(A,B)$ of disjoint subsets of $V$ \emph{admissible} if $|A|,|B|\ge 
   \alpha\coloneqq |A|-t\ge0,\qquad \beta\coloneqq |B|-t\ge0,\qquad
   R\coloneqq \alpha+\beta,\qquad c\coloneqq |C|=t+2s-R.
 \]
-Define the \emph{error graph} on $U$ as the symmetric difference
-\[
-  J \coloneqq G[U]\triangle K_{A,B},
-\]
-whose edges are the shadow edges inside $A$ (count~$a$), the shadow edges inside $B$ (count~$b$), and the missing cross pairs between $A$ and $B$ (count~$m$). Put $e\coloneqq e(J)=a+b+m$ and $k\coloneqq\min(a,b)$, and write $\delta_v\coloneqq d_J(v)$ for the error degree of $v\in U$. Define the \emph{core score}
+The \emph{error graph} $J=G[U]\triangle K_{A,B}$ has $a$ edges inside $A$, $b$ inside $B$ and $m$ missing cross pairs. Write $e=e(J)=a+b+m$, $k=\min(a,b)$ and $\delta_v=d_J(v)$. Define the \emph{core score}
 \begin{equation}\label{eq:score-def}
   p(A,B) \coloneqq \alpha\beta - e = e_G(A,B) - a - b - t(|A|+|B|) + t^2.
 \end{equation}
-We use two selection rules, depending on whether a positive score occurs:
-\begin{itemize}[leftmargin=1.6em]
-  \item A \emph{positive core} is an admissible pair with $p(A,B)>0$. Whenever a positive core exists, we choose one maximizing $p(A,B)$ and, among ties, \emph{minimizing} $R=\alpha+\beta$.
-  \item When no positive core exists, a \emph{zero core} is an admissible pair with $p(A,B)=0$ and $R>0$. Whenever strict extension costs are needed, we choose a zero core \emph{maximizing} $R$.
-\end{itemize}
+A \emph{positive core} is an admissible pair with $p>0$. We select one maximizing $p$, breaking ties by \emph{minimizing} $R$. In the absence of positive cores we call an admissible pair with $p=0$ and $R>0$ a \emph{zero core}. When strict extension costs are needed we choose a zero core \emph{maximizing} $R$.
 
 \begin{lemma}[Local error-degree caps]\label{lem:core-caps}
 If $(A,B)$ is a selected positive core (maximizing $p$ and then minimizing $R$), then $\alpha,\beta\ge1$ and
@@ -213,11 +186,11 @@ If no positive core exists and $(A,B)$ is any zero core, then $\delta_v\le\beta$
 \end{lemma}
 
 \begin{proof}
-Positivity $p=\alpha\beta-e>0$ forces $\alpha,\beta\ge1$. For any $v\in A$ with $\alpha\ge1$, deleting $v$ gives an admissible pair $(A\setminus\{v\},B)$ with excess sum $R-1$ and error count $e-\delta_v$, hence
+Positivity forces $\alpha,\beta\ge1$. For $v\in A$ and $\alpha\ge1$, deletion preserves admissibility and gives
 \begin{equation}\label{eq:score-del}
   p(A\setminus\{v\},B) = (\alpha-1)\beta - (e-\delta_v) = p(A,B) - \beta + \delta_v.
 \end{equation}
-For a selected positive core, the tie-breaking rule forces $p(A\setminus\{v\},B)<p(A,B)$, so $\delta_v\le\beta-1$. On a zero core in a graph without positive cores, \eqref{eq:score-del} gives $\delta_v\le\beta$ when $\alpha\ge1$, while $\alpha=0$ forces $e=0$ and $\delta_v=0\le\beta$. Exchanging $A$ and $B$ gives the bounds on $B$.
+The score falls strictly for a selected positive core by minimality of $R$, and weakly for a zero core. If $\alpha=0$ on a zero core then $e=0$. Interchange the sides for the bounds on $B$.
 \end{proof}
 
 \subsection{Neighborhood counting and the degree--triangle bound}
@@ -249,7 +222,7 @@ Furthermore, if $\delta_u\le X$ on $A$ and $\delta_v\le Y$ on $B$, then, writing
 \end{lemma}
 
 \begin{proof}
-Abbreviate $d_u=d_F(u)$, let $t_u$ be the number of triangles containing $u$, and let $f_u$ be the number of edges of $F$ disjoint from the open neighborhood $N_F(u)$. Every edge meeting $N_F(u)$ is counted once in $\sum_{v\in N_F(u)} d_v$, with one extra count for each edge inside $N_F(u)$ (i.e., each triangle through~$u$). Thus
+Write $d_u=d_F(u)$, let $t_u$ count triangles through $u$ and $f_u$ edges disjoint from $N_F(u)$. The degree sum on $N_F(u)$ counts each incident edge once and each internal edge twice, giving
 \begin{equation}\label{eq:nbhd-id}
   \sum_{v\in N_F(u)} d_v = f - f_u + t_u.
 \end{equation}
@@ -261,17 +234,13 @@ Meanwhile, summing $(K-d_u)(K-d_v)\ge0$ over all edges $uv\in E(F)$ yields $K\su
 \[
   \Phi(F) \le Kf + \frac{f^2}{K} - \frac32 T(F) - \frac{1}{2K}\sum_{u\in S} d_u f_u.
 \]
-The first two bounds in $\phi(K,f)$ are immediate from $\sum_u d_u^2 = \sum_{uv}(d_u+d_v)\le f(f+1)$ and $\sum_u d_u^2\le K\sum_u d_u=2Kf$, and integrality yields the floor in \eqref{eq:phi-bound}. If $f>0$ and $Z(F)=Kf+f^2/K$, then $T(F)=0$ and $\sum_u d_u f_u=0$; hence for every nonisolated vertex~$u$, $f_u=0$ (so $N_F(u)$ is a vertex cover) and $T(F)=0$ (so $N_F(u)$ is independent).
+Also $\sum d_u^2=\sum_{uv\in E(F)}(d_u+d_v)\le f\min(f+1,2K)$. This and integrality give \eqref{eq:phi-bound}. Equality $Z(F)=Kf+f^2/K$ forces $T(F)=0$ and $d_u f_u=0$ for all $u$, so each nonempty neighborhood is an independent vertex cover.
 
-For \eqref{eq:Z-total}, Lemma~\ref{lem:core-caps} supplies the weak caps $\delta_v\le K=\max(\alpha,\beta)$ on both sides, and $e\le\alpha\beta=K(R-K)$ gives $Ke+e^2/K\le Re$. (Here $e\le\alpha\beta$ follows directly from $p\ge0$.) For \eqref{eq:Z-sides}, start from $G[A]\sqcup G[B]$ and insert the $m$ missing cross pairs as error edges. Each inserted edge $uv$ ($u\in A, v\in B$) increases $\delta_u^2+\delta_v^2$ by at most $(2X-1)+(2Y-1)=2(X+Y-1)$ and cannot destroy any triangle, giving \eqref{eq:Z-sides}.
+For \eqref{eq:Z-total} use Lemma~\ref{lem:core-caps} and $e\le\alpha\beta=K(R-K)$. For \eqref{eq:Z-sides}, insert the $m$ missing cross pairs into $G[A]\sqcup G[B]$. Each insertion increases the degree-square sum by at most $(2X-1)+(2Y-1)$ and destroys no triangle.
 \end{proof}
 
 \subsection{Exact core repair identity}
-A complete bipartite graph has even edge parity on every triple, which makes it a natural reference graph for measuring errors. Fix an admissible core $(A,B)$ with exterior $C=V\setminus U$. For each $z\in C$, let $M_z\coloneqq\{v\in U: z\not\sim v\}$ be its set of non-neighbors in the core, and set $a_z\coloneqq|M_z\cap A|$, $b_z\coloneqq|M_z\cap B|$, $u_z\coloneqq\min(a_z,b_z)$, and $x_z\coloneqq|a_z-b_z|$. Assign $z$ a \emph{sign} $\varepsilon_z\in\{+1,-1\}$ by
-\[
-  \varepsilon_z \coloneqq \begin{cases} +1 & \text{if } a_z\ge b_z,\\ -1 & \text{if } a_z<b_z, \end{cases}
-\]
-identifying $+1$ with side~$A$ and $-1$ with side~$B$. Define its \emph{extension cost} $\ell_z$ and the \emph{pairwise sign} $\sigma_{zw}$ by
+For $z\in C$ put $M_z=\{v\in U:z\not\sim v\}$, $a_z=|M_z\cap A|$, $b_z=|M_z\cap B|$, $u_z=\min(a_z,b_z)$ and $x_z=|a_z-b_z|$. Give $z$ sign $\varepsilon_z=+1$ (side $A$) if $a_z\ge b_z$ and $-1$ (side $B$) otherwise. Define the extension cost $\ell_z$ and the pair sign $\sigma_{zw}$ by
 \begin{equation}\label{eq:ell-sigma}
   \ell_z \coloneqq t + \varepsilon_z(\alpha-\beta) - x_z,
   \qquad \sigma_{zw} \coloneqq \varepsilon_z\varepsilon_w.
@@ -296,50 +265,28 @@ For every simple graph $G$ on $N=3t+2s$ vertices and every admissible core $(A,B
 \end{proposition}
 
 \begin{proof}
-Let $G_{\mathrm{tri}}$ be the complete tripartite graph on $(A,B,C)$, and let $G'$ be the \emph{core-repaired graph} obtained from $G$ by replacing $G[U]$ with $K_{A,B}$ while keeping all edges incident with $C$.
+Replace $G[U]$ by $K_{A,B}$ to form $G'$. First compare $G'$ to the complete tripartite graph on $(A,B,C)$. There only rainbow triples are odd, so $H_0=t(|A||B|+|U|c)-|A||B|c-t^2(N-t)=(R-2s)\alpha\beta$. We compute the change in $O(V)-tM$.
 
-\emph{Step 1: $G_{\mathrm{tri}}\to G'$.}
-In $G_{\mathrm{tri}}$, $e(G_{\mathrm{tri}})=|A||B|+(|A|+|B|)c$ and $O_{G_{\mathrm{tri}}}(V)=|A||B|c$ (only rainbow triples are odd). Substituting $|A|=t+\alpha$, $|B|=t+\beta$, $c=t+2s-R$, and $N=3t+2s$ gives
+For each $z\in C$, parity flips on core pairs meeting $M_z$ once. Internal pairs become odd and cross pairs become even, so the net cost is
 \[
-  H_0(G_{\mathrm{tri}}) = -(|A|-t)(|B|-t)(c-t) = (R-2s)\alpha\beta.
+  t(a_z+b_z)+a_z(|A|-a_z)+b_z(|B|-b_z)-a_z(|B|-b_z)-b_z(|A|-a_z)
+  =x_z\ell_z+2tu_z.
 \]
-We compare $G'$ with $G_{\mathrm{tri}}$ by grouping edges and triples according to their intersection with $C$ (both graphs equal $K_{A,B}$ on $U$, where $O(U)=0$):
-\begin{itemize}[leftmargin=1.6em]
-  \item \emph{One vertex $z\in C$:} Deleting the $a_z+b_z$ missing edges between $z$ and $U$ reduces $tM$ by $t(a_z+b_z)$. Among triples $\{u,v,z\}$ with $u,v\in U$, parity flips precisely on internal pairs meeting $M_z$ once (becoming odd) and cross pairs meeting $M_z$ once (becoming even). The net increase in $O(V)$ at~$z$ is therefore
-  \[
-    a_z(|A|-a_z)+b_z(|B|-b_z)-a_z(|B|-b_z)-b_z(|A|-a_z)
-    = (\alpha-\beta)(a_z-b_z)-(a_z-b_z)^2.
-  \]
-  Adding $t(a_z+b_z)=t(x_z+2u_z)$ gives $x_z\ell_z+2tu_z$ in both sign cases.
-  \item \emph{Two vertices $\{z,w\}\in\binom C2$:} In $G_{\mathrm{tri}}$, triples $\{z,w,v\}$ ($v\in U$) are even. In $G'$, if $z\not\sim w$, such a triple is odd precisely when $v\in M_z\triangle M_w$ (net cost $|M_z\triangle M_w|=f_{zw}$). If $z\sim w$, $tM$ gains~$t$ while $\{z,w,v\}$ is odd precisely when $v\notin M_z\triangle M_w$, giving net increase $(|U|-|M_z\triangle M_w|)-t = (t+R)-|M_z\triangle M_w| = f_{zw}$ in $O(V)-tM$.
-  \item \emph{Three vertices in $C$:} $G'[C]=G[C]$ adds $O(C)$ to $O(V)$.
-\end{itemize}
-Summing gives $H_0(G')=(R-2s)\alpha\beta-\mathcal{E}(G;A,B)$.
+For a pair $z,w\in C$, let $m'=|M_z\triangle M_w|$. With a third vertex in $U$ the number of odd triples becomes $m'$ for a non-edge and $|U|-m'$ for an edge. Subtracting $t$ in the latter case gives $f_{zw}$ in either case. Triples in $C$ contribute $O(C)$, so $H_0(G')=(R-2s)\alpha\beta-\mathcal{E}$.
 
-\emph{Step 2: $G'\to G$.}
-Restoring $J$ inside $U$ adds $a+b$ internal edges and removes $m$ cross edges, changing $e(G)$ by $e-2m$. Triples with at most one vertex in $U$ do not change parity.
-\begin{itemize}[leftmargin=1.6em]
-  \item \emph{Inside $U$:} Since every triple in $K_{A,B}$ is even, $O_G(U)-O_{G'}(U)=O_J(U)=(2t+R)e-Z(J)$ by Lemma~\ref{lem:odd-id}.
-  \item \emph{Mixed triples $\{u,v,z\}$ ($u,v\in U$, $z\in C$):} Parity flips if and only if $uv\in E(J)$, moving from even to odd on the $b_z^{\mathrm{mix}}$ counted pairs and from odd to even on the remaining $e-b_z^{\mathrm{mix}}$ edges of $J$, for a net change of $2b_z^{\mathrm{mix}}-e$ at~$z$.
-\end{itemize}
-Combining both steps and using $c-t-R=-2(R-s)$ gives
-\begin{align*}
-  H_0(G)-H_0(G') &= t(e-2m) - \bigl[(2t+R)e-Z(J)\bigr] - \sum_{z\in C}(2b_z^{\mathrm{mix}}-e) \\
-                 &= -2(R-s)e - 2tm + Z(J) - 2\sum_{z\in C} b_z^{\mathrm{mix}},
-\end{align*}
-which adds to $H_0(G')$ to yield \eqref{eq:core-repair}.
+Restoring $J$ changes the edge count by $e-2m$. Inside $U$ every triple was even, so the odd count rises by $O_J(U)=(2t+R)e-Z(J)$ by Lemma~\ref{lem:odd-id}. For a fixed $z\in C$, parity flips on the $e$ pairs of $J$, exactly $b_z^{\mathrm{mix}}$ becoming odd. No other triples change. Hence
+\[
+ H_0(G)-H_0(G')=t(e-2m)-(2t+R)e+Z(J)-\sum_{z\in C}(2b_z^{\mathrm{mix}}-e),
+\]
+giving \eqref{eq:core-repair} since $c-t-R=-2(R-s)$.
 \end{proof}
 
-For a selected positive core, or a zero core in a graph without positive cores, applying $Z(J)\le Re$ from \eqref{eq:Z-total} gives the compact bound
+For a selected positive core or a zero core, \eqref{eq:Z-total} now gives
 \begin{equation}\label{eq:zero-bd}
-  H_0(G) \le (R-2s)p(A,B) - 2tm - 2\sum_{z\in C} b_z^{\mathrm{mix}} - \mathcal{E}(G;A,B),
+  H_0(G) \le (R-2s)p(A,B) - 2tm - 2\sum_{z\in C} b_z^{\mathrm{mix}} - \mathcal{E}(G;A,B).
 \end{equation}
-which simplifies on any zero core ($p=0$) to $H_0(G)\le -2tm - 2\sum_{z\in C} b_z^{\mathrm{mix}} - \mathcal{E}(G;A,B)$.
-
 
 \section{Discharging the Exterior}\label{sec:outer}
-
-We now estimate the exterior cost $\mathcal{E}(G;A,B)$ using core-extension inequalities and deduce the two shadow upper bounds for positive cores.
 
 \subsection{Extension inequalities}
 \begin{lemma}[Subset and weighted extension]\label{lem:outer-weights}
@@ -358,7 +305,7 @@ Partition $S=S_A\sqcup S_B$ according to $\varepsilon_z=\pm1$. Expanding \eqref{
 \[
   p(A\cup S_A,\,B\cup S_B) = p(A,B) - \sum_{z\in S}\ell_z - \sum_{zw\in E(G[S])}\sigma_{zw}.
 \]
-Under either selection rule, extending $(A,B)$ cannot increase $p$, proving \eqref{eq:ext-subset}. Taking $S=\{z\}$ yields $\ell_z\ge0$; on a maximum-$R$ zero core, $\ell_z=0$ would yield a zero core of excess $R+1$, so $\ell_z\ge1$. Finally, including each $z\in C$ independently in a random subset $S\subseteq C$ with probability $W_z/d$, taking expectations in \eqref{eq:ext-subset}, and multiplying by~$d$ gives \eqref{eq:ext-weighted}.
+Maximality of $p$ gives \eqref{eq:ext-subset}. Taking a singleton gives $\ell_z\ge0$, strictly for a maximum-$R$ zero core since equality would increase $R$. Include each $z$ independently with probability $W_z/d$ and multiply the expected inequality by $d$ to obtain \eqref{eq:ext-weighted}.
 \end{proof}
 
 \subsection{Unified exterior estimate}
@@ -382,22 +329,11 @@ Assume \eqref{eq:ext-subset} holds for an admissible core $(A,B)$ on $N=3t+2s$ v
 \end{proposition}
 
 \begin{proof}
-We first prove part~(a) and all cases of part~(b) other than case~(i) with $1\le t\le3$ by a single discharging argument parameterized by a credit factor $\gamma\in[1,2]$, defined by
-\[
-  \begin{array}{lcc}
-  \toprule
-  \text{Regime} & \gamma & \text{Degree bound}\\ \midrule
-  \text{Ordinary (a)} & 2 & d_C(z)\le t-v\\
-  \text{(b)(i) with }t\ge4 & 2t/(t+2) & d_C(z)\le t+2\\
-  \text{(b)(ii)} & 2t/(t+1) & d_C(z)\le t+1\\
-  \text{(b)(iii)} & 2t/(t+2) & d_C(z)\le t+2\\ \bottomrule
-  \end{array}
-\]
-We shall establish the common lower bound
+Take $\gamma=2$ in (a) and $\gamma=2t/q$ in (b). Defer (b)(i) for $t\le3$ to Step~4. In every other case $1\le\gamma\le2$. We prove
 \begin{equation}\label{eq:ext-unified}
   \mathcal{E}(G;A,B) \ge \sum_{z\in C}\bigl(2t-\gamma d_C(z)\bigr)u_z.
 \end{equation}
-In the ordinary regime $2t-2d_C(z)\ge2v$, giving \eqref{eq:ordinary}; in the three fractional rows, $2t-\gamma d_C(z)\ge0$, giving $\mathcal{E}\ge0$.
+This gives (a) since $2t-2d_C(z)\ge2v$, and (b) since $d_C(z)\le q$.
 
 \emph{1.\ Point budget and charging.}
 Partition $C=C_+\sqcup C_-$ by $\varepsilon_z=\pm1$, and let $n_z$ be the size of the opposite sign class. Call $z\in C$ \emph{selected} if $\ell_z<n_z$, and set
@@ -407,24 +343,19 @@ Partition $C=C_+\sqcup C_-$ by $\varepsilon_z=\pm1$, and let $n_z$ be the size o
     (0,\,x_z) & \text{if } z\text{ is unselected}.
   \end{cases}
 \]
-Because $W_z\ell_z+P_z n_z\le x_z\ell_z$ holds directly from the selection rule, every $z\in C$ satisfies
+The selection rule gives $W_z\ell_z+P_z n_z\le x_z\ell_z$, hence
 \begin{equation}\label{eq:pt-budget}
   x_z\ell_z + 2tu_z \ge W_z\ell_z + P_z n_z + \gamma u_z d_C(z) + \bigl(2t-\gamma d_C(z)\bigr)u_z.
 \end{equation}
 
-Every selected vertex $z$ has at most $d=t+R/2$ same-sign neighbors in $C$: in the ordinary regime and cases~(ii)--(iii), $d_C(z)\le d$ directly; in case~(i) ($R=1$, $c=t+3$), selection and $\ell_z\ge1$ force $n_z\ge2$, so the number of same-sign neighbors of~$z$ is at most $c-n_z-1\le t<d$.
+A selected $z$ has at most $d=t+R/2$ same-sign neighbors. Indeed $d_C(z)\le d$ except possibly in (b)(i), where $c=t+3$ and $n_z>\ell_z\ge1$ leave at most $c-n_z-1\le t$ such neighbors.
 
-For each same-sign edge $ij\in E(G[C])$, put $\lambda_{ij}\coloneqq \min(W_i,W_j)/d\in[0,1]$, and send a charge of $\lambda_{ij}$ to each of the $n_i$ opposite-sign vertices $y\in C$:
-\begin{itemize}[leftmargin=1.6em]
-  \item If $y\sim i\iff y\sim j$, then $\{i,j,y\}$ spans $1$ or~$3$ edges in $G[C]$ and lies in $O(C)$. Since $\{i,j\}$ is the unique same-sign pair in $\{i,j,y\}$ and $\lambda_{ij}\le1$, the total charge sent to odd triples is at most $O(C)$.
-  \item Otherwise, charge $\lambda_{ij}$ to the unique opposite-sign non-edge among $\{i,y\},\{j,y\}$—say $\{i,y\}$ when $i\not\sim y$ and $j\sim y$. Every $j$ charging $\{i,y\}$ from $i$'s side is a same-sign neighbor of~$i$ with $i$ selected (else $\lambda_{ij}=0$), contributing at most $W_i/d$. Since $i$ has at most~$d$ same-sign neighbors, $\{i,y\}$ receives at most $W_i\le x_i$ from $i$'s side and symmetrically at most $x_y$ from $y$'s side, whereas opposite signs give $f_{iy}=|M_i\triangle M_y|\ge x_i+x_y$.
-\end{itemize}
-Hence
+For each same-sign edge $ij$ and each opposite-sign vertex $y$, allocate $\lambda_{ij}=\min(W_i,W_j)/d\le1$ as follows. If $y$ is adjacent to both endpoints or neither, charge the odd triple $\{i,j,y\}$, whose unique same-sign pair is $ij$. Otherwise charge the missing pair, say $iy$. A positive charge from $i$'s side requires $i$ selected, so at most $d$ choices of $j$ contribute at most $W_i/d$ each. Including charges from $y$'s side gives at most $W_i+W_y\le x_i+x_y\le |M_i\triangle M_y|=f_{iy}$ by opposite signs. Thus
 \begin{equation}\label{eq:q-budget}
   \sum_{\substack{ij\in E(G[C])\\\varepsilon_i=\varepsilon_j}} n_i\lambda_{ij}
   \le O(C) + \sum_{\substack{\{i,y\}\in\binom C2\\\varepsilon_i\neq\varepsilon_y,\,i\not\sim y}} f_{iy}.
 \end{equation}
-Non-edges of equal sign have $f_{ij}=|M_i\triangle M_j|\ge0$, summing $P_z n_z$ supplies $P_i+P_j$ to every opposite-sign edge $ij$, and summing $\gamma u_z d_C(z)$ supplies $\gamma(u_i+u_j)$ to every edge $ij\in E(G[C])$. Combining \eqref{eq:pt-budget}, \eqref{eq:q-budget}, and Lemma~\ref{lem:outer-weights} \eqref{eq:ext-weighted}, inequality \eqref{eq:ext-unified} reduces to verifying, for every edge $ij\in E(G[C])$ with $w\coloneqq u_i+u_j$,
+Equal-sign non-edges cost at least zero. The terms $P_z n_z$ cover $P_i+P_j$ on each opposite-sign edge, and $\gamma u_z d_C(z)$ supplies $\gamma(u_i+u_j)$ on every edge. By \eqref{eq:pt-budget}, \eqref{eq:q-budget} and \eqref{eq:ext-weighted}, it remains to prove, for each edge $ij$ with $w=u_i+u_j$,
 \begin{equation}\label{eq:edge-tests}
   \begin{aligned}
     f_{ij} + \gamma w + n_i\lambda_{ij} &\ge \frac{W_iW_j}{d} &&\text{if }\varepsilon_i=\varepsilon_j,\\
@@ -438,13 +369,7 @@ Assume without loss of generality that $\varepsilon_i=\varepsilon_j=+1$ and $W_i
 \begin{equation}\label{eq:same-cost}
   f_{ij} + w \ge \beta + |a_0-x-y-w| \ge \max\{0,\,W_j-\ell_i\},
 \end{equation}
-because $\ell_i=a_0-\beta-x$ and $W_j\le y\le y+w$. Put $\lambda\coloneqq\lambda_{ij}=W_i/d\in[0,1]$. If $W_i=0$, \eqref{eq:same-cost} gives the first test of \eqref{eq:edge-tests} immediately. Otherwise $i$ is selected, so $\ell_i<n_i$, and
-\[
-  f_{ij} + \gamma w + n_i\lambda
-  \ge (\gamma-1)w + \lambda(W_j-\ell_i+n_i)
-  \ge \lambda W_j = \frac{W_iW_j}{d},
-\]
-with strict slack whenever $w>0$ and $\gamma>1$.
+since $\ell_i=a_0-\beta-x$ and $W_j\le y$. If $W_i=0$ this suffices. Otherwise $\ell_i<n_i$ and multiplying the last bound by $\lambda_{ij}=W_i/d\le1$ gives $f_{ij}+\gamma w+n_i\lambda_{ij}\ge(\gamma-1)w+\lambda_{ij}W_j$. In both cases the test is strict if $\gamma>1$ and $w>0$.
 
 \emph{3.\ Opposite-sign edge test.}
 Assume $\varepsilon_i=+1$, $\varepsilon_j=-1$, and interchange sides if necessary so that $a_0=|A|\le|B|=b_0$ (hence $a_0\le d\le b_0$). Put $x=x_i$, $y=x_j$. The side symmetric-difference estimates give
@@ -464,7 +389,7 @@ Adding this to $d$ times \eqref{eq:opp-A} cancels the absolute values and yields
   \ge -td + \gamma dw + (a_0-w)(b_0-w)
   = \chi(w) \coloneqq w^2 - (2-\gamma)dw + \frac{tR}{2} + \alpha\beta.
 \]
-In the ordinary regime $\gamma=2$, so $\chi(w)=w^2+\frac{tR}{2}+\alpha\beta\ge0$, with strict inequality whenever $R>0$. In the three fractional rows, $\chi$ is a monic quadratic in $w\in\mathbb{Z}_{\ge0}$ whose real vertex and integer minimizer are:
+For $\gamma=2$ this is nonnegative, strictly so for $R>0$. In (b), minimize over nonnegative integers by rounding the vertex to the nearest integer.
 \[
   \begin{array}{lccc}
   \toprule
@@ -476,8 +401,8 @@ In the ordinary regime $\gamma=2$, so $\chi(w)=w^2+\frac{tR}{2}+\alpha\beta\ge0$
 \]
 This completes the proof of \eqref{eq:edge-tests} and hence of \eqref{eq:ext-unified}.
 
-\emph{4.\ Small thresholds: case~(b)(i) with $1\le t\le3$.}
-Here $(\alpha,\beta)=(0,1)$, $|A|=t$, $|B|=t+1$, $L=t+1$, $c=t+3$, and $\ell_z\ge1$ for all $z\in C$. Put $p_z\coloneqq x_z\ell_z+2tu_z$. On sign~$+1$, $\ell_z=t-1-x_z\ge1$ forces $t\ge2$, $0\le x_z\le t-2\le1$, and $p_z\ge x_z+2tu_z$. On sign~$-1$, $1\le x_z\le t$ gives $x_z(t+1-x_z)\ge t$ and $p_z\ge t+2tu_z$. Distributing $p_z$ equally across the $t+2$ pairs containing~$z$ gives
+\emph{4.\ Case (b)(i) for $t\le3$.}
+Here $|A|=t$, $|B|=L=t+1$, $c=t+3$. Put $p_z=x_z\ell_z+2tu_z$. On sign $+1$, $\ell_z=t-1-x_z\ge1$ gives $0\le x_z\le t-2\le1$ and $p_z\ge x_z+2tu_z$. On sign $-1$, $1\le x_z\le t$ gives $x_z(t+1-x_z)\ge t$, so $p_z\ge t+2tu_z$. Summing over pairs gives
 \[
   (t+2)\mathcal{E}(G;A,B) \ge \sum_{\{i,j\}\in\binom C2}\bigl((t+2)f_{ij}+p_i+p_j\bigr).
 \]
@@ -491,14 +416,14 @@ On any non-edge, $f_{ij}\ge0$ and $p_i,p_j\ge0$, with equality forcing $M_i=M_j=
   \]
   This is positive for $x=0$; for $x=1$ we have $t=3$ and it equals $w-1\ge0$, with equality requiring $x=w=1$ (so $M_i,M_j\neq\emptyset$).
 \end{itemize}
-Thus $\mathcal{E}\ge0$. Moreover, if $\mathcal{E}=0$ and some $z\in C$ had $M_z\neq\emptyset$, then $z$ could lie on no non-edge, so $z$ would be adjacent to all $t+2\ge3$ other vertices of $C$, all having opposite sign to~$z$ and nonempty missing sets; any two of those neighbors have equal sign, contradicting strict positivity on equal-sign edges and non-edges with nonempty missing sets. Hence $M_z=\emptyset$ for all $z\in C$, making every edge cost $f_{ij}=t+1>0$ and forcing $E(G[C])=\emptyset$.
+Hence $\mathcal{E}\ge0$. At equality a vertex with $M_z\ne\emptyset$ must be adjacent to every other vertex of $C$, each of opposite sign and with nonempty missing set. Any two of those vertices then give strict inequality, a contradiction. Thus all $M_z$ are empty and no edge can occur since it would cost $t+1$.
 
 \emph{5.\ Strict equality in part~(c).}
-Assume $s=2$, $\alpha\le\beta$, $R\ge1$, $\ell_z\ge1$ for all $z\in C$, and $\mathcal{E}=0$. Since $c=t+4-R$, either $c-1\le t$ (ordinary regime with $v=0$, $\gamma=2$) or case~(b)(i) or~(b)(ii) applies; having settled case~(b)(i) for $t\le3$ above, we are in the discharging regime of~\eqref{eq:ext-unified}.
+Assume the hypotheses of (c) and $\mathcal{E}=0$. Since $c=t+4-R$, we are in (a) with $v=0$ for $R\ge3$ and in (b)(i)--(ii) otherwise. After Step~4 we may use \eqref{eq:ext-unified}.
 
-Suppose first that $u_z>0$ for some $z\in C$. Equality in~\eqref{eq:ext-unified} forces $\gamma d_C(z)=2t$, so $z$ is adjacent to every other vertex of $C$ (and $c\ge2$). If $\gamma>1$, the strict slacks in Steps~2--3 for $w\ge u_z>0$ force every incident edge $zj$ to be opposite-sign with both endpoints selected; then each $j\in C\setminus\{z\}$ has $n_j=|\{z\}|=1$, contradicting $j$ selected since $\ell_j\ge1$. The sole case with $\gamma=1$ is $t=1$, $R=2$ (case~(b)(ii), $c=3$, $q=2$). If $(\alpha,\beta)=(0,2)$, then $\ell_z=1-2-x_z\ge1$ excludes sign~$+1$, so all of $C$ has sign~$-1$ ($n_z=0$); equality in \eqref{eq:pt-budget} then forces $x_z=0$, contrary to sign~$-1$. If $(\alpha,\beta)=(1,1)$, then $\ell_z=1-x_z\ge1$ forces $x_z=0$ and hence sign~$+1$ throughout $C$ ($n_z=0$, $W_z=0$); since $d_C(z)=2$, some incident edge $zj$ exists, and \eqref{eq:same-cost} gives $f_{zj}+u_z+u_j\ge\beta=1>0$, contradicting edge-test equality.
+If $u_z>0$, equality forces $\gamma d_C(z)=2t$, so $z$ is adjacent to all other vertices in $C$. For $\gamma>1$, Steps~2--3 force every neighbor $j$ to have opposite sign and to be selected. But then $n_j=1\le\ell_j$. The remaining case $\gamma=1$ has $t=1,R=2,c=3$. For $(\alpha,\beta)=(0,2)$ the condition $\ell_i\ge1$ forces all signs negative. Then $n_i=0$, and equality in \eqref{eq:pt-budget} forces $x_i=0$, impossible. For $(1,1)$ we have $\ell_i=1-x_i\ge1$, so all signs are positive and all $W_i=0$. Any edge at $z$ gives strict inequality by \eqref{eq:same-cost} since $\beta=1$.
 
-Thus $u_z=0$ for all $z\in C$. Suppose $ij\in E(G[C])$ is an opposite-sign edge, with $\varepsilon_i=+1$ and $\varepsilon_j=-1$. Since $u_i=u_j=0$, we have $f_{ij}=L-x-y$. If $i$ is unselected, then $f_{ij}+P_i=L-y=2\alpha+\ell_j\ge1>0$; if $j$ is unselected, $f_{ij}+P_j=L-x=2\beta+\ell_i\ge1>0$. If both endpoints are selected and one is clipped (necessarily $y>d\ge x$ as $\alpha\le\beta$), then $f_{ij}+W_iW_j/d=L-y=2\alpha+\ell_j\ge1>0$. If both are selected and unclipped, then $d f_{ij}+xy\ge\chi(0)=tR/2+\alpha\beta>0$ since $R\ge1$. Hence every opposite-sign edge would have strictly positive slack in \eqref{eq:edge-tests}, contradicting equality in \eqref{eq:ext-unified}. Therefore every edge of $G[C]$ has equal sign, so \eqref{eq:same-cost} and its symmetric counterpart give $f_{ij}\ge0$ on every edge of $G[C]$. Since non-edge costs and $O(C)$ are also nonnegative, returning directly to \eqref{eq:ext-functional} yields $\sum_{z\in C} x_z\ell_z=0$. As $\ell_z\ge1$, every $z\in C$ satisfies $x_z=0$ and hence $M_z=\emptyset$. Finally, any edge $ij$ of $G[C]$ would contribute $f_{ij}=L>0$, forcing $E(G[C])=\emptyset$.
+Thus all $u_z=0$. For an opposite-sign edge $ij$ with signs $+,-$ and $x=x_i,y=x_j$, we have $f_{ij}=L-x-y$. An unselected endpoint adds its $P$-term, leaving at least $L-y=2\alpha+\ell_j>0$ or $L-x=2\beta+\ell_i>0$. If both are selected, clipping $y$ adds $W_iW_j/d=x$ to the cost, again leaving $L-y>0$. Without clipping, $df_{ij}+xy\ge\chi(0)>0$. Thus equality excludes opposite-sign edges. All pair costs are now nonnegative by \eqref{eq:same-cost} and its symmetric form. From \eqref{eq:ext-functional} and $\ell_z\ge1$ we obtain $x_z=0$, hence $M_z=\emptyset$, for all $z$. Every edge would cost $L>0$, so $C$ is independent.
 \end{proof}
 
 \subsection{Total-error and degree-sensitive shadow bounds}
@@ -517,20 +442,14 @@ Then we have the \emph{total-error bound} and the \emph{degree-sensitive bound}:
 \end{corollary}
 
 \begin{proof}
-Set $v\coloneqq R-2s+1\ge0$ uniformly for all $s\in\{0,1,2\}$. Every $z\in C$ satisfies $d_C(z)\le c-1=t-v$, so Proposition~\ref{prop:exterior}(a) gives $\mathcal{E}(G;A,B)\ge 2v\sum_{z\in C} u_z$.
+Put $v=R-2s+1\ge0$. Since $d_C(z)\le c-1=t-v$, Proposition~\ref{prop:exterior}(a) gives $\mathcal{E}\ge2v\sum_z u_z$. We claim $b_z^{\mathrm{mix}}+vu_z\ge k$. If $\min(\alpha,\beta)=1$, \eqref{eq:strict-caps} makes one side independent, so $k=0$. Otherwise both caps are at most $R-3\le v$. Choose the side $T$ with $|M_z\cap T|=u_z$. At most $vu_z$ of its internal edges meet $M_z$, and all others contribute to $b_z^{\mathrm{mix}}$. This proves the claim since $e(G[T])\ge k$.
 
-We claim $b_z^{\mathrm{mix}}+vu_z\ge k$ for every $z\in C$. If $u_z=0$, then one side $T\in\{A,B\}$ satisfies $M_z\cap T=\emptyset$, so all $e_G(T)\ge k$ internal edges of $T$ contribute to $b_z^{\mathrm{mix}}$. If $u_z\ge1$ and $k\le v$, then $vu_z\ge k$. Otherwise $k>v$, so $e\ge 2k\ge 2v+2\ge 2R-4$ (since $s\le2$). Neither $\alpha$ nor $\beta$ can equal~$1$, because $\min(\alpha,\beta)=1$ implies $e<\alpha\beta=R-1$, contradicting $2R-4\ge R-1$ (for $R\ge3$; if $R=2$ then $\alpha=\beta=1$ gives $e=0$ and $k=0\le v$). Hence $\alpha,\beta\ge2$, and the strict caps \eqref{eq:strict-caps} satisfy $\delta_w\le R-3\le v$ for all $w\in U$. On the side $T\in\{A,B\}$ with $|M_z\cap T|=u_z$, at most $vu_z$ internal edges meet $M_z\cap T$, so the rest contribute to $b_z^{\mathrm{mix}}$, giving $b_z^{\mathrm{mix}}+vu_z\ge e_G(T)\ge k$.
-
-Summing over $z\in C$ gives $2\sum_{z\in C} b_z^{\mathrm{mix}}+\mathcal{E}\ge 2ck$. Substituting into Proposition~\ref{prop:core-repair}, adding $s(s-1)+2ck$, and noting $R-2s=r-s$ and $R-s=r$ yields \eqref{eq:U2}; applying $Z(J)\le Re=(r+s)e$ from \eqref{eq:Z-total} yields \eqref{eq:U1}.
+Consequently $2\sum_z b_z^{\mathrm{mix}}+\mathcal{E}\ge2ck$. Substitution into \eqref{eq:core-repair} gives \eqref{eq:U2}, and $Z(J)\le Re$ gives \eqref{eq:U1}.
 \end{proof}
-
 
 \section{Graphs Without a Positive Core}\label{sec:nocore}
 
-We now show that any $\Cfour$-free oriented graph admitting no positive core satisfies $H<D_h+2$, uniformly for all three shifts $s\in\{0,1,2\}$.
-
 \subsection{A shared multipartite inequality}
-We begin with an elementary inequality for complete multipartite graphs that serves both the boundary argument below and the structural classification in Section~\ref{sec:extremizers}.
 
 \begin{lemma}[Complete multipartite shadow bound]\label{lem:multipartite}
 Let $G$ be a complete multipartite graph on $N=3t+2s$ vertices ($t\ge1$, $s\in\{0,1,2\}$) with at least two nonempty independent classes. Let $a\ge b\ge1$ be the two largest class sizes, set $c\coloneqq N-a-b$, and let $E_2,E_3$ be the second and third elementary symmetric sums of the remaining class sizes. Then
@@ -549,15 +468,7 @@ Let $e_1,e_2,e_3$ be the elementary symmetric sums of all class sizes; then $M=e
 \begin{equation}\label{eq:mp-split}
   H_0(G) = -(a-t)(b-t)(c-t) - (a+b-t)E_2 - E_3.
 \end{equation}
-Since every tail class has size at most~$b$, counting pairs and triples across distinct tail classes yields
-\[
-  2E_2 \ge c(c-b),\qquad 3E_3 \ge (c-2b)E_2,
-\]
-because each pair of vertices in distinct tail classes leaves at least $c-2b$ vertices in other tail classes. Using $N=a+b+c=3t+2s$, we get
-\[
-  (a+b-t)E_2 + E_3 \ge \Bigl(a+b-t+\frac{c-2b}{3}\Bigr)E_2 = \frac{2(a+s)}{3}E_2,
-\]
-which substitutes into \eqref{eq:mp-split} to prove \eqref{eq:mp-bound}.
+Each tail vertex has at least $c-b$ partners in other classes. Each such pair has at least $c-2b$ choices of a third vertex in a different class. Hence $2E_2\ge c(c-b)$ and $3E_3\ge(c-2b)E_2$. Substitution proves \eqref{eq:mp-bound} since $a+b-t+(c-2b)/3=2(a+s)/3$.
 
 For~(i), assume $\delta\coloneqq c-b>0$ (so $c\ge2$ and $c\delta\ge2$). Notice that $(a-t)(t-b)(c-t)\le \frac14\pos{a-t}\delta^2$: for $a\ge t$ this follows from $4(t-b)(c-t)\le(c-b)^2$, while for $a<t$ we have $b<t<c$ and the left-hand side is nonpositive. Using $\pos{a-t}\le a-1$, $\delta\le c$, and $2E_2\ge c\delta$ in \eqref{eq:mp-bound} gives
 \[
@@ -566,11 +477,11 @@ For~(i), assume $\delta\coloneqq c-b>0$ (so $c\ge2$ and $c\delta\ge2$). Notice t
 \]
 since equality $3s(s-1)=(s+1+(a-1)/4)c\delta$ could occur only at $s=2,a=1,c=2,\delta=1$, forcing $N=4$, contrary to $t\ge1$.
 
-For~(ii), if $G$ has no positive core then $b\le t$ (two classes exceeding~$t$ form an error-free positive core). If $c>b$, then~(i) gives $H_0(G)<0$. Otherwise $c\le b\le t$, so $a=3t+2s-b-c\ge t+2s\ge t$ and every term on the right-hand side of \eqref{eq:mp-bound} is nonpositive, giving $H_0(G)\le0$. When $s>0$, we have $a>t$, so $H_0(G)=0$ forces $(b-t)(c-t)=0$, hence $b=t$; then the two largest classes form a zero core ($p=0$, $R=a-t>0$).
+For (ii), two classes larger than $t$ would form a positive core, so $b\le t$. By (i) we may assume $c\le b$. Then $a\ge t+2s$ and \eqref{eq:mp-bound} gives $H_0\le0$. Equality with $s>0$ forces $b=t$, so the two largest classes form a zero core.
 \end{proof}
 
 \subsection{First rational crossing}
-Copying a vertex onto a nonadjacent vertex improves the shadow functional, but it may introduce a positive core. We stop at the first rational weight where a positive core is about to appear.
+Copying one vertex onto a nonadjacent vertex can introduce a positive core. We follow the scores of the pairs that become positive and stop at their first zero.
 
 \begin{proposition}[First rational crossing]\label{prop:crossing}
 Let $G$ be a simple graph on $N=3t+2s$ vertices ($t\ge1$, $s\in\{0,1,2\}$). If $G$ admits no positive core at threshold~$t$, then $H_0(G)\le0$. Moreover, if $s>0$ and $H_0(G)=0$, then $G$ admits a zero core.
@@ -582,13 +493,7 @@ Observe first that if any graph $G$ with no positive core admits a zero core, th
 Suppose for contradiction that the proposition fails. If some graph on $N$ vertices without a positive core has $H_0>0$, pick one maximizing $H_0$; otherwise take the given equality counterexample at $s>0$. In either event, $G$ maximizes $H_0$ subject to having no positive core, satisfies $H_0(G)\ge0$, and admits neither a positive core nor a zero core. An edgeless graph has $H_0=-t^2(N-t)<0$, so Lemma~\ref{lem:multipartite}(ii) shows that $G$ is not complete multipartite.
 
 \emph{1.\ Improving a nonadjacent pair.}
-Since $G$ is not complete multipartite, there exist distinct nonadjacent vertices $x,y\in V$ with $N_G(x)\neq N_G(y)$. For $\lambda\in[-1,1]$, assign masses $w(x)=1+\lambda$, $w(y)=1-\lambda$, and $w(v)=1$ for $v\notin\{x,y\}$, and set
-\begin{align*}
-  M(\lambda) &= \sum_{uv\in E(G)} w(u)w(v),\qquad
-  O(\lambda) = \sum_{\substack{\{u,v,z\}\in\binom V3\\\text{odd in }G}} w(u)w(v)w(z),\\
-  H_0(\lambda) &= tM(\lambda)-O(\lambda)-t^2(N-t).
-\end{align*}
-Since $x\not\sim y$, $M(\lambda)$ is affine in~$\lambda$, while the only odd triples carrying the quadratic factor $(1+\lambda)(1-\lambda)=1-\lambda^2$ are $\{x,y,z\}$ with $z\in N_G(x)\triangle N_G(y)$. Hence
+Choose nonadjacent $x,y$ with different neighborhoods, possible since $G$ is not complete multipartite. Give them weights $1+\lambda,1-\lambda$ for $-1\le\lambda\le1$, keeping all others at weight one. Define $H_0(\lambda)=tM(\lambda)-O(\lambda)-t^2(N-t)$ by weighting each edge and odd triple by the product of its vertex weights. The edge sum is affine. Odd triples using both $x,y$ have weight $1-\lambda^2$ and third vertex in $N_G(x)\triangle N_G(y)$. Hence
 \[
   H_0(\lambda) = H_0(0) + b_{xy}\lambda + |N_G(x)\triangle N_G(y)|\,\lambda^2
 \]
@@ -604,7 +509,7 @@ We claim that any positive core $(A',B')$ in $G^{(\lambda,d)}$ rounds to a \emph
 If the larger coefficient is nonnegative, assign all of $U_v$ to that side: the score stays positive and that side stays above $dt$, forcing the other side above $dt$ too. If both coefficients are negative, remove $U_v$ from one side and then the other; positivity of the score keeps both sides above $dt$ at each step. Iterating over all fibers yields a whole-label positive core (and the same applies to $G_{x\to y}$ at $\lambda=1$, ignoring the zero-mass label~$y$).
 
 \emph{3.\ The first positive assignment.}
-For any fixed disjoint label sets $(A,B)$ of $V$, write $\alpha(\lambda)=w(A)-t$, $\beta(\lambda)=w(B)-t$, and $p_\lambda(A,B)=e_\lambda(A,B)-a_\lambda-b_\lambda-t(w(A)+w(B))+t^2$. Because $x\not\sim y$, no edge joins $x$ and~$y$, so $\alpha(\lambda)$, $\beta(\lambda)$, and $p_\lambda(A,B)$ are \emph{affine} functions of $\lambda$ with integer values at $\lambda=0,1$, and each excess changes by at most~$1$ across $[0,1]$. If $(A,B)$ is positive at some $\lambda\in(0,1]$, then integrality gives $\alpha(0),\beta(0)\ge0$, so $p_0(A,B)\le0$ (as $G$ has no positive core); affinity then forces $p_1(A,B)>0$, while unit change gives $\alpha(1),\beta(1)\ge0$ and positivity of $p_1$ forces $\alpha(1),\beta(1)>0$. Thus every assignment becoming positive on $(0,1]$ is already positive at $\lambda=1$.
+For disjoint label sets $A,B$, let $\alpha(\lambda)=w(A)-t$, $\beta(\lambda)=w(B)-t$ and define $p_\lambda$ by the weighted edge expression in \eqref{eq:score-def}. All three functions are affine since $x\not\sim y$, with integer endpoint values. Each excess varies by at most one. If a pair is positive at any $\lambda\in(0,1]$, both excesses are therefore nonnegative at both endpoints. Then $p_0\le0$ by hypothesis, so affinity gives $p_1>0$ and the pair is positive at $1$.
 
 Among the nonempty finite family of label pairs positive at $\lambda=1$, pick $(A,B)$ minimizing the zero crossing
 \[
@@ -617,7 +522,7 @@ At $\lambda_*$, no admissible label pair has positive score, while $p_{\lambda_*
 so $\beta(1)\ge2$, $R(1)=\alpha(1)+\beta(1)\ge3$, and $R(0)\ge2$. The absence of zero cores in $G$ forces $p_0(A,B)<0$, hence $0<\lambda_*<1$. Write $\lambda_*=j/d$ in lowest terms ($d\ge2$). Both excesses are positive at $\lambda_*$ by interpolation; in $G^{(\lambda_*,d)}$, fiber rounding rules out positive cores while $(A,B)$ is a scaled zero core (at threshold $dt$, shift $ds$).
 
 \emph{4.\ Bounding the exterior at $\lambda_*$.}
-If $R(0)\ge 2s-1$, then every exterior label has mass at least $2s-R(\lambda_*)$ (if $y\in A\cup B$, $R(\lambda_*)=R(0)\ge 2s-1$ and every exterior label has mass~$1$; if $y\notin A\cup B$, $R(\lambda_*)=R(0)+\lambda_*$ and the smallest exterior mass is $1-\lambda_*\ge 2s-R(\lambda_*)$). Since each exterior vertex of $G^{(\lambda_*,d)}$ misses its entire twin fiber, its exterior degree is at most $d(t+2s-R(\lambda_*))-d(2s-R(\lambda_*))=dt$ (in particular, at $s=0$ even the total exterior size is $d(t-R(\lambda_*))<dt$). Proposition~\ref{prop:exterior}(a) gives $\mathcal{E}\ge0$.
+If $R(0)\ge2s-1$, every exterior label has mass at least $2s-R(\lambda_*)$. Indeed, if $y\in A\cup B$ the masses outside are one and $R(\lambda_*)=R(0)$. Otherwise they are at least $1-\lambda_*$ and $R(\lambda_*)=R(0)+\lambda_*$. Excluding its own twin fiber from the $d(t+2s-R(\lambda_*))$ exterior vertices bounds each exterior degree by $dt$. Proposition~\ref{prop:exterior}(a) gives $\mathcal{E}\ge0$.
 
 If $R(0)<2s-1$, then since $R(0)\ge2$ and $s\le2$, we must have $s=2$ and $R(0)=2$. Since $R(1)\ge3$, necessarily $y\notin A\cup B$, $\alpha(0)=0$, $\alpha(1)=1$, and $\beta(0)=\beta(1)=2$. Increasing the mass of $x\in A$ by~$1$ raises $\alpha\beta$ by $\beta(0)=2$ without reducing $e$, so $p_1-p_0\le2$. Since $p_0\le-1$ and $p_1\ge1$, this forces $p_0=-1$, $p_1=1$, $\lambda_*=1/2$, and $d=2$. In $G^{(1/2,2)}$, the scaled parameters are $t'=2t\ge2$, $(\alpha',\beta')=(1,4)$, and exterior size $2t+3$, so Proposition~\ref{prop:exterior}(b)(iii) gives $\mathcal{E}\ge0$.
 
@@ -629,14 +534,13 @@ The equality clause of Proposition~\ref{prop:crossing} genuinely requires $s>0$:
 \end{remark}
 
 \subsection{Excluding equality at \texorpdfstring{$s=2$}{s = 2}}
-Before concluding the no-positive-core regime, we record an elementary bipartite nesting observation that will also be used in Section~\ref{sec:extremizers}.
 
 \begin{lemma}[Bipartite nesting and sinks]\label{lem:bip-sink}
 In any $\Cfour$-free orientation of a complete bipartite graph between nonempty independent parts $U_0,W_0$, the out-neighborhoods from $U_0$ into $W_0$ are linearly ordered by inclusion. In particular, $\Gamma[U_0\cup W_0]$ contains both a sink and a source.
 \end{lemma}
 
 \begin{proof}
-If two vertices $u,u'\in U_0$ had incomparable out-neighborhoods in $W_0$, picking $w\in N^+(u)\setminus N^+(u')$ and $w'\in N^+(u')\setminus N^+(u)$ in $W_0$ would produce the induced $\Cfour$ $u\to w\to u'\to w'\to u$. Choosing $u\in U_0$ with minimum out-neighborhood in $W_0$, either $u$ is a sink in $U_0\cup W_0$ (if its out-neighborhood is empty) or any vertex in its out-neighborhood is a sink in $W_0$. Reversing all arcs gives a source.
+Incomparable neighborhoods give $w\in N^+(u)\setminus N^+(u')$ and $w'\in N^+(u')\setminus N^+(u)$ in $W_0$, forming the induced cycle $u\to w\to u'\to w'\to u$. A vertex of $U_0$ with smallest out-neighborhood is either a sink or points to a sink, since all its out-neighbors receive arcs from all of $U_0$. Reverse arcs for a source.
 \end{proof}
 
 \begin{corollary}[No positive core]\label{cor:nocore}
@@ -644,9 +548,7 @@ If the shadow of a $\Cfour$-free oriented graph $\Gamma$ on $N=3t+2s$ vertices (
 \end{corollary}
 
 \begin{proof}
-For $s\in\{0,1\}$, Proposition~\ref{prop:crossing} gives $H=H_0\le0\le D_h$. For $s=2$, $H=H_0+2\le2$ and $D_h\ge0$ is even, so failure requires $H_0=D_h=0$. Assume for contradiction that $H_0=D_h=0$ at $s=2$ ($h=t+2$).
-
-Since $D_h=0$, every vertex has $o_v\in\{t+1,t+2\}$, so $o_v\ge t+1$. By Lemma~\ref{lem:bip-sink}, there cannot exist two completely adjacent nonempty independent sets leaving at most~$t$ vertices outside their union, since a sink of their union has out-degree at most~$t$.
+Since $H_0\le0$ by Proposition~\ref{prop:crossing}, failure requires $s=2$ and $H_0=D_h=0$. Then every $o_v\in\{t+1,t+2\}$. Two completely adjacent nonempty independent sets cannot leave at most $t$ vertices outside their union, since a sink of the union (Lemma~\ref{lem:bip-sink}) would have out-degree at most $t$.
 
 By Proposition~\ref{prop:crossing}, choose a maximum-$R$ zero core $(A,B)$ ordered with $\alpha\le\beta$. Equality $H_0=0$ in \eqref{eq:core-repair} and \eqref{eq:zero-bd} forces
 \[
@@ -656,7 +558,6 @@ If $c>0$, then Proposition~\ref{prop:exterior}(c) makes $C$ independent and comp
 
 If $c=0$, then if $e=0$ the sets $A,B$ themselves are completely adjacent nonempty independent sets leaving $0\le t$ vertices outside. Otherwise $e=\alpha\beta>0$; putting $K=\max(\alpha,\beta)$ gives $Z(J)=Re=Ke+e^2/K$. By the equality clause of Lemma~\ref{lem:phi}, the open neighborhood $S=N_J(u)$ of any nonisolated vertex $u$ of $J$ is an independent vertex cover of $J$. Since $m=0$, $J=G[A]\sqcup G[B]$, so $S$ lies in one side—say $S\subseteq A$—and the opposite side $B$ is independent. Every edge of $J$ meets $S$ and each vertex of $S$ has error degree at most $\beta$, so $\alpha\beta=e\le\beta|S|$ and $|S|\ge\alpha$ (symmetrically $|S|\ge\beta$ if $S\subseteq B$). Thus $S$ and $B$ are completely adjacent nonempty independent sets leaving $|A\setminus S|\le t$ vertices outside, the same contradiction.
 \end{proof}
-
 
 \section{Ferrers Nesting and the Independent-Side Bound}\label{sec:ferrers}
 
@@ -668,7 +569,7 @@ We now turn to directed lower bounds on $D_h(\Gamma)$. Fix disjoint sets $A,B\su
 \end{equation}
 Since each $v\in U$ sends at most $c=h-r$ arcs to $C$, we have $h-o_v\ge r-o_U(v)$, so $(h-o_v)(h-o_v-1)\ge g_r(o_U(v))$ for every $v\in U$ and hence $D_h(\Gamma)\ge Q_r(A,B)\ge0$.
 
-In this section we assume that $B$ is independent ($b=0$). Regard the arcs between $A$ and $B$ as a binary matrix, filling every missing cross pair with a~$1$. For an error-free bipartite core, nested rows yield the benchmark $Q_0(r)$. We bound the discrepancy from this ideal diagram by charging inversions to internal arcs inside $A$ and missing cross pairs. The nesting argument below is the principal use of $\Cfour$-freeness in the positive-core regime, together with its preservation under pullbacks in Section~\ref{sec:clone}.
+When $B$ is independent, we fill gaps in the bipartite incidence matrix and charge deviations from nesting to internal arcs of $A$ and missing cross pairs. This is where we use $\Cfour$-freeness.
 
 \begin{theorem}[Independent-side Ferrers bound]\label{thm:ferrers}
 Let $\Gamma$ be a $\Cfour$-free oriented graph, and let $A,B\subseteq V$ be disjoint with $|A|\ge r\ge2$ and $B$ independent ($b=0$). Then
@@ -677,7 +578,7 @@ Let $\Gamma$ be a $\Cfour$-free oriented graph, and let $A,B\subseteq V$ be disj
 \end{equation}
 \end{theorem}
 
-Note that no lower bound on $|B|$ is required when $B$ is independent.
+There is no size restriction on $B$. This matters in Section~\ref{sec:extremizers}.
 
 \subsection{Prefix cuts, column transport, and nesting}
 Induction on~$r$ gives the layer-cake decomposition
@@ -686,12 +587,7 @@ Induction on~$r$ gives the layer-cake decomposition
   Q_r(A,B) = 2\sum_{j=0}^{r-1} T_j,\qquad
   T_j \coloneqq \sum_{v\in A\cup B}\pos{j-o_U(v)}.
 \end{equation}
-For each $u\in A$, let $x_u\coloneqq o_B(u)$, $m_u\coloneqq\bar{d}_B(u)$, and $H_u\coloneqq x_u+m_u$. Define the filled out-neighborhood and gap set
-\[
-  F(u)\coloneqq \{w\in B : u\to w\text{ or }u\not\sim w\},\qquad
-  M_B(u)\coloneqq \{w\in B : u\not\sim w\},
-\]
-so $|F(u)|=H_u$, $|M_B(u)|=m_u$, and $w\notin F(u)\iff w\to u$. Order $A=\{u_0,u_1,\dots,u_{|A|-1}\}$ in weakly increasing order of $H_u$, write $i(u)$ for the index of~$u$, and put $X_j\coloneqq\{u\in A: i(u)<j\}$. For each column $w\in B$ and cut $j\in\{0,\dots,r-1\}$, let
+For $u\in A$ put $M_B(u)=\{w\in B:u\not\sim w\}$ and fill the gaps by setting $F(u)=N_B^+(u)\cup M_B(u)$. Thus $w\in B\setminus F(u)$ exactly when $w\to u$. Write $x_u=o_B(u)$, $m_u=|M_B(u)|$ and $H_u=|F(u)|=x_u+m_u$. Order $A$ by increasing $H_u$, breaking ties arbitrarily. With indices $i(u)$ starting at zero, put $X_j=\{u:i(u)<j\}$. For $w\in B$ and $0\le j<r$ let
 \[
   X_w(j)\coloneqq |\{u\in X_j : w\in F(u)\}|,\qquad
   P_w(j)\coloneqq |\{u\in A\setminus X_j : w\to u\}|
@@ -712,7 +608,7 @@ Restrict $T_j$ to $X_j\sqcup B$. For each $u\in X_j$, we have $o_U(u)=x_u+o_A(u)
 \[
   \pos{j-x_u-o_A(u)} \ge \pos{j-x_u} - o_A(u)\,\ind{x_u<j} = j - x_u + \pos{x_u-j} - o_A(u)\,\ind{x_u<j}.
 \]
-Summing over $X_j$ ($|X_j|=j$) gives $j^2-\sum_{u\in X_j} x_u + \sum_{u\in X_j}\pos{x_u-j} - \sum_{u\in X_j} o_A(u)\ind{x_u<j}$. For each $w\in B$, independence of $B$ gives $o_U(w)=o_A(w)=(j-X_w(j))+P_w(j)$, so $\pos{j-o_U(w)}=\pos{X_w(j)-P_w(j)}=X_w(j)-\min(X_w(j),P_w(j))$. Summing over $w\in B$ and noting $\sum_{w\in B} X_w(j)=\sum_{u\in X_j}(x_u+m_u)$ cancels $\sum_{u\in X_j} x_u$ and leaves \eqref{eq:cut-j}.
+Independence gives $o_U(w)=j-X_w(j)+P_w(j)$ on $B$, so $w$ contributes $X_w(j)-\min(X_w(j),P_w(j))$. Add these bounds using $|X_j|=j$ and $\sum_w X_w(j)=\sum_{u\in X_j}(x_u+m_u)$.
 \end{proof}
 
 \begin{lemma}[Column transport]\label{lem:bubble}
@@ -724,7 +620,7 @@ For any binary sequence $\omega:\{0,\dots,N_A-1\}\to\{0,1\}$ and $0\le r\le N_A$
 \end{lemma}
 
 \begin{proof}
-Stably sort the $0$s of $\omega$ above the $1$s and double-count how many $1$s cross the cuts $j\in\{0,\dots,r-1\}$ (placed after the first $j$ positions). A $1$ initially at index~$i$ moves down by exactly the number $L(i)$ of $0$s below it, so it crosses precisely $\min(\pos{r-1-i},L(i))$ of the cuts $j\le r-1$. On the other hand, after sorting, the number of $1$s remaining above cut~$j$ is $\pos{X(j)-P(j)}$, so the number of $1$s that crossed cut~$j$ is $X(j)-\pos{X(j)-P(j)}=\min(X(j),P(j))$. Summing over all $1$s and over all cuts $0\le j\le r-1$ equates the two sides.
+Stably sort the zeros above the ones. A one at index $i$ moves down $L(i)$ places, crossing $\min(\pos{r-1-i},L(i))$ of the cuts $0\le j<r$. At cut $j$ the number of ones above the cut drops from $X(j)$ to $\pos{X(j)-P(j)}$, so exactly $\min(X(j),P(j))$ cross. Both sides count the same crossings.
 \end{proof}
 
 Applying Lemma~\ref{lem:bubble} to each column $w\in B$ and swapping sums yields, with $k_u\coloneqq\pos{r-1-i(u)}$ and $A_{>u}\coloneqq\{v\in A: i(v)>i(u)\}$,
@@ -740,7 +636,7 @@ Assume $\Gamma$ is $\Cfour$-free and $B$ is independent. If $u,v\in A$ satisfy $
 \end{lemma}
 
 \begin{proof}
-If $\mathrm{Inv}(u,v)=\emptyset$ this is trivial. Otherwise pick $w\in\mathrm{Inv}(u,v)$, so $u\to w\to v$. We claim $F(v)\setminus F(u)\subseteq M_B(v)$. For any $w'\in F(v)\setminus F(u)$, we have $w'\to u$; if $w'\notin M_B(v)$, then $v\to w'$. Asymmetry gives $u\neq v$, $w\in F(u)\not\ni w'$ gives $w\neq w'$, and $u\not\sim v$, $w\not\sim w'$ (since $B$ is independent) yield an induced $\Cfour$ $u\to w\to v\to w'\to u$ (Figure~\ref{fig:c4}), impossible. Since $\mathrm{Inv}(u,v)\subseteq F(u)\setminus F(v)$ and $|F(u)|=H_u\le H_v=|F(v)|$, we obtain
+Take $w\in\mathrm{Inv}(u,v)$ if this set is nonempty. Every $w'\in F(v)\setminus F(u)$ points to $u$ and must lie in $M_B(v)$, since otherwise $u\to w\to v\to w'\to u$ is induced (Figure~\ref{fig:c4}). Thus $\mathrm{Inv}(u,v)\subseteq F(u)\setminus F(v)$ and $H_u\le H_v$ give
 \[
   |\mathrm{Inv}(u,v)| \le |F(u)\setminus F(v)| \le |F(v)\setminus F(u)| \le |M_B(v)| = m_v. \qedhere
 \]
@@ -775,7 +671,7 @@ If $\mathrm{Inv}(u,v)=\emptyset$ this is trivial. Otherwise pick $w\in\mathrm{In
 \end{figure}
 
 \subsection{Proof of \texorpdfstring{Theorem~\ref{thm:ferrers}}{Theorem 6.1}}
-Set $L\coloneqq r-1\ge1$ and call the rows in $I\coloneqq X_L=\{u\in A: i(u)<L\}$ \emph{active} (note that only active rows appear in the prefix sums $X_j$ for $0\le j\le L$ and have $k_u=\pos{L-i(u)}>0$). Summing Lemma~\ref{lem:ferrers-cut} over $0\le j\le L$ and inserting \eqref{eq:col-to-row} gives
+Set $L=r-1$. The active rows $I=X_L$ are exactly those with $k_u>0$. Sum \eqref{eq:cut-j} over $0\le j\le L$ and use \eqref{eq:col-to-row} to get
 \begin{equation}\label{eq:ferrers-sum}
   \sum_{j=0}^{L} T_j \ge \sum_{j=0}^{L} j^2
   - \sum_{u\in I}\sum_{w\in F(u)}\min\bigl(k_u,o_{A_{>u}}(w)\bigr)
@@ -790,11 +686,9 @@ For each active $u\in I$, let $p_u$ be its number of later neighbors in $A$, and
   \sum_{w\in F(u)}\min\bigl(k_u,o_{A_{>u}}(w)\bigr)
   \le k_u m_u + k_u\pos{x_u-L} + p_u\min(x_u,L) + \sum_{\substack{v>u\\v\not\sim u}} m_v.
 \end{equation}
-Since $\sum_{j=i(u)+1}^{L}\pos{x_u-j}\ge k_u\pos{x_u-L}$, both $k_u m_u$ and $k_u\pos{x_u-L}$ cancel against the positive terms in \eqref{eq:ferrers-sum}. For any backward internal arc $v\to u$ ($i(u)<i(v)$) from an active vertex $v\in I$, split its row loss via $\pos{L-x_v}\le\pos{L-H_v}+m_v$ (as $H_v=x_v+m_v$). We count the remaining two negative sums directly:
-\begin{itemize}[leftmargin=1.6em]
-  \item \emph{Internal arcs:} Consider an arc inside $A$ with earlier endpoint $u$ and later endpoint $v$. If $u\to v$ and $u\in I$, its total charge is $\min(x_u,L)+\pos{L-x_u}=L$. If $v\to u$ and $v\in I$ (hence also $u\in I$), its charge aside from the reserved $m_v$ is $\min(x_u,L)+\pos{L-H_v}\le L$ because $x_u\le H_u\le H_v$. If the later endpoint is inactive it has no row loss, and if $u\notin I$ the arc incurs neither a column charge nor a row loss. Thus internal arcs contribute at most $La$ (plus the reserved $m_v$ terms).
-  \item \emph{Missing cross pairs:} For each $v\in A$, the coefficient of $m_v$ counts its earlier active non-neighbors (from \eqref{eq:ferrers-col}) together with, when $v\in I$, its earlier out-neighbors in $A$ (necessarily active). These two sets are disjoint subsets of $I$, so their combined size is at most $|I|=L$. Hence missing cross pairs contribute at most $Lm$.
-\end{itemize}
+The first two terms on the right of \eqref{eq:ferrers-col} cancel against the positive terms in \eqref{eq:ferrers-sum}, since $\sum_{j=i(u)+1}^L\pos{x_u-j}\ge k_u\pos{x_u-L}$. Each internal edge $uv$ with $u$ earlier and active costs $\min(x_u,L)$ from the column sum, plus the row loss of its tail if active. For $u\to v$ these add to $L$. For $v\to u$ the row loss is at most $\pos{L-H_v}+m_v$, so the cost is at most $L+m_v$ as $x_u\le H_v$. Edges with neither endpoint active cost nothing.
+
+For each $v$, the extra $m_v$ terms come from earlier active out-neighbors of $v$, while the last sum of \eqref{eq:ferrers-col} charges $m_v$ for earlier active non-neighbors. These disjoint sets have total size at most $L$. Hence internal arcs and missing pairs cost at most $La+Lm$.
 Substituting into \eqref{eq:ferrers-sum} and noting $e=a+m$ gives
 \[
   \sum_{j=0}^{L} T_j \ge \sum_{j=0}^{L} j^2 - L(a+m) = \frac{r(r-1)(2r-1)}{6} - (r-1)e.
@@ -802,7 +696,6 @@ Substituting into \eqref{eq:ferrers-sum} and noting $e=a+m$ gives
 Multiplying by~$2$ and using \eqref{eq:layer-cake} establishes Theorem~\ref{thm:ferrers}.\hfill\qedsymbol
 
 \subsection{A single neighborhood in the error graph}
-When one side is independent and $J$ is nonempty, removing one open neighborhood in $J$ simultaneously lowers the error count and bounds $Z(J)$ via the neighborhood identity \eqref{eq:nbhd-id}.
 
 \begin{lemma}[One-neighborhood averaging]\label{lem:one-nbhd}
 Suppose $\Gamma$ is $\Cfour$-free, $|A|,|B|\ge r=h-c\ge2$, one side is independent, $e>0$, and $\Delta(J)\le X$. Then there exist integers $1\le q\le X$ and $f\ge0$ such that
@@ -820,13 +713,12 @@ For $v\in U$, put $q_v\coloneqq d_J(v)$ and let $f_v$ count the edges of $J$ wit
 \[
   \sum_{v\in U}\bigl(2q_v^2 + 3(e-f_v)\bigr) = 5\sum_{v\in U} q_v^2 - 9T(J) = 5Z(J) + 11T(J) \ge 5Z(J).
 \]
-Isolated vertices of $J$ contribute~$0$ to the left-hand side. Since $\sum_{v\in U} q_v = 2e>0$, averaging over vertices with $q_v\ge1$ yields a vertex $v$ of positive degree $q=q_v\in\{1,\dots,X\}$ with $f=f_v$ satisfying \eqref{eq:one-nbhd-Z}. Moving the open neighborhood $N_J(v)$ (keeping $v$ itself in the core) into the exterior produces a new core whose sides each have size at least $r-q$, with one side still independent, error count exactly~$f$, and exterior size $c+q=h-(r-q)$. Applying Theorem~\ref{thm:ferrers} and $D_h(\Gamma)\ge Q_{r-q}$ gives \eqref{eq:one-nbhd-D}.
+Isolated vertices contribute zero. Since $\sum_v q_v=2e>0$, some $v$ with $q_v>0$ satisfies \eqref{eq:one-nbhd-Z} with $q=q_v$, $f=f_v$. Move $N_J(v)$ to the exterior. Both sides retain size at least $r-q$, one is still independent, and exactly $f$ errors remain. For $r-q\ge2$, Theorem~\ref{thm:ferrers} with exterior size $c+q$ now gives \eqref{eq:one-nbhd-D}.
 \end{proof}
-
 
 \section{Directed Symmetrization}\label{sec:clone}
 
-To drop the independence hypothesis $b=0$ in Theorem~\ref{thm:ferrers}, we merge adjacent clone classes inside $B$. Merging two adjacent classes removes their mutual edges, but it can make the out-degrees of other vertices less uniform; the term $\Phi(B)$ in the potential below absorbs this variation.
+To remove the independence assumption, we merge adjacent classes of twins in $B$. The term $\Phi(B)$ pays for the resulting variation in out-degrees.
 
 \begin{theorem}[General-core directed bounds]\label{thm:clone}
 Let $\Gamma$ be a $\Cfour$-free oriented graph, and let $A,B\subseteq V$ be disjoint with $|A|,|B|\ge r\ge2$. Then
@@ -837,7 +729,7 @@ Let $\Gamma$ be a $\Cfour$-free oriented graph, and let $A,B\subseteq V$ be disj
 By symmetry, the analogous inequalities hold with $(A,a,\Phi(A))$ and $(B,b,\Phi(B))$ interchanged.
 \end{theorem}
 
-For any map $\pi:V\to V$, define the \emph{pullback oriented graph} $\Gamma_\pi$ by $\Gamma_\pi(x,y)\iff \Gamma(\pi(x),\pi(y))$. Clearly $\Gamma_\pi$ is oriented, and it remains $\Cfour$-free: in any induced $x_1\to x_2\to x_3\to x_4\to x_1$ of $\Gamma_\pi$, irreflexivity forces $\pi(x_i)\neq \pi(x_{i+1})$ and asymmetry forces $\pi(x_1)\neq\pi(x_3)$, $\pi(x_2)\neq\pi(x_4)$, yielding an induced $\Cfour$ in $\Gamma$.
+For $\pi:V\to V$ let $x\to y$ in the pullback $\Gamma_\pi$ when $\pi(x)\to\pi(y)$ in $\Gamma$. It is oriented and $\Cfour$-free. Indeed, in a directed four-cycle consecutive images differ by irreflexivity and opposite images by asymmetry, so an induced cycle would project to one in $\Gamma$.
 
 Define the normalized potential
 \begin{equation}\label{eq:clone-pot}
@@ -850,18 +742,18 @@ so \eqref{eq:D1} reads $\Psi(\Gamma)\ge Q_0(r)$. We first note the edge-neighbor
 for any simple graph $F$: indeed, summing $d_x+d_y$ over $E(F)$ gives $\sum_x d_x^2$, while subtracting $|N_F(x)\cap N_F(y)|$ subtracts each triangle three times.
 
 \begin{proof}[Proof of Theorem~\ref{thm:clone}]
-We prove $\Psi(\Gamma_\pi)\ge Q_0(r)$ for every $\pi:V\to V$ by strong induction on $|\pi(B)|$. If $\pi(B)$ spans no arcs, then $b(\Gamma_\pi)=\Phi(\Gamma_\pi[B])=0$, and Theorem~\ref{thm:ferrers} applied to the $\Cfour$-free pullback $\Gamma_\pi$ gives $\Psi(\Gamma_\pi)\ge Q_0(r)$.
+We prove $\Psi(\Gamma_\pi)\ge Q_0(r)$ by induction on $|\pi(B)|$. If $\pi(B)$ is independent, $b=\Phi(B)=0$ in the pullback and Theorem~\ref{thm:ferrers} applies.
 
-Otherwise pick $u_0,v_0\in\pi(B)$ with $u_0\to v_0$ in $\Gamma$, and let $U\coloneqq\pi^{-1}(u_0)\cap B$ (size $u\ge1$), $W\coloneqq\pi^{-1}(v_0)\cap B$ (size $v\ge1$), and $B'\coloneqq B\setminus(U\cup W)$. Form a random map $\tilde{\pi}$ agreeing with $\pi$ outside $U\cup W$ by mapping all of $U\cup W$ to $u_0$ with probability $\frac{u}{u+v}$ and to $v_0$ with probability $\frac{v}{u+v}$. Both outcomes reduce $|\pi(B)|$ by~$1$, so it suffices to prove $\mathbb{E}[\Psi(\Gamma_{\tilde{\pi}})]\le\Psi(\Gamma_\pi)$.
+Otherwise choose an arc $u_0\to v_0$ in $\pi(B)$. Let $U,W$ be the respective fibers in $B$, of sizes $u,v$, and write $B'=B\setminus(U\cup W)$. Remap $U\cup W$ to $u_0$ or $v_0$ with probabilities $u/(u+v)$ and $v/(u+v)$, leaving all other images fixed. Either choice decreases $|\pi(B)|$. It suffices to show $\mathbb E[\Delta\Psi]\le0$.
 
 Let $S$ be the number of vertices in $A\cup B'$ sending arcs to exactly one of $U,W$ in $\Gamma_\pi$, and let $n$ be the number of vertices in $B'$ adjacent to at least one of $U,W$; clearly $S\le |A|+n$. We compute the expected change of each term in $\Psi$:
 \begin{itemize}[leftmargin=1.6em]
-  \item \emph{Core dispersion $Q_r$:} For $g_r(q)=\pos{r-q}\pos{r-1-q}$, the forward difference $g_r(q+1)-g_r(q)=-2\pos{r-1-q}$ increases by at most~$2$ per unit step, so $g_r(q)-q^2$ is discretely concave. Every vertex in $A\cup B'$ sending arcs to both or neither of $U,W$ keeps constant out-degree; each of the $S$ vertices sending arcs to exactly one of $U,W$ has random out-degree with the same mean as in $\Gamma_\pi$ and variance $uv$, so discrete concavity gives $\mathbb{E}[\Delta g_r]\le uv$. For $U\cup W$ itself, choosing representatives $u'\in U$ and $w'\in W$ and putting $p_U=o_{A\cup B'}(\Gamma_\pi;u')$ and $p_W=o_{A\cup B'}(\Gamma_\pi;w')$, the original total cost is $u\,g_r(p_U+v)+v\,g_r(p_W)$ while the expected new cost is $u\,g_r(p_U)+v\,g_r(p_W)$; since $g_r(q)-g_r(q+1)\le 2(r-1)$, the expected increase on $U\cup W$ is $u(g_r(p_U)-g_r(p_U+v))\le 2(r-1)uv$. Thus
+  \item \emph{Dispersion.} Since $g_r(q+1)-g_r(q)=-2\pos{r-1-q}$, the function $g_r(q)-q^2$ is discretely concave. Each of the $S$ affected vertices outside $U\cup W$ keeps its mean out-degree and gains variance $uv$, hence has $\mathbb E[\Delta g_r]\le uv$. All others outside the two fibers keep their out-degrees. If the two types send $p_U,p_W$ arcs per vertex to $A\cup B'$, their total cost changes in expectation from $u g_r(p_U+v)+v g_r(p_W)$ to $u g_r(p_U)+v g_r(p_W)$. The difference is at most $2(r-1)uv$, giving
   \[
     \mathbb{E}[\Delta Q_r] \le uv\bigl(S + 2(r-1)\bigr).
   \]
   \item \emph{Error counts $e$ and $b$:} Edges incident to $A\cup B'$ vary affinely in expectation, while all $uv$ arcs from $U$ to $W$ disappear, giving $\mathbb{E}[\Delta e]=\mathbb{E}[\Delta b]=-uv$.
-  \item \emph{The term $\Phi(B)$ via \eqref{eq:phi-union}:} For every edge inside $B'$, the size of its neighborhood union inside $U\cup W$ is affine in expectation. For each $z\in B'$ adjacent to $U$ or $W$ (or both), every edge between $z$ and $U\cup W$ contains all of $U\cup W$ in its neighborhood union (because $U\sim W$ in $\Gamma_\pi$, and $z$ is adjacent to all of $U\cup W$ whenever an edge survives in $\Gamma_{\tilde{\pi}}$), while its intersection with $B'$ depends only on the chosen type $u_0$ or $v_0$; hence the sum over edges incident with~$z$ is also unchanged in expectation. Finally, each of the $uv$ edges between $U$ and $W$ has neighborhood union of size $u+v+n$ and vanishes in both outcomes. Therefore
+  \item \emph{Neighborhoods.} In \eqref{eq:phi-union}, an edge inside $B'$ retains its expected union size by linearity. For an edge from $z\in B'$ into $U\cup W$, the union contains both fibers before the move, since $U$ and $W$ are completely adjacent. Afterwards $z$ sees the entire merged fiber whenever the edge exists. The contribution inside $B'$ depends only on the endpoint type, whose expected multiplicity is unchanged. Thus only the $uv$ disappearing edges between $U$ and $W$ matter. Each had union size $u+v+n$, so
   \[
     \mathbb{E}[\Delta\Phi(B)] = -uv(u+v+n).
   \]
@@ -873,7 +765,6 @@ Combining the three estimates with $S\le |A|+n$ gives
 \]
 since $u,v\ge1$. Choosing a nonincreasing outcome completes the induction, and taking $\pi=\mathrm{id}$ yields \eqref{eq:D1}. Finally, \eqref{eq:phi-union} gives $\Phi(B)\le |B|\,b$, which turns \eqref{eq:D1} into \eqref{eq:D0}.
 \end{proof}
-
 
 \section{Completing the Proof}\label{sec:closure}
 
@@ -999,105 +890,96 @@ $4B_0I(0)+R^2W(0)$ & $1991250,\,688500,\,84600,$ & $1160800,\,551360,\,77382,$ &
 \end{table}
 
 \subsection{Finite cores (\texorpdfstring{$2\le r\le14$}{2 <= r <= 14})}
-The remaining inequalities involve only bounded integer parameters across the $3\cdot 13=39$ shift--threshold pairs $(s,r)\in\{0,1,2\}\times\{2,\dots,14\}$, with no manual exceptional configurations.
 
 \begin{proposition}[Finite-core closure]\label{prop:finite}
 For every $s\in\{0,1,2\}$, if $2\le r\le14$ and the selected positive core satisfies $\min(|A|,|B|)\ge r$, then $H(\Gamma)<D_h(\Gamma)+2$.
 \end{proposition}
 
 \begin{proof}
-Suppose for contradiction that $D^*+2\le H^*$. Fix $1\le\alpha\le\lfloor(r+s)/2\rfloor$, set $\beta=r+s-\alpha$, and put
+Suppose $D^*+2\le H^*$. For $1\le\alpha\le\lfloor(r+s)/2\rfloor$ put $\beta=r+s-\alpha$ and $K_0=3r-s-2$. Lemma~\ref{lem:core-caps} gives error-degree caps $X=\max(1,\beta-1)$ on $A$ and $Y=\max(1,\alpha-1)$ on $B$, with $X\ge Y$. Write
 \[
-  X\coloneqq\max(1,\beta-1),\qquad Y\coloneqq\max(1,\alpha-1),\qquad K_0\coloneqq 3r-s-2.
+  P=G_*-(r-s)e,\quad z=G_*-2re,\quad V_0=z+\phi(X,e),\quad \bar U=\min(P,V_0),\quad L_0=\max(0,D_{\mathrm{base}}).
 \]
-By Lemma~\ref{lem:core-caps}, $X$ and $Y$ ($1\le Y\le X$) are valid error-degree caps on $A$ and $B$, respectively (rounding up to~$1$ lets us apply $\phi$ uniformly when $\alpha=1$). Set $P\coloneqq G_*-(r-s)e$, $z\coloneqq G_*-2re$, and $L_0\coloneqq\max(0,D_{\mathrm{base}})$. Comparing \eqref{eq:U1} with \eqref{eq:sd0} and using $2k\le e<\alpha\beta$ restricts $e$ to
+By \eqref{eq:U1}, \eqref{eq:U2} and Lemma~\ref{lem:phi}, $D^*+2\le \bar U$. Comparing \eqref{eq:sd0} with $P$ and using $2k\le e<\alpha\beta$ gives
 \begin{equation}\label{eq:fin-e}
   \max\left(0,\,\left\lceil\frac{2(Q_0(r)-G_*+2)}{5r+s-6}\right\rceil\right) \le e \le \alpha\beta-1.
 \end{equation}
 
-\emph{Case 1: Independent side ($k=0$).}
-Here $D^*=D\ge L_0$, while \eqref{eq:U1}, \eqref{eq:U2}, and Lemma~\ref{lem:phi} give $D+2\le\min(P,z+Z(J))$ and $z+Z(J)\le V_0\coloneqq z+\phi(X,e)$. If $\min(P,V_0)<L_0+2$, the row $(s,r,\alpha,e)$ closes immediately. On every surviving row, $e>0$ and $r-q\ge2$ for all $1\le q\le X$. For each such $q$, put $j'=r-q$ and
+\emph{Independent side ($k=0$).}
+Here $D^*=D\ge L_0$, so we need only consider rows $(s,r,\alpha,e)$ with $\bar U\ge L_0+2$. In all such rows $e>0$ and $j=r-q\ge2$ for every $1\le q\le X$. For the $q,f$ of Lemma~\ref{lem:one-nbhd}, \eqref{eq:one-nbhd-D} and $D\le V_0-2$ imply
 \[
-  f_{\min} \coloneqq \max\left(0,\,\left\lceil\frac{Q_0(j')-V_0+2}{2(j'-1)}\right\rceil\right).
+  f\ge f_{\min}(q)=\max\left(0,\left\lceil\frac{Q_0(j)-V_0+2}{2(j-1)}\right\rceil\right).
 \]
-By Lemma~\ref{lem:one-nbhd}, some $q\in\{1,\dots,X\}$ and $f\ge0$ satisfy \eqref{eq:one-nbhd-Z}--\eqref{eq:one-nbhd-D}. Since $D\le V_0-2$ and $Z(J)\ge L_0+2-z$, \eqref{eq:one-nbhd-D} forces $f\ge f_{\min}$, so verifying
+Since $Z(J)\ge L_0+2-z$ by \eqref{eq:U2}, the following check for every such $q$ contradicts \eqref{eq:one-nbhd-Z}.
 \begin{equation}\label{eq:fin-nbhd}
-  2e\bigl(2q^2+3(e-f_{\min})\bigr) < 5q(L_0+2-z)
+  2e\bigl(2q^2+3(e-f_{\min}(q))\bigr)<5q(L_0+2-z).
 \end{equation}
-for every $1\le q\le X$ contradicts \eqref{eq:one-nbhd-Z}.
 
-\emph{Case 2: Both sides non-independent ($k>0$).}
-Comparing \eqref{eq:U1} and \eqref{eq:sd0} restricts $k$ to
+\emph{Positive splits ($k>0$).}
+From \eqref{eq:sd0} and $D^*+2\le \bar U$ we get
 \begin{equation}\label{eq:fin-k}
-  \max\left(1,\,\left\lceil\frac{D_{\mathrm{base}}-P+2}{K_0}\right\rceil\right) \le k \le \lfloor e/2\rfloor.
+  k_0\coloneqq\max\left(1,\left\lceil\frac{D_{\mathrm{base}}-\bar U+2}{K_0}\right\rceil\right)\le k\le\lfloor e/2\rfloor.
 \end{equation}
-We eliminate $m$ and $c$ before enumeration. Observe first that $X+Y-1-t\le1$: for $\alpha\ge2$ this equals $2s-3-c$; for $\alpha=1<\beta$ it equals $2s-2-c\le s-1\le1$ (using $|A|=r-s+c+\alpha\ge r$); for $\alpha=\beta=1$ it equals $1-t\le0$. Also $\phi(x,f+m)\ge\phi(x,f)+2m$ for all integers $x\ge1$ and $f,m\ge0$ (each term in $\phi$ rises by at least~$2$ per added edge). Hence in \eqref{eq:U2} and \eqref{eq:Z-sides}, the net contribution $2(X+Y-1-t)m\le 2m$ is absorbed by adding $m$ edges to the larger side's numerical bound, giving $D^*+2\le H^*\le U_k$, where
+We first test the whole interval. Whenever $D+2ci+2\le W$ for an integer $i\ge1$, we have $W\ge2$ and $0\le c\le b_*=\lfloor(W-2)/(2i)\rfloor$. Set $l=\max(0,\lfloor\delta_0/(3r-s)\rfloor)$. By \eqref{eq:delta-lb} and \eqref{eq:tangents},
 \[
-  S_k\coloneqq \max\bigl\{\phi(X,k)+\phi(Y,e-k),\;\phi(Y,k)+\phi(X,e-k)\bigr\},\qquad
-  U_k\coloneqq \min(P,\,z+S_k).
+  D+2ci\ge l\bigl(2\delta_0-(3r-s)(l+1)\bigr)+c\bigl(2i+l(2s-2-3l-c)\bigr).
 \]
-On the lower side, since $\Phi$ on the side with $k$ edges is at most $2Xk$ and $(t+\beta-2)k=(r-s+\beta-2+c)k$, adding $2ck$ to \eqref{eq:sd1} and combining with \eqref{eq:sd0} yields
-\[
-  D^* \ge B_k \coloneqq D_{\mathrm{base}} - \min(K_0,\,r-s+\beta-2+2X)k.
-\]
-If $U_k<\max(0,B_k)+2$, the tuple closes. Otherwise $U_k\ge2$, and $D^*=D+2ck\ge 2ck$ restricts $c$ to $0\le c\le b_*\coloneqq\lfloor(U_k-2)/(2k)\rfloor$. Applying the integer tangent in \eqref{eq:tangents} at $l\coloneqq\max(0,\lfloor\delta_0/(3r-s)\rfloor)$ together with \eqref{eq:delta-lb} gives
-\[
-  D^* \ge l\bigl(2\delta_0-(3r-s)(l+1)\bigr) + c\bigl(2k + l(2s-2-3l-c)\bigr).
-\]
-The $c$-dependent term is a concave quadratic in~$c$, so its minimum on $[0,b_*]$ occurs at $c=0$ or $c=b_*$. Checking
+The right side is concave in $c$, so its minimum lies at an endpoint. Thus a necessary condition is
 \begin{equation}\label{eq:fin-c}
-  U_k < 2 + l\bigl(2\delta_0-(3r-s)(l+1)\bigr) + \min\bigl\{0,\; b_*\bigl(2k+l(2s-2-3l-b_*)\bigr)\bigr\}
+  W\ge 2+l\bigl(2\delta_0-(3r-s)(l+1)\bigr)+\min\{0,\,b_*\bigl(2i+l(2s-2-3l-b_*)\bigr)\}.
 \end{equation}
-contradicts $D^*+2\le U_k$.
+Since $c\ge0$, we have $D+2ck_0+2\le D^*+2\le \bar U$. If $\bar U<2$ or \eqref{eq:fin-c} fails at $(i,W)=(k_0,\bar U)$, we exclude every positive split in the row.
 
-Across all $39$ pairs $(s,r)\in\{0,1,2\}\times\{2,\dots,14\}$, every enumerated tuple is excluded by one of the strict closing inequalities in exact integer arithmetic (summarized in Table~\ref{tab:finite-summary} and verified by kernel reduction in Lean~4).
+For the surviving splits we sharpen both bounds. We have $X+Y-1-t\le1$. Indeed, for $\alpha\ge2$ the left side is $2s-3-c$. For $\alpha=1<\beta$ it is $2s-2-c\le s-1$ since $|A|\ge r$, and for $\alpha=\beta=1$ it is $1-t$. Also $\phi(x,f+m)\ge\phi(x,f)+2m$ for integers $x\ge1$, $f,m\ge0$, by \eqref{eq:phi-fn}. Thus in \eqref{eq:U2} and \eqref{eq:Z-sides} we can absorb the contribution $2(X+Y-1-t)m$ by adding $m$ to the larger internal edge count. On the side with $k$ edges, $\Phi\le2Xk$. Using \eqref{eq:sd0} and adding $2ck$ to \eqref{eq:sd1} gives
+\begin{align*}
+  \max(0,B_k)+2 &\le D^*+2\le U_k,\\
+  B_k&=D_{\mathrm{base}}-\min(K_0,r-s+\beta-2+2X)k,\\
+  U_k&=\min\bigl(P,\,z+\max\{\phi(X,k)+\phi(Y,e-k),\,\phi(Y,k)+\phi(X,e-k)\}\bigr).
+\end{align*}
+Each split either has $U_k<\max(0,B_k)+2$ or fails \eqref{eq:fin-c} at $(i,W)=(k,U_k)$. Lean checks all $39$ pairs $(s,r)$ by kernel reduction. Table~\ref{tab:finite-summary} gives the counts.
 \end{proof}
 
 \begin{table}[ht]
 \centering\footnotesize
-\caption{Summary of the exact integer verification for $2\le r\le14$ across the $39$ pairs $(s,r)$.}\label{tab:finite-summary}
+\caption{Finite checks for $2\le r\le14$. Candidates satisfy \eqref{eq:fin-k}. Individual tests count splits left after the row test. The last column counts those needing a second tangent test.}\label{tab:finite-summary}
 \renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}rrrrr@{}}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$s$ & Rows $(s,r,\alpha,e)$ & Rows using \eqref{eq:fin-nbhd} & Positive-$k$ tuples & Tuples using \eqref{eq:fin-c} \\ \midrule
-$0$ & $214$   & $0$  & $983$    & $0$   \\
-$1$ & $428$   & $0$  & $2{,}930$ & $19$  \\
-$2$ & $731$   & $12$ & $6{,}931$ & $274$ \\ \midrule
-Total & $1{,}373$ & $12$ & $10{,}844$ & $293$ \\
+$s$ & Rows & Rows using \eqref{eq:fin-nbhd} & Candidates & Individual tests & Second tangent \\ \midrule
+$0$ & $214$ & $0$ & $759$ & $1$ & $0$ \\
+$1$ & $428$ & $0$ & $2{,}409$ & $28$ & $3$ \\
+$2$ & $731$ & $12$ & $5{,}817$ & $350$ & $71$ \\ \midrule
+Total & $1{,}373$ & $12$ & $8{,}985$ & $379$ & $74$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:exact}]
-Attainment was established in Section~\ref{sec:intro}, and orders $N\in\{0,1,2,4\}$ in Section~\ref{sec:reduction}. For every remaining order $N=3t+2s$ ($t\ge1$, $s\in\{0,1,2\}$), Proposition~\ref{prop:global-red} reduces \eqref{eq:exact} to $H(\Gamma)<D_h(\Gamma)+2$. If $G$ admits no positive core, Corollary~\ref{cor:nocore} gives $H<D_h+2$. If $G$ admits a positive core, choose a selected positive core with $1\le\alpha\le\beta$: the degenerate cases ($r\le1$ or $|A|<r$) were settled in Section~\ref{sec:closure}, while Propositions~\ref{prop:large} and~\ref{prop:finite} settle $r\ge15$ and $2\le r\le14$.
+The small orders were settled in Section~\ref{sec:reduction} and attainment in Section~\ref{sec:intro}. For all other orders we need $H<D+2$ by Proposition~\ref{prop:global-red}. Corollary~\ref{cor:nocore} handles shadows without a positive core. For a selected positive core with $\alpha\le\beta$, the short cases above and Propositions~\ref{prop:large} and~\ref{prop:finite} exhaust the possibilities.
 \end{proof}
-
 
 \section{Extremizers and Stability}\label{sec:extremizers}
 
-We now study the structure of extremal $\Cfour$-free orientations attaining $2|\FDF(\Gamma)|=B_N$.
-
 \subsection{Nonuniqueness of extremal orientations and \texorpdfstring{$3$}{3}-graphs}
-Reversing the three arcs of a directed triangle leaves the shadow $G$ and every out-degree $o_v$ unchanged, hence preserves $|\FDF(\Gamma)|$ by \eqref{eq:fdf-D-odd}.
 
 \begin{proposition}[Nonuniqueness]\label{prop:nonunique}
 For every $N\ge4$, there exist nonisomorphic $\Cfour$-free oriented graphs attaining $2|\FDF(\Gamma)|=B_N$. For every $N\ge9$, their $3$-graphs $\FDF(\Gamma)$ are also nonisomorphic.
 \end{proposition}
 
 \begin{proof}
-Start with the balanced cyclic tripartite orientation $X\to Y\to Z\to X$ of part sizes $a\ge b\ge c$, pick vertices $X_0\in X$, $Y_0\in Y$, $Z_0\in Z$, and reverse the transversal directed triangle $X_0\to Y_0\to Z_0\to X_0$. Any induced $\Cfour$ in a complete tripartite shadow uses two vertices from each of two parts, requiring at least two arcs in each direction between them; since only one arc was reversed between each pair of parts, the new orientation remains $\Cfour$-free and extremal. For $N\ge4$, $a\ge2$ and $b,c\ge1$, so choosing $X'\in X\setminus\{X_0\}$ gives the transitive triangle $Z_0\to X'\to Y_0$, $Z_0\to Y_0$, whereas every triangle of the cyclic orientation is directed; thus the oriented graphs are nonisomorphic.
+Reverse a triangle $X_0\to Y_0\to Z_0\to X_0$ in the balanced construction $X\to Y\to Z\to X$, with $|X|\ge|Y|\ge|Z|$. The shadow and out-degrees are unchanged, hence so is $|\FDF|$ by \eqref{eq:fdf-D-odd}. An induced $\Cfour$ would need two reversed arcs between the same two parts. For $N\ge4$, any $X'\in X\setminus\{X_0\}$ now gives a transitive triangle $Z_0\to X'\to Y_0$, $Z_0\to Y_0$, whereas originally every triangle was cyclic.
 
-Assume now $N\ge9$, so $a,b,c\ge3$. Call two distinct vertices $x,y$ \emph{hypergraph twins} if $\{x,u,v\}\in\FDF\iff\{y,u,v\}\in\FDF$ for every pair $\{u,v\}\subseteq V\setminus\{x,y\}$. In the balanced cyclic $3$-graph, every vertex has a twin in its own part. We show that $X_0$ has no twin in the reversed $3$-graph. Given any candidate $w\neq X_0$, pick unmarked vertices $X'\in X\setminus\{X_0,w\}$, $Y'\in Y\setminus\{Y_0,w\}$, and $Z'\in Z\setminus\{Z_0,w\}$ (all exist since $a,b,c\ge3$). The table below lists a pair $\{u,v\}$ distinguishing $X_0$ from~$w$ (reporting $\ind{\{X_0,u,v\}\in\FDF}$ vs.\ $\ind{\{w,u,v\}\in\FDF}$):
+For $N\ge9$ each part has at least three vertices. Two vertices are \emph{twins} if replacing one by the other in a triple containing just one of them preserves membership in $\FDF$. Originally every vertex had a twin in its part. After reversal $X_0$ has none. Indeed, given $w\ne X_0$, take unmarked vertices $X',Y',Z'$ in the respective parts, avoiding $w$. By \eqref{eq:fdf-def}, the following pairs distinguish $X_0$ from $w$. The last two columns record membership in $\FDF$ after adjoining the indicated vertex.
 \[
-  \begin{array}{c@{\quad}c@{\qquad}cc}
+  \begin{array}{c@{\qquad}c@{\qquad}cc}
   \toprule
-  \text{candidate }w & \text{test pair} & X_0 & w\\ \midrule
-  w\in X\setminus\{X_0\} & X',\,Z_0 & 1 & 0\\
-  w\in Y                 & X',\,Y'  & 1 & 0\\
-  w\in Z                 & X',\,Z'  & 0 & 1\\ \bottomrule
+  \text{Candidate} & \text{Pair} & X_0 & w\\ \midrule
+  w\in X\setminus\{X_0\} & X',Z_0 & 1 & 0\\
+  w\in Y & X',Y' & 1 & 0\\
+  w\in Z & X',Z' & 0 & 1\\ \bottomrule
   \end{array}
 \]
-Each row follows immediately from the reversed triangle and the unchanged arcs incident to $X',Y',Z'$. Since having a twin at every vertex is a hypergraph invariant, the two $3$-graphs are nonisomorphic for every $N\ge9$.
+Thus the triple systems are nonisomorphic.
 \end{proof}
 
 \subsection{Dense equality, Ferrers nesting, and local stability}
@@ -1115,14 +997,14 @@ Counting the third vertex relative to the endpoints of the unique edge gives $S_
 When $M\ge M_*$, every term is nonnegative. Equality forces $M=M_*$, $o_v\in\{n,n+1\}$, $d_v\in\{N-n-1,N-n\}$, and $S_1=0$. Vanishing of $S_1$ makes nonadjacency (with equality) transitive, so the shadow is complete multipartite with part sizes $N-d_v\in\{n,n+1\}$.
 \end{proof}
 
-Say that an oriented graph $\Gamma$ is \emph{Ferrers-nested} relative to a part labeling $p:V\to I$ if for all $u,w$ with $p(u)=p(w)$ and every $i\in I$, the restricted out-neighborhoods $N^+_\Gamma(u)\cap p^{-1}(i)$ and $N^+_\Gamma(w)\cap p^{-1}(i)$ are comparable by inclusion.
+For a part labeling $p:V\to I$, call $\Gamma$ \emph{Ferrers-nested} if vertices in the same part have comparable out-neighborhoods in each fixed part.
 
 \begin{proposition}[Ferrers nesting equivalence]\label{prop:nesting}
 Let $\Gamma$ have complete multipartite shadow with part labeling $p:V\to I$. Then $\Gamma$ is $\Cfour$-free if and only if $\Gamma$ is Ferrers-nested relative to~$p$. Moreover, if $p:V\to\{0,1,2\}$ is balanced, then $\Gamma$ is $\Cfour$-free and extremal if and only if $\Gamma$ is Ferrers-nested relative to~$p$ and every vertex has out-degree $h-1$ or~$h$.
 \end{proposition}
 
 \begin{proof}
-The first assertion follows immediately from Lemma~\ref{lem:bip-sink} applied to each pair of parts, since any induced $\Cfour$ in a complete multipartite graph places two vertices in each of two parts. On a balanced tripartite shadow, direct evaluation gives $H(\Gamma)=0$, so \eqref{eq:fdf-H-D} reads $2|\FDF(\Gamma)|+D_h(\Gamma)=B_N$, and equality holds if and only if $D_h(\Gamma)=0$.
+An induced $\Cfour$ uses two vertices from each of two parts. Thus the first claim follows from Lemma~\ref{lem:bip-sink} and its proof. On a balanced tripartite shadow $H=0$ by direct substitution, so equality in \eqref{eq:exact} is equivalent to $D_h=0$ by \eqref{eq:fdf-H-D}.
 \end{proof}
 
 \begin{proposition}[Local quadratic stability and shadow rigidity]\label{prop:rigidity}
@@ -1134,22 +1016,17 @@ In particular, $\delta_v\le t$ for all~$v$ implies $2|\FDF(\Gamma)|\le B_N$, and
 \end{proposition}
 
 \begin{proof}
-Let $q$ be the number of edges of $H_p$ missing from $G$. The odd triples of $H_p$ are precisely the rainbow triples, and comparing parities modulo~$2$ gives
-\[
-  O_E(V) = O(V) - O_{H_p}(V) + 2|\{\text{rainbow triples even in }G\}|.
-\]
-Each even rainbow triple misses at least one edge of $H_p$, and each missing edge lies in at most~$h$ rainbow triples, so $O_E(V)\le O(V)-O_{H_p}(V)+2hq$. Subtracting \eqref{eq:fdf-D-odd} for the balanced cyclic orientation of $H_p$ ($2|\FDF|=B_N, D_h=0$) from \eqref{eq:fdf-D-odd} for $\Gamma$, and using $e(G)-e(H_p)=e(E)-2q$, $q\le e(E)$, $t\le h$, and $N=t+2h$, we obtain
+Let $q=|E(H_p)\setminus E(G)|$. Parity flips on precisely the triples odd in $E$. The triples odd in $H_p$ are rainbow, and at most $hq$ of these become even, since each contains a missing edge. Hence $O_E(V)\le O(V)-O_{H_p}(V)+2hq$. Subtract \eqref{eq:fdf-D-odd} for the balanced cyclic orientation from the same identity for $\Gamma$. Using $e(G)-e(H_p)=e(E)-2q$, $q\le e(E)$ and $t\le h$ gives
 \begin{align*}
   2|\FDF(\Gamma)| + D_h(\Gamma) - B_N
   &= t\bigl(e(E)-2q\bigr) - \bigl(O(V)-O_{H_p}(V)\bigr) \\
   &\le (2h-t)e(E) - O_E(V)
    = -2t\,e(E) + \sum_{v\in V}\delta_v^2 - 4T(E),
 \end{align*}
-substituting Lemma~\ref{lem:odd-id} for $O_E(V)$ and $(2h-t)-N=-2t$. Since $2e(E)=\sum_v\delta_v$, rearranging yields \eqref{eq:perturbation}, and both consequences follow immediately.
+by Lemma~\ref{lem:odd-id} and $N=t+2h$. Now $2e(E)=\sum_v\delta_v$ gives \eqref{eq:perturbation}.
 \end{proof}
 
 \subsection{Classification and balanced representation of multipartite extremizers}
-Dropping any arc-count hypothesis, we classify all $\Cfour$-free extremizers of order $N\ge7$ whose shadow is complete multipartite, determine exact triple losses on the two excluded candidate shadows, and construct a labelled-triple-preserving balanced tripartite representation.
 
 \begin{theorem}[Multipartite extremizers and sharp losses]\label{thm:multipartite}
 Let $N\ge7$ (so $h=\lceil N/3\rceil\ge3$), and let $\Gamma$ be a $\Cfour$-free oriented graph on $N$ vertices with complete multipartite shadow.
@@ -1161,7 +1038,7 @@ Let $N\ge7$ (so $h=\lceil N/3\rceil\ge3$), and let $\Gamma$ be a $\Cfour$-free o
 
 \begin{table}[ht]
 \centering\small
-\caption{The ten candidate tripartite shadows $(a,b,c)=(h+x,h+y,h+z)$ for $N\ge7$ ($h=\lceil N/3\rceil\ge3$, $s=3h-N$), with exact minimum dispersion $\min D_h$, exact triple loss $\mathcal{L}$, and sharp witnesses \textup{(I--IV)}.}\label{tab:multipartite}
+\caption{Sharp dispersion and triple loss for the ten candidate shadows, with $h=\lceil N/3\rceil\ge3$ and $s=3h-N$. The last column identifies the construction in the proof.}\label{tab:multipartite}
 \renewcommand{\arraystretch}{1.13}
 \begin{tabular}{@{}clccc@{}}
 \toprule
@@ -1192,24 +1069,18 @@ Since $a\ge b\ge c$, we have $a\ge h\ge r$ (as $c\ge0$). Whenever $r\ge2$, the o
 \]
 since the quadratic in parentheses is positive at $r=3$ and increasing for $r\ge3$ for every $s\in\{0,1,2\}$. Hence $r\in\{0,1,2\}$, and $c=h-r\ge1$ since $h\ge3$.
 
-The ordering $a\ge b\ge c$ restricts $\beta$ to $s-r\le\beta\le\lfloor(r+s)/2\rfloor$, with $\alpha=r+s-\beta$. Setting $Q_0(0)=Q_0(1)=0$, check the three regimes of $(r,s)\in\{0,1,2\}^2$:
-\begin{itemize}[leftmargin=1.6em]
-  \item If $r=s$, then $P=s(s-1)=Q_0(r)$ for every $0\le\beta\le s$.
-  \item If $r<s$, the bounds on $\beta$ force $(r,s,\beta)=(1,2,1)$ and $P=0=Q_0(1)$ (if $r=0$ then $s-r\le\lfloor s/2\rfloor$ fails for $s\ge1$).
-  \item If $r>s$, so $(r,s)\in\{(1,0),(2,0),(2,1)\}$, the product $\alpha\beta$ is maximized precisely at $\beta=\lfloor(r+s)/2\rfloor$, giving $P=Q_0(r)$ there and $P<Q_0(r)$ at every smaller $\beta$.
-\end{itemize}
-Thus $Q_0(r)\le D_h(\Gamma)\le P\le Q_0(r)$ forces $E_2=0$ in \eqref{eq:mp-R} (so $C$ is a single nonempty class), $D_h(\Gamma)=Q_0(r)=2\,\ind{c=h-2}$, and $(a-h,b-h,c-h)$ to be one of the ten rows of Table~\ref{tab:multipartite}. On every one of these ten tripartite shadows $K_{a,b,c}$, \eqref{eq:fdf-H-D} and \eqref{eq:mp-split} evaluate identically to
+We have $s-r\le\beta\le\lfloor(r+s)/2\rfloor$ and $\alpha=r+s-\beta$. Extend $Q_0$ by $Q_0(0)=Q_0(1)=0$. If $r=s$ then $P=s(s-1)=Q_0(r)$ throughout the interval. If $r<s$, the only possibility is $(r,s,\beta)=(1,2,1)$ and $P=0$. For $r>s$ the pairs $(r,s)$ are $(1,0),(2,0),(2,1)$. In each, $P$ increases to $Q_0(r)$ at the right endpoint. Thus $Q_0(r)\le D_h\le P\le Q_0(r)$. $D_h=P$ in \eqref{eq:mp-R} forces $E_2=0$, so $C$ is one nonempty class. The maximizing values of $\beta$ give exactly Table~\ref{tab:multipartite}. On these shadows \eqref{eq:fdf-H-D} and \eqref{eq:mp-split} give
 \begin{equation}\label{eq:row-gap}
   2|\FDF(\Gamma)| + D_h(\Gamma) = B_N + 2\,\ind{c=h-2}.
 \end{equation}
-Thus maximizing $|\FDF(\Gamma)|$ on each row is equivalent to minimizing $D_h(\Gamma)$.
+Thus it suffices to minimize $D_h$ on each row.
 
-\emph{2.\ Lower bounds on $D_h(\Gamma)$.}
-Since each summand of $D_h$ is nonnegative and even, vanishing iff $o_v\in\{h-1,h\}$, whenever $c=h-2$ a sink $p$ of $A\cup B$ (Lemma~\ref{lem:bip-sink}) has $o_p\le c=h-2$, giving $D_h(\Gamma)\ge2$.
+\emph{2.\ Lower bounds on $D_h$.}
+For $c=h-2$ a sink of $A\cup B$ (Lemma~\ref{lem:bip-sink}) has out-degree at most $h-2$, contributing at least two. On $(1,1,-2)$ a source of $A\cup B$ has out-degree at least $h+1$, contributing at least two more. Thus $D_h\ge4$ on this row.
 
-On $(1,1,-2)$, we have $(a,b,c)=(h+1,h+1,h-2)$. A sink $p$ of $A\cup B$ satisfies $o_p\le h-2$ and a source $q$ of $A\cup B$ satisfies $o_q\ge h+1$; clearly $p\neq q$, so each contributes at least~$2$ to $D_h(\Gamma)$, giving $D_h(\Gamma)\ge4$ and $\mathcal{L}\ge1$ by \eqref{eq:row-gap}.
+For $(2,-2,-2)$ write $(a,b,c)=(k+4,k,k)$ with $k=h-2\ge1$. Suppose $\sum_v\pos{k+1-o_v}\le2$. Take sinks $p,q$ of $A\cup B,A\cup C$ respectively. Both have out-degree at most $k$. If they coincide, their common out-degree is zero. Otherwise each has out-degree $k$, so $p\to C$ and $q\to B$, ruling out $p\in B,q\in C$ simultaneously. In either case every other vertex has out-degree at least $k+1$, and after exchanging $B,C$ we may take $p\in A$.
 
-On $(2,-2,-2)$, put $k\coloneqq h-2\ge1$, so $(a,b,c)=(k+4,k,k)$. Suppose for contradiction that $\sum_{v\in V}\pos{k+1-o_v}\le2$. Choose a sink $p$ of $A\cup B$ and a sink $q$ of $A\cup C$; then $o_p,o_q\le k$. If $p=q$, then $p\in A$ has $o_p=0$ and contributes $k+1\ge2$; if $p\neq q$, then $o_p=o_q=k$, so $p$ beats all of $C$ and $q$ beats all of $B$ (hence we cannot have $p\in B$ and $q\in C$). In either case every vertex outside $\{p,q\}$ has out-degree at least $k+1$, and swapping $B,C$ if needed we may assume $p\in A$. Set $A'\coloneqq A\setminus\{p,q\}$ (nonempty). A sink $u_1$ of $A'\cup B$ cannot lie in $A'$ (its out-neighbors would lie only in $C$, giving $o_{u_1}\le k$), so $u_1\in B$ and $o_{u_1}\ge k+1$. Moreover, if $q\in A$ and $q\neq p$ then $q$ beats all of $B$; hence all out-neighbors of $u_1$ lie in $C\cup\{p\}$ (size $k+1$), forcing $u_1$ to beat all of $C$. This rules out $q\in C$ (as $q$ would beat all of $B$), so $p,q\in A$. By symmetry, a sink $u_2$ of $A'\cup C$ lies in $C$ and beats all of $B$, contradicting antisymmetry on $\{u_1,u_2\}$. Therefore $\sum_v\pos{k+1-o_v}\ge3$, and since $(k+2-o)(k+1-o)\ge 2\pos{k+1-o}$ for all $o\in\mathbb{Z}$, we obtain $D_h(\Gamma)\ge6$ and $\mathcal{L}\ge2$.
+Put $A'=A\setminus\{p,q\}\ne\emptyset$. A sink $u$ of $A'\cup B$ must lie in $B$, since a vertex of $A'$ with no arcs into $B$ has out-degree at most $k$. Its only possible out-neighbors are in $C\cup\{p\}$, since if $q\in A$ differs from $p$ then $q\to B$. Hence $u\to C$, ruling out $q\in C$. Now $p,q\in A$ and symmetrically a sink of $A'\cup C$ lies in $C$ and beats all of $B$, a contradiction. Thus the sum is at least three and $D_h\ge6$ since $(k+2-o)(k+1-o)\ge2\pos{k+1-o}$ for integer $o$.
 
 \emph{3.\ Sharp Ferrers-reversal constructions \textup{(I--IV)}.}
 Label the parts $A_1,\dots,A_a$, $B_1,\dots,B_b$, and $C_1,\dots,C_c$. Starting from $A\to B\to C\to A$, pick weakly decreasing lists $\rho=(\rho_1,\dots,\rho_a)$ in $[0,b]$, $\sigma=(\sigma_1,\dots,\sigma_b)$ in $[0,c]$, and $\tau=(\tau_1,\dots,\tau_c)$ in $[0,a]$. Reverse $A_i\to B_j$ for $j\le\rho_i$, $B_j\to C_\ell$ for $\ell\le\sigma_j$, and $C_\ell\to A_i$ for $i\le\tau_\ell$. Each cross pair is nested, so the orientation is $\Cfour$-free by Proposition~\ref{prop:nesting}, with out-degrees
@@ -1218,41 +1089,37 @@ Label the parts $A_1,\dots,A_a$, $B_1,\dots,B_b$, and $C_1,\dots,C_c$. Starting 
   o(B_j)=c-\sigma_j+\rho'_j,\qquad
   o(C_\ell)=a-\tau_\ell+\sigma'_\ell,
 \]
-where $\rho',\sigma',\tau'$ denote conjugate partitions (e.g., $\rho'_j=\#\{i:\rho_i\ge j\}$). Writing $v^{[m]}$ for $m$ copies of~$v$, the four constructions attain every row of Table~\ref{tab:multipartite}:
+where $\rho'_j=\#\{i:\rho_i\ge j\}$ and similarly for $\sigma',\tau'$. Write $v^{[m]}$ for $m$ copies of $v$. In the four cases below, all degrees are out-degrees.
 \begin{enumerate}[label=\textup{\Roman*.},leftmargin=2.1em]
-  \item $\rho=0^{[a]}$, $\sigma=0^{[b]}$, $\tau=0^{[c]}$. Every out-degree lies in $\{a,b,c\}\subseteq\{h-1,h\}$, giving $D_h=0$.
-  \item $\rho=(b-1,0^{[a-1]})$, $\sigma=0^{[b]}$, $\tau=1^{[c]}$. The out-degrees are $c+1$ at $A_1$, $b$ on $A\setminus\{A_1\}$, $c+1$ on $B_1,\dots,B_{b-1}$, $c$ at $B_b$, and $a-1$ on $C$; on all five unbalanced zero-loss rows, every vertex except possibly $B_b$ has out-degree in $\{h-1,h\}$, giving $D_h=2\,\ind{c=h-2}$.
-  \item Row $(1,1,-2)$: $\rho=(h,h-1,1^{[h-2]},0)$, $\sigma=(h-2,0^{[h]})$, $\tau=(2^{[h-2]})$. Out-degrees are $(h-1,h^{[h-1]},h+1)$ on $A$, $(h^{[h-1]},h-1,h-2)$ on $B$, and $(h^{[h-2]})$ on $C$, giving $D_h=4$.
-  \item Row $(2,-2,-2)$ ($k=h-2\ge1$): $\rho=(k-1,k-1,0^{[k+2]})$, $\sigma=(1^{[k-1]},0)$, $\tau=(k+2,2^{[k-1]})$. Out-degrees are $((k+1)^{[k+2]},k,k)$ on $A$, $((k+1)^{[k-1]},k)$ on $B$, and $(k+1,(k+2)^{[k-1]})$ on $C$ (omitting empty blocks at $k=1$), giving $D_h=6$.
+  \item All three lists vanish. The degrees $a,b,c$ belong to $\{h-1,h\}$.
+  \item Take $\rho=(b-1,0^{[a-1]})$, $\sigma=0^{[b]}$, $\tau=1^{[c]}$. The degrees on $A$ are $c+1,b,\ldots,b$, on $B$ they are $c+1,\ldots,c+1,c$, and on $C$ they are $a-1$. Only $B_b$ can contribute to $D_h$, giving $2\,\ind{c=h-2}$.
+  \item For $(1,1,-2)$ take $\rho=(h,h-1,1^{[h-2]},0)$, $\sigma=(h-2,0^{[h]})$, $\tau=2^{[h-2]}$. Only $A_a,B_b$ have degrees outside $\{h-1,h\}$, namely $h+1,h-2$. Thus $D_h=4$.
+  \item For $(2,-2,-2)$ take $\rho=(k-1,k-1,0^{[k+2]})$, $\sigma=(1^{[k-1]},0)$, $\tau=(k+2,2^{[k-1]})$. The last two vertices of $A$ and the last of $B$ have degree $k=h-2$. All others have degree $k+1$ or $k+2$, also when $k=1$. Thus $D_h=6$.
 \end{enumerate}
 Combining Parts~1--3 with \eqref{eq:row-gap} establishes both assertions of the theorem.
 \end{proof}
-
-Although five unbalanced tripartite shadows attain $B_N$ in Table~\ref{tab:multipartite}, they yield no new extremal $3$-graphs beyond those realized on balanced tripartite shadows.
 
 \begin{theorem}[Balanced representation]\label{thm:balanced-rep}
 Let $N\ge7$, and let $\Gamma$ be a $\Cfour$-free oriented graph on $V$ with complete multipartite shadow satisfying $2|\FDF(\Gamma)|=B_N$. Then there exists a $\Cfour$-free orientation $\Gamma'$ of a balanced complete tripartite graph on the same labelled vertex set $V$ with $\FDF(\Gamma')=\FDF(\Gamma)$, obtained from $\Gamma$ by at most two single-vertex transfer moves. Two moves are necessary in general: there is a $\Cfour$-free extremizer on $K_{4,2,1}$ at $N=7$ that cannot be balanced by any single transfer move.
 \end{theorem}
 
 \begin{proof}
-By Theorem~\ref{thm:multipartite}, the classes form three nonempty independent sets $A,B,C$ of sizes $a\ge b\ge c\ge1$ matching one of the eight zero-loss rows of Table~\ref{tab:multipartite}, with $D_h(\Gamma)=2\,\ind{c=h-2}$. If $a-c\le1$ the shadow is already balanced.
+Take the parts $A,B,C$ of Theorem~\ref{thm:multipartite}, with $a\ge b\ge c$. We may assume $a-c>1$.
 
 \emph{Single-vertex transfer.}
-Let $(X,Y,Z)$ be a permutation of $(A,B,C)$, and call $x\in X$ \emph{transfer-eligible} from $X$ to $Y$ if $x\to y$ for all $y\in Y$ and $z\to x$ for all $z\in Z$. Moving $x$ to $Y$ produces $\Gamma'$ by keeping all arcs disjoint from~$x$ and all arcs $Z\to x$, deleting all arcs between $x$ and $Y$, and adding $x\to u$ for all $u\in X'\coloneqq X\setminus\{x\}$. Then $\Gamma'$ is an orientation of the complete tripartite graph on $(X',Y\cup\{x\},Z)$. Because $x$ has uniform orientation toward each of the other two classes, no induced $\Cfour$ can pass through~$x$, so $\Gamma'$ is $\Cfour$-free. Moreover, triples avoiding $x$ are unchanged, while both before and after the transfer the link of $x$ in $\FDF$ is identically
+For a permutation $(X,Y,Z)$ of the parts, a vertex $x\in X$ is \emph{transfer-eligible} from $X$ to $Y$ if $Z\to x\to Y$. Put $X'=X\setminus\{x\}$ and move $x$ to $Y$ by replacing $x\to Y$ with $x\to X'$, leaving all other arcs unchanged. Any induced $\Cfour$ through $x$ would require both an incoming and an outgoing arc between $x$ and a single other part. Hence the new orientation remains $\Cfour$-free.
+
+The in-neighbors of $x$ remain exactly $Z$. By \eqref{eq:fdf-def}, the link of $x$ in $\FDF$ is the same before and after the move, namely
 \[
-  L_x = \binom Z2 \;\cup\; \bigl\{\{u,v\}: u\in X',\,v\in Y\bigr\}
-        \;\cup\; \bigl\{\{z,w\}: z\in Z,\,w\in X'\cup Y,\,w\to z\bigr\}:
+  \binom Z2 \;\cup\; \bigl\{\{u,v\}:u\in X',\,v\in Y\bigr\}
+  \;\cup\; \bigl\{\{z,w\}:z\in Z,\,w\in X'\cup Y,\,w\to z\bigr\}.
 \]
-pairs inside $X'$ or $Y$ give either an isolated vertex or out-degree~$2$ at~$x$; pairs inside $Z$ form an in-star at~$x$; pairs meeting $X'$ and $Y$ always belong to $\FDF$; and for $z\in Z$, $w\in X'\cup Y$, membership holds precisely when $w\to z$. Hence $\FDF(\Gamma')=\FDF(\Gamma)$ as subsets of $\binom V3$.
+Indeed, a pair in $Z$ gives an in-star. A pair in $X'$ or in $Y$ leaves $x$ isolated or with out-degree two, while a pair between them always qualifies. With just one $z\in Z$, the arc $z\to x$ forces $w\to z$ and this suffices. Triples avoiding $x$ are unchanged, proving labelled equality.
 
 \emph{Balancing in at most two moves.}
 Suppose $(a-h,b-h,c-h)$ is one of the five unbalanced zero-loss rows, so $c\in\{h-2,h-1\}$ and either $a=b=h$ or $a=h+1$ with $b\in\{h-1,h\}$. Pick a sink $x$ of $A\cup B$; then $o_x\le c$, and $D_h=2\,\ind{c=h-2}$ forces $o_x=c$ (so $x$ beats all of $C$ and loses to the opposite part of $A\cup B$) and $o_v\in\{h-1,h\}$ for every $v\neq x$. If $x\in A$, or if $a=b$ (swapping $A,B$), moving $x$ from $A$ to $C$ produces balanced sizes $(a-1,b,c+1)$ in one move.
 
-Otherwise $x\in B$ and $a=h+1$, with $b\in\{h-1,h\}$. We find $y\in A$ transfer-eligible from $A$ to $B$:
-\begin{itemize}[leftmargin=1.6em]
-  \item If $b=h$, pick a source $y$ of $A\cup B$. Since $y\in B$ would give $o_y\ge a=h+1$ (impossible as $o_v\le h$ for all $v$), we have $y\in A$; its $h$ arcs to $B$ saturate $o_y\le h$, forcing $C\to y$.
-  \item If $b=h-1$, pick a sink $y$ of $A\cup C$. If $y\in C$, then $y$ loses to $x\in B$ (as $x\to C$) and has no out-neighbors in $A\cup C$, giving $o_y\le b-1=h-2$, impossible since $y\neq x$. Thus $y\in A$ loses to all of $C$, and $o_y\ge h-1=b$ forces $y\to B$.
-\end{itemize}
+Otherwise $x\in B$ and $a=h+1$. We find $y\in A$ with $C\to y\to B$. If $b=h$, a source of $A\cup B$ lies in $A$ since every out-degree is at most $h<a$, and its arcs to $B$ exhaust this bound. If $b=h-1$, take a sink of $A\cup C$. A sink in $C$ would lose to $x$ and have out-degree at most $b-1=h-2$, impossible away from $x$. Thus the sink lies in $A$ and must beat all of $B$ to reach out-degree $h-1$.
 Transferring $y$ from $A$ to $B$ yields sizes $(h,b+1,c)$, which are already balanced if $b=c=h-1$. Otherwise $x\in B$ still loses to all of $A\setminus\{y\}$ and beats all of $C$, so transferring $x$ from $B\cup\{y\}$ to $C$ yields balanced sizes $(h,b,c+1)$ in two moves.
 
 \emph{Sharpness at $N=7$.}
@@ -1260,14 +1127,13 @@ On $K_{4,2,1}$ ($h=3$), using the Ferrers-reversal notation from Part~3 of the p
 \end{proof}
 
 \begin{remark}[Balanced $K_{n,n,n}$ extremizers and Kostochka's family]\label{rem:kostochka}
-At $N=3n\ge9$, Theorem~\ref{thm:balanced-rep} reduces the labelled triple system of every $\Cfour$-free complete multipartite extremizer to a balanced $K_{n,n,n}$ extremizer. By Proposition~\ref{prop:nesting} and $\sum_v o_v=3n^2$, every such orientation is $n$-out-regular and Ferrers-nested between each pair of parts. In the three $n\times n$ cyclic incidence matrices $M_{AB},M_{BC},M_{CA}$, $n$-out-regularity equates each matrix's row-sum partition to the preceding matrix's column-sum partition (its conjugate). Traversing the $3$-cycle forces a single common self-conjugate partition $\lambda\in\{0,\dots,n\}^n$, and sorting each part by out-degree into the next puts all three matrices into the identical Ferrers form $\ind{j\le\lambda_i}$. Since self-conjugate Ferrers diagrams inside an $n\times n$ square correspond bijectively to subsets of the $n$ odd diagonal hook lengths $\{1,3,\dots,2n-1\}$, there are precisely $2^n$ such diagrams (not necessarily giving $2^n$ distinct hypergraph isomorphism classes), recovering the classical Kostochka family \cite{Kostochka1982,FonDerFlaass1988} and extending its balanced representation to all complete multipartite extremizers.
+For $N=3n\ge9$, Theorem~\ref{thm:balanced-rep} reduces the complete multipartite case to $K_{n,n,n}$ without changing any labelled triple. Proposition~\ref{prop:nesting} and $\sum_v o_v=3n^2$ give Ferrers nesting and $o_v=n$ everywhere. In the cyclic incidence matrices $M_{AB},M_{BC},M_{CA}$, each row-sum partition is therefore the preceding column-sum partition, conjugate to the preceding row-sum partition. Three conjugations return to the first partition, so all three coincide with a self-conjugate $\lambda$. Sorting each part by decreasing out-degree into the next makes every matrix $\ind{j\le\lambda_i}$. The diagonal hook lengths of such a diagram form an arbitrary subset of $\{1,3,\dots,2n-1\}$. This gives $2^n$ diagrams, possibly fewer hypergraph isomorphism classes, and recovers the Kostochka family \cite{Kostochka1982,FonDerFlaass1988}.
 \end{remark}
-
 
 \section{Formal Verification and Related Work}\label{sec:formal}
 
 \subsection{Formalization and reproducibility}
-The Lean~4 formalization is archived on GitHub at \href{https://github.com/u5n/fon-der-flaass-conjecture}{\texttt{u5n/fon-der-flaass-conjecture}} and under Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25297850}{\texttt{10.5281/zenodo.25297850}}. It builds with Lean~4.36.0 and the Mathlib revision pinned in \texttt{lake-manifest.json}. The unified all-order development under \texttt{lean/FonDerFlaassV2/} handles all three residue classes together (reusing the Ferrers and clone theorems from the frozen divisible-order proof under \texttt{lean/Conjectures/}) and checks the finite integer inequalities of Proposition~\ref{prop:finite} strictly inside the Lean kernel via \texttt{decide~+kernel}. The main bounds, finite certificate, attainment results, and structural classification are formally verified in Lean~4; several statements in Sections~\ref{sec:reduction}--\ref{sec:extremizers} are presented in equivalent normalizations or with immediate elementary extensions of their formal counterparts (such as real $v$ in Proposition~\ref{prop:exterior}(a) via $\lceil v\rceil$, and the one-sided Ferrers bound Theorem~\ref{thm:ferrers}, formalized as the private helper \texttt{qsum\_one\_side} in \texttt{MultipartiteClassification.lean}). Table~\ref{tab:lean-map} lists the principal public declarations (a full module guide appears in \texttt{docs/modules.md} and \texttt{Results.lean}).
+The \href{https://github.com/u5n/fon-der-flaass-conjecture}{Lean repository} pins Lean~4.36.0 and Mathlib. The all-order proof treats the three residue classes together and reuses the Ferrers and clone lemmas from the divisible-order proof. Proposition~\ref{prop:finite} uses \texttt{decide +kernel}. Table~\ref{tab:lean-map} gives the main declarations. See \texttt{docs/modules.md} for the module guide and \texttt{Results.lean} for theorem types. Some intermediate statements use different normalizations. For example, Proposition~\ref{prop:exterior}(a) follows for real $v$ by applying the integer version to $\lceil v\rceil$. The one-sided form of Theorem~\ref{thm:ferrers} appears as the private lemma \texttt{qsum\_one\_side} in \texttt{MultipartiteClassification.lean}.
 
 \begin{table}[ht]
 \centering\footnotesize
@@ -1297,28 +1163,28 @@ Theorem~\ref{thm:balanced-rep} \& Remark~\ref{rem:kostochka} & \texttt{balanced\
 \end{tabular}
 \end{table}
 
-The file \texttt{Audit.lean} restates the all-order bound (and, independently, the frozen divisible-order theorem) directly in terms of the oriented relation and $3$-element subsets, with no hidden custom predicates. With pinned dependencies installed, run
+The audit restates the all-order and divisible-order bounds directly in terms of the arc relation and three-element subsets. With the pinned dependencies installed, run
 \begin{verbatim}
 lake build
 lake env lean --trust=0 Audit.lean
 \end{verbatim}
-Every audited headline declaration depends strictly on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{native\_decide} or compiled-runtime evaluation axioms (the internal certificate \texttt{ShiftedFinite.checked} depends only on \texttt{propext}). Independent replay of the exported proof stream via \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and the Rust kernel checker \texttt{con-ron {-}{-}verified} accepts all audited proof terms.
+The audit prints $29$ axiom reports. The verification workflow imports \texttt{Corollaries} for three more. Each of these $32$ results uses exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For the finite certificate \texttt{ShiftedFinite.checked} only \texttt{propext} and \texttt{Quot.sound} occur. Three checkers accepted the exported proofs in separate runs (\texttt{leanchecker}, \texttt{leanchecker-paranoid} and \mbox{\texttt{con-ron {-}{-}verified}}).
 
 \subsection{Comparison with Bettens}
-Bettens \cite{Bettens2026} independently proved Razborov's asymptotic conjecture \cite[Conjecture~2]{Razborov2011} for the same class of $\Cfour$-free oriented graphs. His complementary hypergraph $G(\Gamma)$ coincides with our $\FDF(\Gamma)$, and his formalized theorem \texttt{FdF.Bridge.fdf\_conjecture} establishes that for every positive rational $\varepsilon$, the density of $G(\Gamma)$ is at most $5/9+\varepsilon$ at all sufficiently large orders. Theorem~\ref{thm:exact} here determines the exact integer optimum $\varphi(N)$ at every order $N\ge0$ together with the structural results of Section~\ref{sec:extremizers}.
+Bettens \cite{Bettens2026} proved Razborov's asymptotic conjecture \cite[Conjecture~2]{Razborov2011}. His \texttt{FdF.Bridge.fdf\_conjecture} bounds the density of $G(\Gamma)=\FDF(\Gamma)$ by $5/9+\varepsilon$ for each rational $\varepsilon>0$ at all sufficiently large orders.
 
-Methodologically, Bettens covers oriented graph limits across three shadow-density ranges~$a$, combining Goodman's bound ($a\ge2/3$), an exact rational order-six flag-algebra semidefinite certificate over $19{,}305$ isomorphism types ($a\le6626/10000$), and Razborov's three-coloured stability framework ($2/3-41/10000\le a<2/3$) strengthened by two order-four coloured certificates and a $207$-piece rational bridge inequality \cite[pp.~2--9, 25--26]{Bettens2026}.
+For shadow density $a\ge2/3$ Bettens uses Goodman's bound, and for $a\le6626/10000$ an order-six flag-algebra semidefinite certificate on $19{,}305$ types. Near $2/3$ he uses Razborov's stability framework, two order-four coloured certificates and a $207$-piece rational inequality \cite[pp.~2--9, 25--26]{Bettens2026}.
 
-For a direct finite consequence of his asymptotic theorem, replace each vertex of $\Gamma$ by $k$ independent twins. The blow-up $\Gamma[k]$ remains $\Cfour$-free by the pullback argument of Section~\ref{sec:clone}, and counting triples by the number of distinct original vertices (with repeated tails of arcs forming in-stars in $\FDF$) gives
+For a finite consequence, replace each vertex by $k$ independent twins. The blow-up $\Gamma[k]$ stays $\Cfour$-free by Section~\ref{sec:clone}. A triple in $\FDF(\Gamma[k])$ projects to a triple of $\FDF(\Gamma)$ or to an arc with its tail repeated. Thus
 \[
   |\FDF(\Gamma[k])| = k^3|\FDF(\Gamma)| + M k\binom{k}{2}.
 \]
-Letting $k\to\infty$ in Bettens's theorem yields $2|\FDF(\Gamma)|+M\le 5N^3/27$ at every finite order~$N$ (the same weighted Lagrangian appears in \cite{Phan2025}). The resulting upper bound differs from $B_N$ by $N^2/3-M+O(N)$ (with zero remainder when $3\mid N$). Proposition~\ref{prop:dense} settles the dense regime $M\ge\lfloor N^2/3\rfloor$ across all three residues without assuming $\Cfour$-freeness and characterizes equality, while Theorem~\ref{thm:exact} supplies the exact integer bound throughout the admissible class; further quantitative consequences of the margins in Bettens's certificates are recorded in the repository's comparison note.
+Letting $k\to\infty$ gives $2|\FDF(\Gamma)|+M\le5N^3/27$ (see also the weighted functional in \cite{Phan2025}). At $N=3n$ this gives $2|\FDF|\le B_N+3n^2-M$, sufficient for $M\ge3n^2-1$ by parity. At general orders the difference from $B_N$ is $N^2/3-M+O(N)$. Proposition~\ref{prop:dense} gives the exact bound and necessary conditions for equality for $M\ge\lfloor N^2/3\rfloor$ without a cycle restriction. Theorem~\ref{thm:exact} covers every admissible orientation. The repository's \href{https://github.com/u5n/fon-der-flaass-conjecture/blob/main/docs/bettens-comparison.md}{comparison note} analyzes the certificate margins.
 
-Both formalizations verify their finite numerical steps in exact arithmetic. Bettens reports $22$ additional evaluation axioms arising from compiled finite checks in Lean~4.33.0 \cite[pp.~25--26]{Bettens2026}, whereas the present formalization reduces all finite integer comparisons inside the Lean~4.36.0 kernel using only the three standard axioms.
+Both formalizations use exact arithmetic. Bettens reports $22$ additional evaluation axioms from compiled checks in Lean~4.33.0 \cite[pp.~25--26]{Bettens2026}. Here the Lean kernel reduces the finite comparisons directly.
 
 \section*{Acknowledgments}
-The author thanks the \texttt{goldbach.tech} platform for formulating the original divisible-order formalization target and for its independent kernel verification of that proof. The author used Codex (\texttt{gpt-6.3-astra}) and Gemini (\texttt{gemini 4 neon}, via Antigravity) for mathematical exploration, Lean~4 formalization, adversarial auditing, and manuscript preparation, and takes full responsibility for the mathematical content and verification. The Zenodo concept DOI for the project is \href{https://doi.org/10.5281/zenodo.25297850}{\texttt{10.5281/zenodo.25297850}}.
+The author thanks \texttt{goldbach.tech} for the divisible-order target and its independent kernel verification, and \texttt{Vilin97} for the \href{https://github.com/LeanPool/lean-pool/pull/1456}{Lean Pool port}, whose interval traversal and lookup proof we adapted. The author used Codex (\texttt{gpt-6.3-astra}) and Gemini (\texttt{gemini 4 neon}, via Antigravity) for exploration, formalization, auditing and manuscript preparation, and takes responsibility for the mathematics and verification. The Zenodo concept DOI is \href{https://doi.org/10.5281/zenodo.25297850}{\texttt{10.5281/zenodo.25297850}}.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

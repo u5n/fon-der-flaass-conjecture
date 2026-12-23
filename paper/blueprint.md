@@ -1,4 +1,4 @@
-# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.2.1`)
+# Proof Blueprint: Exact Fon-Der-Flaass Bounds at Every Order (`v2.2.2`)
 
 This blueprint documents all **131 Lean 4 modules** under `lean/`:
 * **75 frozen v1.0.0 modules** (7,187 lines) under `lean/Conjectures/TuranHypergraphs/` settling orders divisible by three (preserved byte-for-byte from upstream commit [`7016e4f6e87b24c65607ad431047f56bdaade7a1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7016e4f6e87b24c65607ad431047f56bdaade7a1));
@@ -17,12 +17,12 @@ See [`docs/modules.md`](../docs/modules.md) for the narrative guide to the 56 v2
 | §4 | Unified exterior discharging flow, algebraic $1 \le t \le 3$ proof, and strict equality at $s = 2$ | `ShiftedOrdinary.shiftedExterior_ordinary`, `ShiftedShort.shiftedExterior_strict`, `ShiftedDistance`, `ShiftedSame`, `ShiftedPair`, `ShiftedPay`, `ShiftedShort*`, `ShiftedTiny` |
 | §5 | Unified first rational crossing ($s \in \lbrace 0, 1, 2 \rbrace$) and zero-score elimination ($s = 2$) | `ShiftedNoCore.shifted_noCore_reduction`, `ShiftedNoCore.shifted_noCore_bound`, `NoCoreBoundary`, `FlatBoundary`, `ShiftedMotion`, `MinBoundary`, `Moving*`, `Copy*`, `ShiftedZero`, `ZeroRepair`, `ZeroComplete`, `ShiftedTerminal` |
 | §6–§7 | Ferrers nesting (including private one-sided `qsum_one_side`), one-neighborhood averaging, and directed symmetrization | `Fdf.qsum_ferrers`, `Fdf.qsum_clone_bounds`, `ShiftedDeletion.shifted_neighborhood` |
-| §8 | Unified positive-core closure: analytic large range ($r \ge 15$) and kernel-checked finite range ($2 \le r \le 14$, 39 pairs) | `ShiftedHasCore`, `ShiftedBest`, `ShiftedPositive`, `ShiftedDeficit`, `ShiftedShortSide`, `ShiftedLarge.shiftedBest_large`, `ShiftedScalar`, `ShiftedMiddle.shiftedBest_finite`, `ShiftedPhi`, `ShiftedCheck`, `ShiftedNumbers` (`ShiftedFinite.checked`), `ShiftedFinite` |
+| §8 | Unified positive-core closure: analytic large range ($r \ge 15$) and kernel-checked finite range ($2 \le r \le 14$, 39 pairs and 379 individually tested positive splits) | `ShiftedHasCore`, `ShiftedBest`, `ShiftedPositive`, `ShiftedDeficit`, `ShiftedShortSide`, `ShiftedLarge.shiftedBest_large`, `ShiftedScalar`, `ShiftedMiddle.shiftedBest_finite`, `ShiftedPhi`, `ShiftedCheck`, `ShiftedNumbers` (`ShiftedFinite.checked`), `ShiftedFinite` |
 | §9.1 | Nonuniqueness: oriented graphs ($N \ge 4$) and $3$-graphs (every $N \ge 9$) | `Nonuniqueness.fdf_arc_nonuniqueness_all_N`, `Nonuniqueness.fdf_triple_nonuniqueness_all_N` |
 | §9.2 | Exact dense defect identity and equality structure ($M \ge \lfloor N^2/3 \rfloor$) | `Dense.fdf_exact_difference`, `Equality.fdf_dense_equality_structure` |
-| §9.3 | Ferrers nesting equivalence and local quadratic shadow rigidity | `Nesting.clean_iff_nested`, `Nesting.balanced_structure_iff`, `Perturbation.perturbation`, `Perturbation.local_rigidity` |
-| §9.4 | Sharp eight-row classification and exact losses on $(1,1,-2)$ and $(2,-2,-2)$ (Thm. 9.5) | `MultipartiteClassification`, `MultipartiteRealizability.multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`, `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` |
-| §9.5 | Labelled-triple-preserving balancing ($\le 2$ transfer steps; $K_{4,2,1}$ sharpness at $N = 7$, Thm. 9.6) and self-conjugate Ferrers characterization ($2^n$ diagrams on $K_{n,n,n}$, Rem. 9.7) | `BalancedRepresentation.transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7`, `balanced_mul3_self_conjugate_ferrers`, `selfConjFerrers_is_extremizer`, `card_selfConjFerrers` |
+| §9.2 | Ferrers nesting equivalence and local quadratic shadow rigidity | `Nesting.clean_iff_nested`, `Nesting.balanced_structure_iff`, `Perturbation.perturbation`, `Perturbation.local_rigidity` |
+| §9.3 | Sharp eight-row classification and exact losses on $(1,1,-2)$ and $(2,-2,-2)$ (Thm. 9.5) | `MultipartiteClassification`, `MultipartiteRealizability.multipartite_equality_realizable_iff`, `realizableSizePatterns_realized`, `excluded_row_11m2_sharp`, `excluded_row_2m2m2_sharp` |
+| §9.3 | Labelled-triple-preserving balancing ($\le 2$ transfer steps; $K_{4,2,1}$ sharpness at $N = 7$, Thm. 9.6) and self-conjugate Ferrers characterization ($2^n$ diagrams on $K_{n,n,n}$, Rem. 9.7) | `BalancedRepresentation.transferVertex_FDF_eq`, `balanced_representation_of_multipartite_extremizer`, `two_moves_needed_at_7`, `balanced_mul3_self_conjugate_ferrers`, `selfConjFerrers_is_extremizer`, `card_selfConjFerrers` |
 
 ---
 

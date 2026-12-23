@@ -3,7 +3,7 @@
 [![Verify Lean 4 Proof](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/u5n/fon-der-flaass-conjecture/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25297850.svg)](https://doi.org/10.5281/zenodo.25297850)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(29%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(24%20pp.)-b31b1b.svg)](paper/fon-der-flaass-conjecture.pdf)
 [![Hexagon](https://img.shields.io/badge/Hexagon-2612.03388-4c1.svg)](https://hexagonmath.org/2612.03388)
 
 **Haozun Huang** ([ORCID](https://orcid.org/0009-0001-3656-0400))
@@ -151,6 +151,6 @@ Use the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25297850) for the pa
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.25297850},
   url          = {https://github.com/u5n/fon-der-flaass-conjecture},
-  note         = {Version 2.2.1. Preprint and Lean 4 formalization}
+  note         = {Version 2.2.2. Preprint and Lean 4 formalization}
 }
 ```

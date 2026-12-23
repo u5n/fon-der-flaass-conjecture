@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v2.2.2 · 2026-12-23
+
+* Shorten the [paper](paper/fon-der-flaass-conjecture.pdf) from 29 to 24 pages at the same font size and margins. All 28 theorem, proposition, lemma and corollary statements and all 109 label numbers are unchanged. The arXiv sources reproduce the PDF byte for byte.
+* Update Section 8.3 and Table 2 to reflect the new interval test. Of 8,985 candidate positive splits, 379 require individual tests and 74 of these require a second tangent test.
+* Verify that the 32 audited declarations still depend on exactly the three standard axioms. The internal finite certificate now uses both `propext` and `Quot.sound`. All three replay checkers accept the new export of 44 targets.
 
 * Share the three-vertex criterion across the covering, nonuniqueness and transfer proofs. A transfer now uses the incoming class of the moved vertex to preserve labelled triples.
 * Check all 39 finite parameter pairs by kernel reduction. A common tangent bound eliminates entire intervals of positive splits before the remaining splits are checked individually.

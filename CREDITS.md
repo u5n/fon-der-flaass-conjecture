@@ -13,7 +13,7 @@ This repository preserves all **75 original Lean 4 source modules** (7,187 lines
 * **Goldbach CI v4 job:** `job_ce4344678d032ee8e96ba7f7` · Actions Run `1797418017966127`
 * **Independent kernel verifier (v1):** `leck 0.3.7` (`matches_goal: true`, 75/75 modules replayed in 46.587 s; historical verification records archived in [`provenance/v1.0.0/`](provenance/v1.0.0/))
 
-## Version 2.0.0–2.2.0 unified all-order extension
+## All-order extension (versions 2.0.0–2.2.2)
 
 The **56 modules** under `lean/FonDerFlaassV2/` establish the exact bound and attainment at every order $N \ge 0$ through a single unified all-order pipeline covering all three residue classes $s \in \lbrace 0, 1, 2 \rbrace$ (`unified_core_bound`, `fdf_exact_all_N`, with analytic large-core closure from $r \ge 15$ and 39 kernel-checked finite pairs for $2 \le r \le 14$), while leaving the 75 frozen v1.0.0 modules completely untouched. The quantitative density estimate applies from $N=3$, nonuniqueness from $N=4$ for orientations and $N=9$ for triple systems, the sharp eight-row realizability classification and labelled-triple-preserving balanced representation (in at most two explicit `TransferStep` moves, sharp across all directions on $K_{4,2,1}$) from $N=7$, and the self-conjugate Ferrers characterization and exact $2^n$ count on $K_{n,n,n}$ for every $n \ge 0$. The [local verification record](verification.json) covers the current build, all 32 axiom reports and the [kernel replay](verification/kernel-replay.txt) of 44 exported targets.
 
